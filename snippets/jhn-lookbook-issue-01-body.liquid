@@ -3,9 +3,7 @@
      Shopify 管理画面 → オンラインストア → ページ → 追加 → 本文を HTML 表示で貼り付け
      （テーマのテンプレート page.json を使用。CSS は .jhn 配下に閉じています）
      ============================================================ -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500&family=Noto+Sans+JP:wght@300;400&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- 書体は 6JOHAN サイト本体（テーマ）の指定をそのまま使うため、外部フォントは読み込まない -->
 <style>
 /* ==========================================================================
    6JOHAN LOOKBOOK — ISSUE 01 / 6JOHAN — 6畳半の主役家具
@@ -25,12 +23,15 @@
   --rule:rgba(23,19,16,.16);
   --rule-soft:rgba(23,19,16,.09);
   --vermilion:#a8442c;
-  --jp:"Zen Old Mincho","Noto Serif JP",YuMincho,"Yu Mincho",serif;
-  --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
-  --serif:"Instrument Serif","Times New Roman",serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* 書体は 6JOHAN サイト本体と統一（theme / assets/6johan-custom.css の --6j-font-body）。
+     テーマ内では var(--6j-font-body) をそのまま使い、単体表示のときは同じ並びを直接指定する。 */
+  --site:var(--6j-font-body,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans JP",sans-serif);
+  --jp:var(--site);
+  --sans:var(--site);
+  --serif:var(--site);
+  --mono:var(--site);
   --pad:clamp(20px,4.4vw,88px);
-  --mast-h:46px;
+  --mast-h:40px;
   --measure:34em;
 
   position:relative;
@@ -40,8 +41,9 @@
   font-family:var(--sans);
   font-size:15px;
   line-height:1.9;
-  font-weight:300;
+  font-weight:400;
   letter-spacing:.045em;
+  font-variant-numeric:tabular-nums;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
   overflow-x:clip;
@@ -67,7 +69,7 @@
 .jhn .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.24em;font-weight:400;
   text-transform:uppercase;color:var(--ink-40);font-feature-settings:"lnum"}
 .jhn .k--red{color:var(--vermilion)}
-.jhn .num{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:.9;font-feature-settings:"lnum"}
+.jhn .num{font-family:var(--serif);font-weight:400;letter-spacing:0;line-height:.94;font-feature-settings:"lnum"}
 .jhn .hair{height:1px;background:var(--rule);border:0}
 .jhn .wordmark{font-family:var(--sans);font-size:13px;letter-spacing:.58em;font-weight:400}
 .jhn .arrow{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
@@ -91,7 +93,6 @@
   border-bottom:1px solid var(--rule);
   backdrop-filter:saturate(1.05) blur(3px);
 }
-.jhn-mast .wm{font-size:11px;letter-spacing:.5em}
 .jhn-mast .issue{font-family:var(--mono);font-size:8px;letter-spacing:.22em;color:var(--ink-40)}
 .jhn-mast .sp{margin-left:auto}
 .jhn-mast .lnk{font-family:var(--mono);font-size:8px;letter-spacing:.2em;color:var(--ink-55);
@@ -116,21 +117,20 @@
 
 .jhn-cover__kicker{margin-top:clamp(16px,2.6vw,28px);display:flex;align-items:flex-start;gap:clamp(14px,1.8vw,24px)}
 .jhn-cover__no{display:flex;align-items:flex-start;gap:8px;flex:none}
-.jhn-cover__no b{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,58px);line-height:.8;letter-spacing:-.02em}
+.jhn-cover__no b{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.3vw,46px);line-height:.86;letter-spacing:.01em}
 .jhn-cover__no i{font-family:var(--mono);font-style:normal;font-size:7.5px;letter-spacing:.26em;color:var(--ink-40);
   margin-top:.5em;writing-mode:vertical-rl}
 .jhn-cover__theme{display:flex;flex-direction:column;gap:clamp(6px,.8vw,10px);padding-top:.45em}
-.jhn-cover__theme .t{font-family:var(--jp);font-size:clamp(13px,1.3vw,17.5px);letter-spacing:.16em;line-height:1.5;color:var(--ink)}
+.jhn-cover__theme .t{font-family:var(--jp);font-size:clamp(13px,1.3vw,17.5px);letter-spacing:.1em;line-height:1.5;color:var(--ink)}
 .jhn-cover__theme .s{font-family:var(--mono);font-size:7.5px;letter-spacing:.22em;color:var(--ink-40)}
 
-/* the brand, at cover scale — the official 6JOHAN lockup */
+/* the headline — 表紙の主役。ロゴ画像は置かず、コピーを大きく組む */
 .jhn-cover__kicker{padding-bottom:clamp(2px,.6vh,8px)}
-.jhn .jhn-cover__brand{margin:clamp(24px,calc(6.4vh - var(--jhn-head,0px)*.42),76px) 0 0;line-height:0}
-.jhn .jhn-cover__brand img{width:min(100%,620px);height:auto;display:block}
-
-.jhn .jhn-cover__lead{font-family:var(--jp);font-size:clamp(14px,1.5vw,20px);line-height:1.95;
-  letter-spacing:.1em;color:var(--ink);max-width:24em;margin-top:clamp(14px,calc(3.6vh - var(--jhn-head,0px)*.22),40px)}
-.jhn .jhn-cover__lead em{font-style:normal;border-bottom:1px solid var(--vermilion);padding-bottom:3px}
+.jhn .jhn-cover__lead{font-family:var(--jp);font-weight:400;font-size:clamp(26px,2.9vw,41px);
+  line-height:1.52;letter-spacing:.04em;color:var(--ink);max-width:13em;
+  margin:clamp(26px,calc(6vh - var(--jhn-head,0px)*.38),72px) 0 0}
+.jhn .jhn-cover__lead em{font-style:normal;display:inline-block;border-bottom:1px solid var(--vermilion);
+  padding-bottom:.12em}
 
 .jhn-cover__spine{position:absolute;left:clamp(10px,1.35vw,20px);top:clamp(150px,26vh,250px);
   writing-mode:vertical-rl;font-family:var(--mono);font-size:7px;letter-spacing:.4em;color:var(--ink-28);
@@ -143,7 +143,7 @@
 .jhn-contents a{display:flex;align-items:baseline;gap:10px;padding:5.5px 0;
   border-bottom:1px solid var(--rule-soft);transition:color .3s}
 .jhn-contents a .n{font-family:var(--mono);font-size:7.5px;color:var(--ink-40);width:16px;flex:none}
-.jhn-contents a .t{font-family:var(--jp);font-size:11.5px;letter-spacing:.07em;color:var(--ink-70);white-space:nowrap;
+.jhn-contents a .t{font-family:var(--jp);font-size:11.5px;letter-spacing:.05em;color:var(--ink-70);white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
 .jhn-contents a .d{flex:1;height:1px;margin:0 2px 4px;
   background-image:repeating-linear-gradient(90deg,var(--ink-28) 0 1px,transparent 1px 5px)}
@@ -183,21 +183,21 @@
 .jhn-statement__lead{position:relative}
 .jhn-statement__lead .k{display:block;margin-bottom:clamp(18px,3vh,30px)}
 .jhn-statement__lead h2{font-family:var(--jp);font-weight:500;font-size:clamp(26px,3.1vw,42px);
-  line-height:1.72;letter-spacing:.06em}
+  line-height:1.62;letter-spacing:.035em}
 .jhn-statement__lead h2 em{font-style:normal;color:var(--vermilion)}
 .jhn-statement__lead .credit{margin-top:clamp(20px,4vh,40px);font-family:var(--mono);font-size:7.5px;
   letter-spacing:.2em;color:var(--ink-40);line-height:2.2}
 .jhn-statement__body{max-width:var(--measure)}
-.jhn-statement__body p{font-family:var(--jp);font-size:clamp(12.5px,1.06vw,14px);line-height:2.55;
-  letter-spacing:.1em;color:var(--ink-70)}
+.jhn-statement__body p{font-family:var(--jp);font-size:clamp(12.5px,1.06vw,14px);line-height:2.3;
+  letter-spacing:.06em;color:var(--ink-70)}
 .jhn-statement__body p+p{margin-top:1.5em}
 .jhn-statement__body .drop::first-letter{float:left;font-family:var(--jp);font-size:3.1em;line-height:.86;
   padding:.06em .18em 0 0;color:var(--ink)}
 .jhn-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,34px);
   margin-top:clamp(28px,5vh,48px);border-top:1px solid var(--rule);padding-top:22px}
 .jhn-rules div .n{font-family:var(--mono);font-size:7.5px;letter-spacing:.22em;color:var(--vermilion);display:block}
-.jhn-rules div h3{font-family:var(--jp);font-weight:500;font-size:13.5px;letter-spacing:.08em;margin:8px 0 6px}
-.jhn-rules div p{font-family:var(--jp);font-size:11px;line-height:2.1;letter-spacing:.08em;color:var(--ink-55)}
+.jhn-rules div h3{font-family:var(--jp);font-weight:500;font-size:13.5px;letter-spacing:.05em;margin:8px 0 6px}
+.jhn-rules div p{font-family:var(--jp);font-size:11px;line-height:1.95;letter-spacing:.05em;color:var(--ink-55)}
 
 /* spread ------------------------------------------------------------------ */
 .jhn-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
@@ -216,15 +216,15 @@
 .jhn-page{padding:clamp(34px,4.4vw,64px) var(--pad) clamp(40px,5vw,72px);position:relative;display:flex;flex-direction:column}
 .jhn-page__top{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:7.5px;
   letter-spacing:.2em;color:var(--ink-40);border-bottom:1px solid var(--rule);padding-bottom:12px}
-.jhn-page__no{font-family:var(--serif);font-size:clamp(46px,5vw,62px);line-height:.86;margin-top:clamp(18px,3.4vh,34px);
+.jhn-page__no{font-family:var(--serif);font-size:clamp(38px,4.2vw,54px);line-height:.92;margin-top:clamp(18px,3.4vh,34px);
   color:var(--ink)}
 .jhn-page__kick{margin-top:clamp(16px,2.6vh,26px);font-family:var(--mono);font-size:8px;letter-spacing:.24em;
   color:var(--vermilion)}
-.jhn-page h2{font-family:var(--jp);font-weight:500;font-size:clamp(25px,3vw,42px);line-height:1.68;
-  letter-spacing:.07em;margin-top:clamp(10px,1.6vh,16px)}
+.jhn-page h2{font-family:var(--jp);font-weight:500;font-size:clamp(25px,3vw,42px);line-height:1.6;
+  letter-spacing:.035em;margin-top:clamp(10px,1.6vh,16px)}
 .jhn-page__body{max-width:var(--measure);margin-top:clamp(20px,3.4vh,34px)}
-.jhn-page__body p{font-family:var(--jp);font-size:clamp(12.5px,1.02vw,13.5px);line-height:2.5;
-  letter-spacing:.1em;color:var(--ink-70)}
+.jhn-page__body p{font-family:var(--jp);font-size:clamp(12.5px,1.02vw,13.5px);line-height:2.25;
+  letter-spacing:.06em;color:var(--ink-70)}
 .jhn-page__body p+p{margin-top:1.35em}
 
 .jhn-spec{margin-top:clamp(24px,4vh,42px);max-width:32em;border-top:1px solid var(--rule)}
@@ -352,13 +352,13 @@
   gap:clamp(18px,3vw,46px);margin-top:clamp(34px,5vh,54px);padding-top:18px;border-top:1px solid var(--ink-28)}
 .jhn-notes h4{font-family:var(--mono);font-size:7.5px;letter-spacing:.22em;color:var(--ink-40);font-weight:400;
   margin-bottom:10px}
-.jhn-notes p{font-family:var(--jp);font-size:11px;line-height:2.25;letter-spacing:.08em;color:var(--ink-70)}
+.jhn-notes p{font-family:var(--jp);font-size:11px;line-height:2.1;letter-spacing:.05em;color:var(--ink-70)}
 .jhn-notes a{border-bottom:1px solid var(--ink-28);padding-bottom:1px}
 
 .jhn-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
   margin-top:clamp(30px,5vh,52px);padding:clamp(18px,2.6vw,28px) 0;border-top:1px solid var(--ink-28);
   border-bottom:1px solid var(--ink-28)}
-.jhn-cta .t{font-family:var(--jp);font-size:clamp(13px,1.4vw,16px);letter-spacing:.1em}
+.jhn-cta .t{font-family:var(--jp);font-size:clamp(13px,1.4vw,16px);letter-spacing:.06em}
 .jhn-cta .btns{display:flex;gap:clamp(14px,2vw,26px);align-items:center;flex-wrap:wrap}
 .jhn-btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;
   border:1px solid var(--ink);padding:13px 20px;transition:background .35s,color .35s}
@@ -370,7 +370,7 @@
 .jhn-foot{background:var(--ink);color:#e6dfd1;padding:clamp(40px,7vh,76px) var(--pad) clamp(26px,4vh,42px)}
 .jhn-foot .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:flex-end}
 .jhn-foot .wm{font-size:12px;letter-spacing:.5em;color:#f0eadd}
-.jhn-foot .issue{font-family:var(--serif);font-size:clamp(28px,4.6vw,64px);line-height:.9;color:#f0eadd}
+.jhn-foot .issue{font-family:var(--serif);font-size:clamp(22px,3.4vw,44px);line-height:1.18;letter-spacing:.02em;color:#f0eadd}
 .jhn-foot .issue small{font-family:var(--mono);font-size:8px;letter-spacing:.24em;color:rgba(230,223,209,.5);
   display:block;margin-top:10px}
 .jhn-foot .meta{font-family:var(--mono);font-size:7.5px;letter-spacing:.2em;color:rgba(230,223,209,.55);
@@ -379,7 +379,7 @@
   border-top:1px solid rgba(230,223,209,.18);font-family:var(--mono);font-size:8px;letter-spacing:.18em;
   color:rgba(230,223,209,.72)}
 .jhn-foot .links a:hover{color:#fff}
-.jhn-foot .next{margin-top:clamp(20px,3vh,30px);font-family:var(--jp);font-size:11px;letter-spacing:.1em;
+.jhn-foot .next{margin-top:clamp(20px,3vh,30px);font-family:var(--jp);font-size:11px;letter-spacing:.06em;
   color:rgba(230,223,209,.55)}
 
 /* ==========================================================================
@@ -397,13 +397,11 @@
     column-gap:clamp(22px,4vw,44px);align-items:start}
   .jhn-cover__top,.jhn-cover .hair{grid-column:1/-1}
   .jhn-cover__kicker{grid-column:1;grid-row:3}
-  .jhn-cover__brand{grid-column:1;grid-row:4;margin-top:clamp(14px,2.6vh,24px)}
-  .jhn .jhn-cover__lead{grid-column:1;grid-row:5;max-width:15em}
+  .jhn .jhn-cover__lead{grid-column:1;grid-row:4/6;max-width:15em;margin-top:clamp(18px,2.6vh,30px)}
   .jhn-cover__spine{display:none}
   .jhn-contents{grid-column:2;grid-row:3/6;align-self:start;margin-top:2px;padding-top:0}
   .jhn-cover__text{padding-bottom:clamp(22px,4vw,34px)}
   .jhn-cover__theme .t{font-size:13px}
-  .jhn-cover__brand img{width:100%}
   .jhn-cover__plate{border-left:0;border-top:1px solid var(--rule);aspect-ratio:4/3}
   .jhn-cover__plate img{object-position:52% 70%}
   .jhn-cover__plate img{position:absolute;inset:0}
@@ -425,18 +423,17 @@
 
 @media (max-width:680px){
   .jhn{font-size:14px;letter-spacing:.03em}
+  .jhn-mast{display:none}
   .jhn-cover__text{display:flex}
-  .jhn-cover__kicker,.jhn-cover__brand,.jhn-cover__lead,.jhn-contents{grid-column:auto;grid-row:auto}
-  .jhn .jhn-cover__brand{margin-top:36px}
+  .jhn-cover__kicker,.jhn-cover__lead,.jhn-contents{grid-column:auto;grid-row:auto}
   .jhn-contents{align-self:stretch;margin-top:24px;padding-top:24px}
   .jhn-cover__top .wordmark{display:none}
   .jhn-cover__meta{max-width:none;text-align:right}
-  .jhn .jhn-cover__lead{margin-left:0;max-width:100%;font-size:13.5px;line-height:2.05;margin-top:20px}
+  .jhn .jhn-cover__lead{margin-left:0;max-width:100%;font-size:25px;line-height:1.55;letter-spacing:.03em;margin-top:26px}
   .jhn-cover__meta{font-size:6.5px;letter-spacing:.14em;line-height:1.9}
   .jhn-cover__no b{font-size:40px}
   .jhn-cover__theme .t{font-size:12.5px;letter-spacing:.12em}
   .jhn-cover__theme .s{font-size:6.5px;letter-spacing:.16em}
-  .jhn-cover__brand img{width:100%}
   .jhn-cover__plate{aspect-ratio:4/5}
   .jhn-cover__cap{font-size:6.5px;letter-spacing:.14em}
   .jhn-cover__cap .t{font-size:9.5px}
@@ -448,7 +445,7 @@
   .jhn-rules div p{grid-column:2;grid-row:2}
   .jhn-rules div p{font-size:10.5px}
 
-  .jhn-page__no{font-size:42px}
+  .jhn-page__no{font-size:34px}
   .jhn-spec .r dd{font-size:10.5px}
   .jhn-coord__list,
   .jhn-wall .jhn-coord__list{grid-template-columns:minmax(0,1fr)}
@@ -491,7 +488,6 @@
 <div class="jhn">
 
 <div class="jhn-mast">
-  <span class="wm">6JOHAN</span>
   <span class="issue">ISSUE 01 — 6畳半の主役家具</span>
   <span class="sp"></span>
   <a class="lnk lnk--price" href="#colophon">価格と注文票</a>
@@ -514,9 +510,7 @@
       </div>
     </div>
 
-    <h1 class="jhn-cover__brand"><img src="https://6johan.com/cdn/shop/files/Mix.avif?v=1777908835&width=600" alt="6JOHAN" width="280" height="80"></h1>
-
-    <p class="jhn-cover__lead">6畳半の部屋でも、ハマる。<br><em>主役級の家具を。</em></p>
+    <h1 class="jhn-cover__lead">6畳半の部屋でも、<br>ハマる。<br><em>主役級の家具を。</em></h1>
 
     <div class="jhn-contents">
       <div class="jhn-contents__h"><span>CONTENTS</span><span>PP. 001 — 096</span></div>
