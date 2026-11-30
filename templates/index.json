@@ -19,49 +19,19 @@
     "6johan_feature_banners_fWtxEw": {
       "type": "6johan-feature-banners",
       "blocks": {
-        "banner_mykBrA": {
+        "banner_xLbMtt": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/autumn_to_winter_sale_pc.png",
-            "image_mobile": "shopify://shop_images/autumn_to_winter_sale_mobile.png",
+            "image": "shopify://shop_images/banner_top_feature_2x1_pc.png",
+            "image_mobile": "shopify://shop_images/banner_top_feature_square.png",
             "hide_overlay": true,
             "label": "",
-            "title": "",
+            "alt": "LOOKBOOK ISSUE 01｜6畳半の部屋でも、ハマる。主役級の家具を。",
+            "title": "LOOKBOOK ISSUE 01",
             "subtitle": "",
             "cta_text": "詳しく見る",
-            "url": "shopify://collections/autumn-to-winter-sale",
-            "overlay_light": false,
-            "alt": "AUTUMN TO WINTER SALE 最大40%OFF｜秋冬セール特集"
-          }
-        },
-        "banner_eeFgaB": {
-          "type": "banner",
-          "settings": {
-            "image": "shopify://shop_images/PC.jpg",
-            "image_mobile": "shopify://shop_images/SP.jpg",
-            "hide_overlay": true,
-            "label": "",
-            "title": "",
-            "subtitle": "",
-            "cta_text": "詳しく見る",
-            "url": "shopify://products/wood-circle-table",
-            "overlay_light": false,
-            "alt": "ウッドサークルテーブル｜北欧×和のリビングテーブル"
-          }
-        },
-        "banner_R6XptY": {
-          "type": "banner",
-          "settings": {
-            "image": "shopify://shop_images/chair_stool_collection_PC.jpg",
-            "image_mobile": "shopify://shop_images/chair_stool_collection_SP.jpg",
-            "hide_overlay": true,
-            "label": "",
-            "title": "",
-            "subtitle": "",
-            "cta_text": "詳しく見る",
-            "url": "shopify://collections/collections-chairs",
-            "overlay_light": false,
-            "alt": "チェア・スツール コレクション"
+            "url": "/pages/lookbook-issue-01",
+            "overlay_light": false
           }
         },
         "banner_lN3wS5": {
@@ -71,16 +41,62 @@
             "image_mobile": "shopify://shop_images/banner_top_sp_1080x1080_b2129e84-ec3f-47d3-9516-9e0ee9a7ce4f.png",
             "hide_overlay": true,
             "label": "",
+            "alt": "公式LINE友だち登録で2,000円OFFクーポン（3万円以上のご購入で利用可）",
             "title": "",
             "subtitle": "",
             "cta_text": "詳しく見る",
             "url": "shopify://blogs/information/035",
-            "overlay_light": false,
-            "alt": "公式LINE友だち登録で2,000円OFFクーポン（3万円以上のご購入で利用可）"
+            "overlay_light": false
+          }
+        },
+        "banner_mykBrA": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/autumn_to_winter_sale_pc.png",
+            "image_mobile": "shopify://shop_images/autumn_to_winter_sale_mobile.png",
+            "hide_overlay": true,
+            "label": "",
+            "alt": "AUTUMN TO WINTER SALE 最大40%OFF｜秋冬セール特集",
+            "title": "",
+            "subtitle": "",
+            "cta_text": "詳しく見る",
+            "url": "shopify://collections/autumn-to-winter-sale",
+            "overlay_light": false
+          }
+        },
+        "banner_eeFgaB": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/PC.jpg",
+            "image_mobile": "shopify://shop_images/SP.jpg",
+            "hide_overlay": true,
+            "label": "",
+            "alt": "ウッドサークルテーブル｜北欧×和のリビングテーブル",
+            "title": "",
+            "subtitle": "",
+            "cta_text": "詳しく見る",
+            "url": "shopify://products/wood-circle-table",
+            "overlay_light": false
+          }
+        },
+        "banner_R6XptY": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/chair_stool_collection_PC.jpg",
+            "image_mobile": "shopify://shop_images/chair_stool_collection_SP.jpg",
+            "hide_overlay": true,
+            "label": "",
+            "alt": "チェア・スツール コレクション",
+            "title": "",
+            "subtitle": "",
+            "cta_text": "詳しく見る",
+            "url": "shopify://collections/collections-chairs",
+            "overlay_light": false
           }
         }
       },
       "block_order": [
+        "banner_xLbMtt",
         "banner_lN3wS5",
         "banner_mykBrA",
         "banner_eeFgaB",
@@ -418,6 +434,14 @@
             "url": "shopify://collections/autumn-to-winter-sale"
           }
         },
+        "banner_newarrival_1222": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/pickup_new_arrival_2026.jpg",
+            "title": "新着商品｜秋冬の新入荷",
+            "url": "shopify://collections/new-arrival"
+          }
+        },
         "banner_DCynCe": {
           "type": "banner",
           "settings": {
@@ -432,14 +456,6 @@
             "image": "shopify://shop_images/SP_627404fb-6df9-4f4d-9fd1-dec03c8d230e.png",
             "title": "チェア&スツール コレクション",
             "url": "shopify://collections/collections-chairs"
-          }
-        },
-        "banner_newarrival_1222": {
-          "type": "banner",
-          "settings": {
-            "image": "shopify://shop_images/pickup_new_arrival_2026.jpg",
-            "title": "新着商品｜秋冬の新入荷",
-            "url": "shopify://collections/new-arrival"
           }
         }
       },
@@ -486,15 +502,6 @@
             "category": "info",
             "text": "【重要】春節（旧正月）に伴う受注生産品の配送遅延および生産停止に関するお知らせ",
             "url": "shopify://blogs/information/032"
-          }
-        },
-        "news_item_ri3UpY": {
-          "type": "news_item",
-          "settings": {
-            "date": "2025.12.24",
-            "category": "info",
-            "text": "年末年始休業のお知らせ",
-            "url": "shopify://blogs/information/031"
           }
         }
       },
