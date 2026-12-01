@@ -59,6 +59,11 @@
   color: #807C76;
 }
 
+/* 「（一部約4ヶ月）」など、行末で分割されると読みにくい括弧をまとめて折り返す */
+.express-band__nb {
+  white-space: nowrap;
+}
+
 .express-band__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -108,6 +113,7 @@
   color: #292724;
   margin: 0 0 6px;
   line-height: 1.4;
+  min-height: 2.8em; /* 商品名が1行でも2行でも価格の行頭を揃える */
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -228,6 +234,7 @@
   assign band_collection = collections[section.settings.collection]
   assign band_limit = section.settings.products_to_show | default: 4
   assign band_scan = 36
+  assign band_lead = section.settings.lead | replace: '（一部約4ヶ月）', '<span class="express-band__nb">（一部約4ヶ月）</span>'
 -%}
 
 {%- if band_collection != blank and band_collection.products_count > 0 -%}
@@ -239,7 +246,7 @@
         {%- endif -%}
         <h2 class="express-band__title">{{ section.settings.heading }}</h2>
         {%- if section.settings.lead != blank -%}
-          <p class="express-band__lead">{{ section.settings.lead }}</p>
+          <p class="express-band__lead">{{ band_lead }}</p>
         {%- endif -%}
       </header>
 
