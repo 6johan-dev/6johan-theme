@@ -24,7 +24,7 @@
     assign inst_monthly = inst_price | divided_by: 3
     assign inst_approx = false
   else
-    assign inst_monthly = inst_price | divided_by: 3.0 | divided_by: 10.0 | round | times: 10
+    assign inst_monthly = inst_price | times: 1.0 | divided_by: 3 | round
     assign inst_approx = true
   endif
 -%}
@@ -109,7 +109,7 @@
         }
         root.hidden = false;
         var approx = price % 3 !== 0;
-        var monthly = approx ? Math.round(price / 30) * 10 : price / 3;
+        var monthly = approx ? Math.round(price / 3) : price / 3;
         monthlyEl.textContent = yen(monthly);
         cashEl.textContent = yen(price);
         if (approxEl) approxEl.hidden = !approx;
