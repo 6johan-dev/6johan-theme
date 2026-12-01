@@ -547,11 +547,25 @@
       "settings": {
         "include_margins": true
       }
+    },
+    "6johan_express_band_k3Qd7m": {
+      "type": "6johan-express-band",
+      "name": "6JOHAN 即納商品帯",
+      "settings": {
+        "label": "QUICK DELIVERY",
+        "heading": "最短7日で届く在庫品",
+        "lead": "在庫品は最短7日で発送します。受注生産品は約2〜3ヶ月（一部約4ヶ月）です。",
+        "collection": "express-deliver",
+        "products_to_show": 4,
+        "show_view_all": true,
+        "view_all_text": "即納商品をすべて見る"
+      }
     }
   },
   "order": [
     "6johan_search_bar_yrr97F",
     "6johan_feature_banners_fWtxEw",
+    "6johan_express_band_k3Qd7m",
     "6johan_quick_category_dF9MET",
     "6johan_category_icons_RGywjp",
     "6johan_recently_viewed_UFANbd",

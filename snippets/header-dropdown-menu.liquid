@@ -31,6 +31,22 @@
                 role="list"
                 tabindex="-1"
               >
+                {%- comment -%}
+                  2026-12-01 在庫品の前面化: 「すぐ届く商品」への入口。
+                  ショップ管理画面のメニュー設定に依存させず、最初のドロップダウンに1度だけ差し込む。
+                {%- endcomment -%}
+                {%- unless sixj_express_nav_rendered -%}
+                  {%- assign sixj_express_nav_rendered = true -%}
+                  <li>
+                    <a
+                      id="HeaderMenu-express-deliver"
+                      href="/collections/express-deliver"
+                      class="header__menu-item list-menu__item link link--text focus-inset caption-large"
+                    >
+                      すぐ届く商品
+                    </a>
+                  </li>
+                {%- endunless -%}
                 {%- for childlink in link.links -%}
                   <li>
                     {%- if childlink.links == blank -%}

@@ -61,6 +61,26 @@
   endif
 -%}
 
+<style>
+  /* 2026-12-01 在庫品の前面化: リード行から即納コレクションへの絞り込み導線 */
+  .j6lead__meta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border: 1px solid var(--6j-border, #e8e5e0);
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+    color: var(--6j-accent, #6b5b4f);
+    text-decoration: none;
+  }
+
+  .j6lead__meta-link:hover {
+    border-color: var(--6j-accent, #6b5b4f);
+  }
+</style>
+
 <div class="j6lead">
   {%- if lead_text != blank -%}
     <p class="j6lead__text">{{ lead_text }}</p>
@@ -75,6 +95,11 @@
       <span>うち即納{{ instock_count }}点</span>
     {%- endif -%}
     <span class="j6lead__ship">在庫品は最短7日発送</span>
+    {%- unless collection.handle == 'express-deliver' -%}
+      {%- if scan_all and instock_count > 0 -%}
+        <a class="j6lead__meta-link" href="/collections/express-deliver">即納だけを見る（{{ instock_count }}点）<span aria-hidden="true">→</span></a>
+      {%- endif -%}
+    {%- endunless -%}
   </div>
 
   <a class="j6lead__anchor" href="#collection-guide">選び方・サイズ早見表を見る <span aria-hidden="true">↓</span></a>
