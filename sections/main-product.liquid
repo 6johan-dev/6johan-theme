@@ -120,6 +120,8 @@
                     price_class: 'price--large'
                   -%}
                 </div>
+                {%- comment -%} 6JOHAN 分割払い目安（月々表示・ペイディ3回あと払い） {%- endcomment -%}
+                {%- render '6johan-installment-note', product: product -%}
                 {%- if product.quantity_price_breaks_configured? -%}
                   <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
                     <span>{{ 'products.product.volume_pricing.note' | t }}</span>

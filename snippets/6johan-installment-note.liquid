@@ -1,0 +1,142 @@
+{% comment %}
+  6JOHAN 分割払い目安（月々表示）
+  ------------------------------------------------------------
+  ・対象: あと払い（ペイディ）の「3回あと払い」。
+    Paidy公式「3回あと払いは全加盟店で利用可能」／KOMOJU公式「ペイディの分割払いは加盟店側の
+    設定なしで決済画面に表示（KOMOJU経由は3回払いのみ、6・12回は別途申込）」に基づく
+    （2026-12-01確認）。
+  ・景品表示法／割賦販売法の広告規制に合わせて、現金販売価格・分割販売価格（総額）・
+    分割手数料・支払回数・各回の支払額を併記する。手数料無料は「口座振替・銀行振込の場合」の
+    条件付きなので、条件を落とさない。コンビニ払いの払込手数料（最大¥390/回）も明記する。
+  ・金額は product の価格から動的に計算する（ハードコード禁止）。
+    バリエーション変更時は price ブロックの書き換えを監視して再計算する。
+  ・3,000円未満は3回あと払いの対象外のため非表示。
+{% endcomment %}
+
+{%- liquid
+  assign inst_price = product.selected_or_first_available_variant.price
+  if inst_price == blank
+    assign inst_price = product.price
+  endif
+
+  assign inst_rem = inst_price | modulo: 3
+  if inst_rem == 0
+    assign inst_monthly = inst_price | divided_by: 3
+    assign inst_approx = false
+  else
+    assign inst_monthly = inst_price | divided_by: 3.0 | divided_by: 10.0 | round | times: 10
+    assign inst_approx = true
+  endif
+-%}
+
+{%- if inst_price >= 3000 -%}
+  <style>
+    .instnote {
+      margin: 10px 0 2px;
+      font-family: var(--6j-font-body, var(--6j-font-primary, sans-serif));
+    }
+    .instnote__main {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+      color: var(--6j-text, #292724);
+    }
+    .instnote__tag {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 1px 5px 0;
+      border: 1px solid var(--6j-border, #e8e5e0);
+      font-size: 9px;
+      line-height: 1.5;
+      letter-spacing: 0.06em;
+      color: var(--6j-text-sub, #807c76);
+      vertical-align: 1px;
+    }
+    .instnote__amount {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .instnote__sub {
+      margin: 4px 0 0;
+      font-size: 10px;
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+      color: var(--6j-text-sub, #807c76);
+    }
+    @media screen and (max-width: 749px) {
+      .instnote {
+        margin-top: 8px;
+      }
+      .instnote__sub {
+        font-size: 9.5px;
+        line-height: 1.65;
+      }
+    }
+  </style>
+
+  <div class="instnote" data-instnote>
+    <p class="instnote__main">
+      <span class="instnote__tag">ペイディ</span>3回あと払いなら
+      <strong class="instnote__amount"
+        >月々 <span class="instnote__approx" data-instnote-approx {% unless inst_approx %}hidden{% endunless %}>約</span><span data-instnote-monthly>{{ inst_monthly | money }}</span></strong
+      >
+    </p>
+    <p class="instnote__sub">
+      現金販売価格・分割販売価格（総額）<span data-instnote-cash>{{ inst_price | money }}</span>／3回払い・分割手数料 ¥0（口座振替・銀行振込の場合）／コンビニ払いは1回につき最大¥390の払込手数料／ご利用にはペイディアプリでの本人確認が必要です
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.currentScript.previousElementSibling;
+      if (!root || !root.hasAttribute('data-instnote')) return;
+      var priceBlock = document.getElementById('price-{{ section.id }}');
+      if (!priceBlock) return;
+
+      var monthlyEl = root.querySelector('[data-instnote-monthly]');
+      var cashEl = root.querySelector('[data-instnote-cash]');
+      var approxEl = root.querySelector('[data-instnote-approx]');
+
+      function yen(n) {
+        return '\u00a5' + n.toLocaleString('ja-JP');
+      }
+
+      function render(price) {
+        if (!price || price < 3000) {
+          root.hidden = true;
+          return;
+        }
+        root.hidden = false;
+        var approx = price % 3 !== 0;
+        var monthly = approx ? Math.round(price / 30) * 10 : price / 3;
+        monthlyEl.textContent = yen(monthly);
+        cashEl.textContent = yen(price);
+        if (approxEl) approxEl.hidden = !approx;
+      }
+
+      function currentPrice() {
+        var el =
+          priceBlock.querySelector('.price-item--sale') ||
+          priceBlock.querySelector('.price-item--regular');
+        if (!el) return 0;
+        var digits = (el.textContent || '').replace(/[^0-9]/g, '');
+        return digits ? parseInt(digits, 10) : 0;
+      }
+
+      var timer = null;
+      function sync() {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          render(currentPrice());
+        }, 60);
+      }
+
+      new MutationObserver(sync).observe(priceBlock, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+      });
+    })();
+  </script>
+{%- endif -%}
