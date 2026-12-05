@@ -18,7 +18,7 @@
   assign faq = article.metafields.custom.faq.value
   assign art_slug = article.handle | split: '/' | last
   assign custom_body = false
-  if art_slug == 'wooden-lounge-chair-guide' or art_slug == 'rattan-sideboard-guide' or art_slug == 'rattan-dining-chair-guide' or art_slug == 'low-table-side-table-guide' or art_slug == 'leather-lounge-chair-guide' or art_slug == 'dining-table-guide' or art_slug == 'sofa-guide' or art_slug == 'low-cabinet-tvboard-guide'
+  if art_slug == 'wooden-lounge-chair-guide' or art_slug == 'rattan-sideboard-guide' or art_slug == 'rattan-dining-chair-guide' or art_slug == 'low-table-side-table-guide' or art_slug == 'leather-lounge-chair-guide' or art_slug == 'dining-table-guide' or art_slug == 'sofa-guide' or art_slug == 'low-cabinet-tvboard-guide' or art_slug == '6jo-dining-table-120cm' or art_slug == 'dining-table-160cm-4people' or art_slug == 'furniture-carry-in-route'
     assign custom_body = true
   endif
 
@@ -106,6 +106,12 @@
           {%- render '6johan-body-sofa-guide' -%}
         {%- elsif art_slug == 'low-cabinet-tvboard-guide' -%}
           {%- render '6johan-body-low-cabinet-tvboard-guide' -%}
+        {%- elsif art_slug == '6jo-dining-table-120cm' -%}
+          {%- render '6johan-body-6jo-dining-table-120cm' -%}
+        {%- elsif art_slug == 'dining-table-160cm-4people' -%}
+          {%- render '6johan-body-dining-table-160cm-4people' -%}
+        {%- elsif art_slug == 'furniture-carry-in-route' -%}
+          {%- render '6johan-body-furniture-carry-in-route' -%}
         {%- endif -%}
       {%- else -%}
         {{ article.content }}
