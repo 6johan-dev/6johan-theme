@@ -1,0 +1,65 @@
+{%- comment -%}
+  6JOHAN MAGAZINE — 記事内「比較早見表」の1行
+
+  価格・納期・商品画像は Shopify の実商品データから描画する（記事側に価格・納期を直書きしない）。
+  記事の商品カード（snippets/6johan-article-buy-card.liquid）と同じ価格レンジ・同じ納期区分
+  （snippets/6johan-delivery-state.liquid）を使うため、表とカードの表示が食い違わない。
+
+  - 価格: 販売中バリエーションの最安〜最高。1つだけなら単価。
+  - 納期: 在庫あり → 「最短7日発送」／受注生産 → 「受注生産 約2〜3ヶ月（例外商品は約4ヶ月）」／全在庫切れ → 「在庫切れ」
+    （複数カラーで在庫と受注生産が混在する場合は、カードと同じく在庫ありの表示になる）
+
+  Accepts:
+    - handle          : {String} 商品ハンドル（必須）
+    - article_handle  : {String} 記事ハンドル（UTM・GA4用）
+    - name            : {String} 表の商品名（任意。既定は商品タイトル）
+    - desc            : {String} 商品名の下の素材など（任意）
+    - badge           : {String} 商品名の横のラベル例「4人まで」（任意）
+    - dims            : {String} サイズ表記（任意）
+    - dim_note        : {String} サイズ下の補足（任意）
+    - image           : {String} 画像URL（任意。既定は商品の featured_image）
+    - image_alt       : {String} alt（任意）
+    - rec             : {Boolean} おすすめ行なら true（既定 false）
+    - price_note      : {String} 価格下の注記（既定「税込・2点以上5%OFF」）
+{%- endcomment -%}
+{%- liquid
+  assign _p = all_products[handle]
+  assign _name = name | default: _p.title
+  assign _alt = image_alt | default: _name
+  assign _pn = price_note | default: '税込・2点以上5%OFF'
+
+  assign _price_min = 0
+  assign _price_max = 0
+  assign _has_price = false
+  for v in _p.variants
+    if v.available
+      if _has_price
+        if v.price < _price_min
+          assign _price_min = v.price
+        endif
+        if v.price > _price_max
+          assign _price_max = v.price
+        endif
+      else
+        assign _price_min = v.price
+        assign _price_max = v.price
+        assign _has_price = true
+      endif
+    endif
+  endfor
+
+  assign _utm = '?utm_source=blog&utm_medium=article&utm_campaign=' | append: article_handle | append: '&utm_content=' | append: handle
+-%}
+{%- if _p != blank -%}
+  {%- capture _ds -%}{%- render '6johan-delivery-state', product: _p -%}{%- endcapture -%}
+  {%- assign _ds = _ds | strip | split: '|' -%}
+  {%- assign _st = _ds[0] -%}
+  {%- assign _lead = _ds[1] -%}
+  <tr{% if rec %} class="rec"{% endif %}>
+    <td><div class="p">{%- if image != blank -%}<img src="{{ image }}" alt="{{ _alt | escape }}" width="56" height="56" loading="lazy">{%- elsif _p.featured_image -%}<img src="{{ _p.featured_image | image_url: width: 160 }}" alt="{{ _alt | escape }}" width="56" height="56" loading="lazy">{%- endif -%}<div class="nm">{{ _name }}{% if badge != blank %}<span class="rec-label">{{ badge }}</span>{% endif %}{% if desc != blank %}<em>{{ desc }}</em>{% endif %}</div></div></td>
+    <td class="dim">{{ dims }}{% if dim_note != blank %}<em>{{ dim_note }}</em>{% endif %}</td>
+    <td class="price">{% if _has_price %}{{ _price_min | money }}{% if _price_max > _price_min %}〜{% endif %}{% else %}{{ _p.price | money }}{% endif %}<em>{{ _pn }}</em></td>
+    <td>{% if _st == 'instock' %}<span class="jhb-pill jhb-pill--in">最短7日発送</span>{% elsif _st == 'backorder' %}<span class="jhb-pill jhb-pill--pre">受注生産 {{ _lead }}</span>{% else %}<span class="jhb-pill jhb-pill--out">在庫切れ</span>{% endif %}</td>
+    <td><a class="jhb-btn{% unless rec %} jhb-btn--ghost{% endunless %}" href="{{ _p.url }}{{ _utm }}" data-ga-event="article_product_click" data-ga-article="{{ article_handle | escape }}" data-ga-product="{{ handle | escape }}">商品ページへ</a></td>
+  </tr>
+{%- endif -%}

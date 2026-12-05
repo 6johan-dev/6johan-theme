@@ -1,0 +1,39 @@
+{%- comment -%}
+  6JOHAN MAGAZINE — 価格レンジのインライン出力
+
+  記事の「先に結論」などで商品名に添える価格を、商品データから描画する。
+  販売中バリエーションの最安（〜最高）。1つだけなら単価。
+
+  Accepts:
+    - handle : {String} 商品ハンドル
+  使い方: （{%- render '6johan-price-range', handle: 'arial-dining-table' -%}／幅160×…）
+{%- endcomment -%}
+{%- liquid
+  assign _p = all_products[handle]
+  assign _price_min = 0
+  assign _price_max = 0
+  assign _has_price = false
+  for v in _p.variants
+    if v.available
+      if _has_price
+        if v.price < _price_min
+          assign _price_min = v.price
+        endif
+        if v.price > _price_max
+          assign _price_max = v.price
+        endif
+      else
+        assign _price_min = v.price
+        assign _price_max = v.price
+        assign _has_price = true
+      endif
+    endif
+  endfor
+-%}
+{%- if _p != blank -%}
+  {%- if _has_price -%}
+    {{ _price_min | money }}{% if _price_max > _price_min %}〜{% endif %}
+  {%- else -%}
+    {{ _p.price | money }}
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,24 @@
+{%- comment -%}
+  6JOHAN MAGAZINE — 納期の短い表記（インライン用）
+
+  記事本文の「先に結論」などで商品名に添える納期を、商品データから描画する。
+  判定は 6johan-delivery-state と共通（在庫あり → 最短7日発送／受注生産 → 約2〜3ヶ月（例外は約4ヶ月）／全在庫切れ → 在庫切れ）。
+
+  Accepts:
+    - handle : {String} 商品ハンドル
+    - style  : {String} 'short'（既定）… 「最短7日発送」「約2〜3ヶ月（受注生産）」「在庫切れ」
+                        'plain' … 「最短7日発送」「約2〜3ヶ月」「在庫切れ」
+{%- endcomment -%}
+{%- liquid
+  assign _p = all_products[handle]
+-%}
+{%- if _p != blank -%}
+  {%- capture _ds -%}{%- render '6johan-delivery-state', product: _p -%}{%- endcapture -%}
+  {%- assign _ds = _ds | strip | split: '|' -%}
+  {%- assign _st = _ds[0] -%}
+  {%- assign _lead = _ds[1] -%}
+  {%- if _st == 'instock' -%}最短7日発送
+  {%- elsif _st == 'backorder' -%}{{ _lead }}{% if style != 'plain' %}（受注生産）{% endif %}
+  {%- else -%}在庫切れ
+  {%- endif -%}
+{%- endif -%}

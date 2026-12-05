@@ -1,0 +1,37 @@
+{%- comment -%}
+  6JOHAN MAGAZINE — 記事冒頭の「価格帯」表示
+
+  記事で扱う商品の価格帯を商品データから計算する（最安〜最高）。
+  Accepts:
+    - handles : {String} カンマ区切りの商品ハンドル 'a,b,c'
+  使い方: <span>価格帯 <b>{%- render '6johan-price-band', handles: 'a,b,c' -%}</b></span>
+{%- endcomment -%}
+{%- liquid
+  assign _list = handles | split: ','
+  assign _band_min = 0
+  assign _band_max = 0
+  assign _has_band = false
+  for _h in _list
+    assign _h = _h | strip
+    assign _p = all_products[_h]
+    if _p == blank
+      continue
+    endif
+    for v in _p.variants
+      if v.available
+        if _has_band
+          if v.price < _band_min
+            assign _band_min = v.price
+          endif
+        else
+          assign _band_min = v.price
+          assign _has_band = true
+        endif
+        if v.price > _band_max
+          assign _band_max = v.price
+        endif
+      endif
+    endfor
+  endfor
+-%}
+{%- if _has_band -%}{{ _band_min | money }}{% if _band_max > _band_min %}〜{{ _band_max | money }}{% endif %}{%- endif -%}

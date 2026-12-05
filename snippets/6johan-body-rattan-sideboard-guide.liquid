@@ -3,11 +3,11 @@
     <div class="cap">先に結論</div>
     <p class="big">奥行36cmの<u>薄型・幅120cm</u>と、<u>幅134cm・奥行45.5cm</u>の2モデル。リビングの壁付けなら薄型、収納量と扉の使い勝手なら幅134cmです。</p>
     <ul>
-      <li><i>1</i><span><b>早く届いて収納力も：</b>ラタンドッキングサイドボード（¥89,800／在庫品・最短7日発送）</span></li>
-      <li><i>2</i><span><b>薄型36cmで圧迫感なし：</b>ベーシックナチュラルサイドボード（¥91,800／受注生産・約2〜3ヶ月）</span></li>
+      <li><i>1</i><span><b>早く届いて収納力も：</b>ラタンドッキングサイドボード（{% render '6johan-price-range', handle: 'rattan-docking-side-board' %}／{% render '6johan-lead-short', handle: 'rattan-docking-side-board' %}）</span></li>
+      <li><i>2</i><span><b>薄型36cmで圧迫感なし：</b>ベーシックナチュラルサイドボード（{% render '6johan-price-range', handle: 'basic-natural-side-board' %}／{% render '6johan-lead-short', handle: 'basic-natural-side-board' %}）</span></li>
       <li><i>3</i><span><b>扉を選べる：</b>木製戸・ラタン戸から選択（ベーシック）</span></li>
     </ul>
-    <div class="pri"><span>価格帯 <b>¥89,800〜¥91,800</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
+    <div class="pri"><span>価格帯 <b>{% render '6johan-price-band', handles: 'rattan-docking-side-board,basic-natural-side-board' %}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
   </div>
   <nav class="jhb-toc" aria-label="目次">
     <span class="cap">CONTENTS</span>
@@ -33,26 +33,14 @@
         <tr><th>商品</th><th>サイズ W×D×H</th><th>価格</th><th>納期・在庫</th><th></th></tr>
       </thead>
       <tbody>
-        <tr class="rec">
-          <td><div class="p"><img src="https://cdn.shopify.com/s/files/1/0578/4430/2022/files/rattan-sideboard-134cm-main.png?v=1785390293&amp;width=160" alt="ラタンドッキングサイドボード" width="56" height="56" loading="lazy"><div class="nm">ラタンドッキングサイドボード<span class="rec-label">おすすめ</span><em>タモ材／ラタンドア</em></div></div></td>
-          <td class="dim">幅134 × 奥行45.5 × 高さ71cm<em>ラタン扉</em></td>
-          <td class="price">¥89,800<em>税込・2点以上5%OFF</em></td>
-          <td><span class="jhb-pill jhb-pill--in">最短7日発送</span></td>
-          <td><a class="jhb-btn" href="/products/rattan-docking-side-board?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=rattan-sideboard-guide&amp;utm_content=rattan-docking-side-board" data-ga-event="article_product_click" data-ga-article="rattan-sideboard-guide" data-ga-product="rattan-docking-side-board">商品ページへ</a></td>
-        </tr>
-        <tr>
-          <td><div class="p"><img src="https://cdn.shopify.com/s/files/1/0578/4430/2022/files/rattan-sideboard-120cm-main.png?v=1786342737&amp;width=160" alt="ベーシックナチュラルサイドボード" width="56" height="56" loading="lazy"><div class="nm">ベーシックナチュラルサイドボード<em>パイン材／木製戸・ラタン戸</em></div></div></td>
-          <td class="dim">幅120 × 奥行36 × 高さ76cm<em>2タイプ展開</em></td>
-          <td class="price">¥91,800<em>税込・2点以上5%OFF</em></td>
-          <td><span class="jhb-pill jhb-pill--pre">約2〜3ヶ月</span></td>
-          <td><a class="jhb-btn jhb-btn--ghost" href="/products/basic-natural-side-board?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=rattan-sideboard-guide&amp;utm_content=basic-natural-side-board" data-ga-event="article_product_click" data-ga-article="rattan-sideboard-guide" data-ga-product="basic-natural-side-board">商品ページへ</a></td>
-        </tr>
+        {%- render '6johan-article-table-row', handle: 'rattan-docking-side-board', article_handle: 'rattan-sideboard-guide', name: 'ラタンドッキングサイドボード', badge: 'おすすめ', desc: 'タモ材／ラタンドア', dims: '幅134 × 奥行45.5 × 高さ71cm', dim_note: 'ラタン扉', rec: true -%}
+        {%- render '6johan-article-table-row', handle: 'basic-natural-side-board', article_handle: 'rattan-sideboard-guide', name: 'ベーシックナチュラルサイドボード', desc: 'パイン材／木製戸・ラタン戸', dims: '幅120 × 奥行36 × 高さ76cm', dim_note: '2タイプ展開' -%}
       </tbody>
     </table>
   </div>
   <div class="jhb-hint">横にスクロールすると価格・納期・商品ページへのボタンが表示されます</div>
 </div>
-<p class="jhb-note">※ベーシックナチュラルサイドボードは木製戸・ラタン戸とも受注生産（約2〜3ヶ月）です。お急ぎの場合は在庫品のラタンドッキングサイドボードが最短7日で発送されます。</p>
+<p class="jhb-note">※価格・在庫・納期はページ表示時点の商品データです。在庫品は最短7日で発送、受注生産の商品はお届けまで約2〜3ヶ月です。最新の状況は各商品ページでご確認ください。</p>
 
 <div class="jhb-trust">
   <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h14v10H2zM16 10h4l3 3v4h-7"/><circle cx="6" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg>在庫品は最短7日発送</div>
