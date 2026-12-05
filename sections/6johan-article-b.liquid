@@ -23,7 +23,7 @@
   assign faq = article.metafields.custom.faq.value
   assign art_slug = article.handle | split: '/' | last
   assign custom_body = false
-  if art_slug == 'wooden-lounge-chair-guide' or art_slug == 'rattan-sideboard-guide' or art_slug == 'rattan-dining-chair-guide' or art_slug == 'low-table-side-table-guide' or art_slug == 'leather-lounge-chair-guide' or art_slug == 'dining-table-guide' or art_slug == 'sofa-guide' or art_slug == 'low-cabinet-tvboard-guide' or art_slug == '6jo-dining-table-120cm' or art_slug == 'dining-table-160cm-4people' or art_slug == 'furniture-carry-in-route' or art_slug == 'ceramic-top-hot-pot' or art_slug == 'ceramic-table-break' or art_slug == '6jo-half-layout-24' or art_slug == 'solid-wood-dining-table-care'
+  if art_slug == 'wooden-lounge-chair-guide' or art_slug == 'rattan-sideboard-guide' or art_slug == 'rattan-dining-chair-guide' or art_slug == 'low-table-side-table-guide' or art_slug == 'leather-lounge-chair-guide' or art_slug == 'dining-table-guide' or art_slug == 'sofa-guide' or art_slug == 'low-cabinet-tvboard-guide' or art_slug == '6jo-dining-table-120cm' or art_slug == 'dining-table-160cm-4people' or art_slug == 'furniture-carry-in-route' or art_slug == 'ceramic-top-hot-pot' or art_slug == 'ceramic-table-break' or art_slug == '6jo-half-layout-24' or art_slug == 'solid-wood-dining-table-care' or art_slug == 'dining-table-120cm-4people' or art_slug == 'low-table-height-size' or art_slug == 'dining-chair-seat-height' or art_slug == 'desk-depth-40cm'
     assign custom_body = true
   endif
 
@@ -125,6 +125,14 @@
           {%- render '6johan-body-6jo-half-layout-24' -%}
         {%- elsif art_slug == 'solid-wood-dining-table-care' -%}
           {%- render '6johan-body-solid-wood-dining-table-care' -%}
+        {%- elsif art_slug == 'dining-table-120cm-4people' -%}
+          {%- render '6johan-body-dining-table-120cm-4people' -%}
+        {%- elsif art_slug == 'low-table-height-size' -%}
+          {%- render '6johan-body-low-table-height-size' -%}
+        {%- elsif art_slug == 'dining-chair-seat-height' -%}
+          {%- render '6johan-body-dining-chair-seat-height' -%}
+        {%- elsif art_slug == 'desk-depth-40cm' -%}
+          {%- render '6johan-body-desk-depth-40cm' -%}
         {%- endif -%}
       {%- else -%}
         {{ article.content }}
