@@ -23,7 +23,7 @@
   assign faq = article.metafields.custom.faq.value
   assign art_slug = article.handle | split: '/' | last
   assign custom_body = false
-  if art_slug == 'wooden-lounge-chair-guide' or art_slug == 'rattan-sideboard-guide' or art_slug == 'rattan-dining-chair-guide' or art_slug == 'low-table-side-table-guide' or art_slug == 'leather-lounge-chair-guide' or art_slug == 'dining-table-guide' or art_slug == 'sofa-guide' or art_slug == 'low-cabinet-tvboard-guide' or art_slug == '6jo-dining-table-120cm' or art_slug == 'dining-table-160cm-4people' or art_slug == 'furniture-carry-in-route' or art_slug == 'ceramic-top-hot-pot' or art_slug == 'ceramic-table-break'
+  if art_slug == 'wooden-lounge-chair-guide' or art_slug == 'rattan-sideboard-guide' or art_slug == 'rattan-dining-chair-guide' or art_slug == 'low-table-side-table-guide' or art_slug == 'leather-lounge-chair-guide' or art_slug == 'dining-table-guide' or art_slug == 'sofa-guide' or art_slug == 'low-cabinet-tvboard-guide' or art_slug == '6jo-dining-table-120cm' or art_slug == 'dining-table-160cm-4people' or art_slug == 'furniture-carry-in-route' or art_slug == 'ceramic-top-hot-pot' or art_slug == 'ceramic-table-break' or art_slug == '6jo-half-layout-24' or art_slug == 'solid-wood-dining-table-care'
     assign custom_body = true
   endif
 
@@ -121,6 +121,10 @@
           {%- render '6johan-body-ceramic-top-hot-pot' -%}
         {%- elsif art_slug == 'ceramic-table-break' -%}
           {%- render '6johan-body-ceramic-table-break' -%}
+        {%- elsif art_slug == '6jo-half-layout-24' -%}
+          {%- render '6johan-body-6jo-half-layout-24' -%}
+        {%- elsif art_slug == 'solid-wood-dining-table-care' -%}
+          {%- render '6johan-body-solid-wood-dining-table-care' -%}
         {%- endif -%}
       {%- else -%}
         {{ article.content }}
