@@ -3,11 +3,11 @@
     <div class="cap">先に結論</div>
     <p class="big">ダイニングテーブル160cmは、4人では狭くありません。片側に2人並ぶと1人あたり80cm使えるので、60cmが下限の食卓幅から見れば<u>ゆったり側</u>です。狭く感じるのは幅ではなく、奥行きが90cm未満のときと、脚が端に寄っているとき、椅子の肘掛けが干渉するときです。</p>
     <ul>
-      <li><i>1</i><span><b>4人でゆったり・木の質感：</b>アリアルダイニングテーブル（{% render '6johan-price-range', handle: 'arial-dining-table' %}／幅160×奥行90×高さ75cm・タモ無垢天板＋クリア脚／{% render '6johan-lead-short', handle: 'arial-dining-table' %}）</span></li>
-      <li><i>2</i><span><b>4〜6人・在庫から：</b>リネアクラフトテーブル（{% render '6johan-price-range', handle: 'linea-crat-table' %}／幅180・200×奥行85×高さ75cm・タモ材／{% render '6johan-lead-short', handle: 'linea-crat-table' %}）</span></li>
-      <li><i>3</i><span><b>角を作らず4人：</b>ルミナラウンドダイニングテーブル（{% render '6johan-price-range', handle: 'lumina-round-dining-table' %}／直径130×高さ75cm・タモ天板＋ステンレス脚／{% render '6johan-lead-short', handle: 'lumina-round-dining-table' %}）</span></li>
+      <li><i>1</i><span><b>4人でゆったり・木の質感：</b>アリアルダイニングテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'arial-dining-table' -%}{%- endcapture -%}{{ _inline | strip }}／幅160×奥行90×高さ75cm・タモ無垢天板＋クリア脚／{%- capture _inline -%}{%- render '6johan-lead-short', handle: 'arial-dining-table' -%}{%- endcapture -%}{{ _inline | strip }}）</span></li>
+      <li><i>2</i><span><b>4〜6人・在庫から：</b>リネアクラフトテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'linea-crat-table' -%}{%- endcapture -%}{{ _inline | strip }}／幅180・200×奥行85×高さ75cm・タモ材／{%- capture _inline -%}{%- render '6johan-lead-short', handle: 'linea-crat-table' -%}{%- endcapture -%}{{ _inline | strip }}）</span></li>
+      <li><i>3</i><span><b>角を作らず4人：</b>ルミナラウンドダイニングテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'lumina-round-dining-table' -%}{%- endcapture -%}{{ _inline | strip }}／直径130×高さ75cm・タモ天板＋ステンレス脚／{%- capture _inline -%}{%- render '6johan-lead-short', handle: 'lumina-round-dining-table' -%}{%- endcapture -%}{{ _inline | strip }}）</span></li>
     </ul>
-    <div class="pri"><span>価格帯 <b>{% render '6johan-price-band', handles: 'arial-dining-table,linea-crat-table,lumina-round-dining-table' %}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
+    <div class="pri"><span>価格帯 <b>{%- capture _inline -%}{%- render '6johan-price-band', handles: 'arial-dining-table,linea-crat-table,lumina-round-dining-table' -%}{%- endcapture -%}{{ _inline | strip }}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
   </div>
   <nav class="jhb-toc" aria-label="目次">
     <span class="cap">CONTENTS</span>

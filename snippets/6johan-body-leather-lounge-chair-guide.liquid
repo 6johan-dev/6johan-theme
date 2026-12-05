@@ -3,11 +3,11 @@
     <div class="cap">先に結論</div>
     <p class="big">1人掛けのレザーチェアは<u>座面高37〜45cm</u>。低くて包まれる形は<u>奥行65〜76cm</u>、食事にも使うなら<u>座面高44〜45cm</u>を選びます。</p>
     <ul>
-      <li><i>1</i><span><b>くつろぎ重視：</b>レザーラウンジチェア（{% render '6johan-price-range', handle: 'leather-lounge-chair' %}／座面高37cm・フェイクレザーで手入れ簡単）</span></li>
-      <li><i>2</i><span><b>本革で長く使う：</b>レザーシートアームチェア（{% render '6johan-price-range', handle: 'lether-seat-arm-chair' %}／リアルレザー・タモ材フレーム）</span></li>
-      <li><i>3</i><span><b>ダイニング兼用：</b>アームレストレザーチェア（{% render '6johan-price-range', handle: 'armrest-leather-chair' %}／座面高45cm・アーム付き）</span></li>
+      <li><i>1</i><span><b>くつろぎ重視：</b>レザーラウンジチェア（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'leather-lounge-chair' -%}{%- endcapture -%}{{ _inline | strip }}／座面高37cm・フェイクレザーで手入れ簡単）</span></li>
+      <li><i>2</i><span><b>本革で長く使う：</b>レザーシートアームチェア（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'lether-seat-arm-chair' -%}{%- endcapture -%}{{ _inline | strip }}／リアルレザー・タモ材フレーム）</span></li>
+      <li><i>3</i><span><b>ダイニング兼用：</b>アームレストレザーチェア（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'armrest-leather-chair' -%}{%- endcapture -%}{{ _inline | strip }}／座面高45cm・アーム付き）</span></li>
     </ul>
-    <div class="pri"><span>価格帯 <b>{% render '6johan-price-band', handles: 'leather-lounge-chair,armrest-leather-chair,leather-chair,lether-seat-arm-chair' %}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
+    <div class="pri"><span>価格帯 <b>{%- capture _inline -%}{%- render '6johan-price-band', handles: 'leather-lounge-chair,armrest-leather-chair,leather-chair,lether-seat-arm-chair' -%}{%- endcapture -%}{{ _inline | strip }}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
   </div>
   <nav class="jhb-toc" aria-label="目次">
     <span class="cap">CONTENTS</span>

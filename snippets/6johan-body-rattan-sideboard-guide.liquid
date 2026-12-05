@@ -3,11 +3,11 @@
     <div class="cap">先に結論</div>
     <p class="big">奥行36cmの<u>薄型・幅120cm</u>と、<u>幅134cm・奥行45.5cm</u>の2モデル。リビングの壁付けなら薄型、収納量と扉の使い勝手なら幅134cmです。</p>
     <ul>
-      <li><i>1</i><span><b>早く届いて収納力も：</b>ラタンドッキングサイドボード（{% render '6johan-price-range', handle: 'rattan-docking-side-board' %}／{% render '6johan-lead-short', handle: 'rattan-docking-side-board' %}）</span></li>
-      <li><i>2</i><span><b>薄型36cmで圧迫感なし：</b>ベーシックナチュラルサイドボード（{% render '6johan-price-range', handle: 'basic-natural-side-board' %}／{% render '6johan-lead-short', handle: 'basic-natural-side-board' %}）</span></li>
+      <li><i>1</i><span><b>早く届いて収納力も：</b>ラタンドッキングサイドボード（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'rattan-docking-side-board' -%}{%- endcapture -%}{{ _inline | strip }}／{%- capture _inline -%}{%- render '6johan-lead-short', handle: 'rattan-docking-side-board' -%}{%- endcapture -%}{{ _inline | strip }}）</span></li>
+      <li><i>2</i><span><b>薄型36cmで圧迫感なし：</b>ベーシックナチュラルサイドボード（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'basic-natural-side-board' -%}{%- endcapture -%}{{ _inline | strip }}／{%- capture _inline -%}{%- render '6johan-lead-short', handle: 'basic-natural-side-board' -%}{%- endcapture -%}{{ _inline | strip }}）</span></li>
       <li><i>3</i><span><b>扉を選べる：</b>木製戸・ラタン戸から選択（ベーシック）</span></li>
     </ul>
-    <div class="pri"><span>価格帯 <b>{% render '6johan-price-band', handles: 'rattan-docking-side-board,basic-natural-side-board' %}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
+    <div class="pri"><span>価格帯 <b>{%- capture _inline -%}{%- render '6johan-price-band', handles: 'rattan-docking-side-board,basic-natural-side-board' -%}{%- endcapture -%}{{ _inline | strip }}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
   </div>
   <nav class="jhb-toc" aria-label="目次">
     <span class="cap">CONTENTS</span>

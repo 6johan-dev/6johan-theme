@@ -3,11 +3,11 @@
     <div class="cap">先に結論</div>
     <p class="big">テレビボードに使えるのは<u>高さ45〜53cm・奥行35〜40cm</u>の低い収納。壁面の長さに合わせて<u>幅100・120・150・180cm</u>から選びます。</p>
     <ul>
-      <li><i>1</i><span><b>壁面が短い・まず1台：</b>ナチュラルローキャビネット（{% render '6johan-price-range', handle: 'natural-low-cabinet' %}／幅100×奥行35×高さ45cm・パイン材）</span></li>
-      <li><i>2</i><span><b>50〜55V型のテレビ台に：</b>ヴィンテージウッドアプリアンスサイドボード（{% render '6johan-price-range', handle: 'vintage-wood-appliance-side-board' %}／幅150×奥行39×高さ53cm）</span></li>
-      <li><i>3</i><span><b>幅180cmで壁面を埋める：</b>アーチウッドローボード（{% render '6johan-price-range', handle: 'archwoodlowboard' %}／幅180×奥行40×高さ52cm）</span></li>
+      <li><i>1</i><span><b>壁面が短い・まず1台：</b>ナチュラルローキャビネット（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'natural-low-cabinet' -%}{%- endcapture -%}{{ _inline | strip }}／幅100×奥行35×高さ45cm・パイン材）</span></li>
+      <li><i>2</i><span><b>50〜55V型のテレビ台に：</b>ヴィンテージウッドアプリアンスサイドボード（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'vintage-wood-appliance-side-board' -%}{%- endcapture -%}{{ _inline | strip }}／幅150×奥行39×高さ53cm）</span></li>
+      <li><i>3</i><span><b>幅180cmで壁面を埋める：</b>アーチウッドローボード（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'archwoodlowboard' -%}{%- endcapture -%}{{ _inline | strip }}／幅180×奥行40×高さ52cm）</span></li>
     </ul>
-    <div class="pri"><span>価格帯 <b>{% render '6johan-price-band', handles: 'natural-low-cabinet,vintage-wood-appliance-side-board,archwoodlowboard,vintage-modern-side-board,natural-black-handle-chest-midium,natural-texture-chest' %}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
+    <div class="pri"><span>価格帯 <b>{%- capture _inline -%}{%- render '6johan-price-band', handles: 'natural-low-cabinet,vintage-wood-appliance-side-board,archwoodlowboard,vintage-modern-side-board,natural-black-handle-chest-midium,natural-texture-chest' -%}{%- endcapture -%}{{ _inline | strip }}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
   </div>
   <nav class="jhb-toc" aria-label="目次">
     <span class="cap">CONTENTS</span>

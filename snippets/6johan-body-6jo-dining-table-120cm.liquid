@@ -3,11 +3,11 @@
     <div class="cap">先に結論</div>
     <p class="big">6畳にダイニングテーブルは置けます。目安は<u>長方形なら幅120cm、丸なら直径80〜100cm</u>まで。先に「椅子を引く奥行き60cm」を両側ぶん確保して、残った面積で天板の大きさを決めれば、置けるかどうかは買う前に判定できます。</p>
     <ul>
-      <li><i>1</i><span><b>2人・通路を優先するなら：</b>シンプルラウンドテーブル（{% render '6johan-price-range', handle: 'simple-round-table' %}／直径70×高さ74cm・MDF天板＋スチール脚）</span></li>
-      <li><i>2</i><span><b>2人・木の質感を取るなら：</b>ソリッドレッグテーブル（{% render '6johan-price-range', handle: 'solid-leg-table' %}／幅80×奥行80×高さ75cm・タモ材）</span></li>
-      <li><i>3</i><span><b>6畳で4人を囲むなら：</b>ウッドサークルテーブル（{% render '6johan-price-range', handle: 'wood-circle-table' %}／直径80・90・100cm・合板突板＋ブナ脚／{% render '6johan-lead-short', handle: 'wood-circle-table' %}）</span></li>
+      <li><i>1</i><span><b>2人・通路を優先するなら：</b>シンプルラウンドテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'simple-round-table' -%}{%- endcapture -%}{{ _inline | strip }}／直径70×高さ74cm・MDF天板＋スチール脚）</span></li>
+      <li><i>2</i><span><b>2人・木の質感を取るなら：</b>ソリッドレッグテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'solid-leg-table' -%}{%- endcapture -%}{{ _inline | strip }}／幅80×奥行80×高さ75cm・タモ材）</span></li>
+      <li><i>3</i><span><b>6畳で4人を囲むなら：</b>ウッドサークルテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'wood-circle-table' -%}{%- endcapture -%}{{ _inline | strip }}／直径80・90・100cm・合板突板＋ブナ脚／{%- capture _inline -%}{%- render '6johan-lead-short', handle: 'wood-circle-table' -%}{%- endcapture -%}{{ _inline | strip }}）</span></li>
     </ul>
-    <div class="pri"><span>価格帯 <b>{% render '6johan-price-band', handles: 'wood-circle-table,simple-round-table,solid-leg-table,solid-wood-steel-table,smooth-dining-table,gallery-round-table' %}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
+    <div class="pri"><span>価格帯 <b>{%- capture _inline -%}{%- render '6johan-price-band', handles: 'wood-circle-table,simple-round-table,solid-leg-table,solid-wood-steel-table,smooth-dining-table,gallery-round-table' -%}{%- endcapture -%}{{ _inline | strip }}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
   </div>
   <nav class="jhb-toc" aria-label="目次">
     <span class="cap">CONTENTS</span>

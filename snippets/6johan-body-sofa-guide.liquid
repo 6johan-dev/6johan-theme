@@ -3,11 +3,11 @@
     <div class="cap">先に結論</div>
     <p class="big">ソファは<u>幅より先に、搬入経路と座面高</u>で決めると失敗しません。1人掛けなら幅85〜105cm、2人掛けなら127〜160cm、3人掛けなら210cmが目安です。</p>
     <ul>
-      <li><i>1</i><span><b>まず1台・すぐ届くもの：</b>ブロックソファ（{% render '6johan-price-range', handle: 'block-sofa' %}／幅85×奥行85×高さ70cm・リネン）</span></li>
-      <li><i>2</i><span><b>省スペースの2人掛け：</b>ナチュラルレザーソファ（{% render '6johan-price-range', handle: 'natural-leather-sofa' %}／幅127×奥行70×高さ78cm・座面高43cm）</span></li>
+      <li><i>1</i><span><b>まず1台・すぐ届くもの：</b>ブロックソファ（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'block-sofa' -%}{%- endcapture -%}{{ _inline | strip }}／幅85×奥行85×高さ70cm・リネン）</span></li>
+      <li><i>2</i><span><b>省スペースの2人掛け：</b>ナチュラルレザーソファ（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'natural-leather-sofa' -%}{%- endcapture -%}{{ _inline | strip }}／幅127×奥行70×高さ78cm・座面高43cm）</span></li>
       <li><i>3</i><span><b>3人でゆったり：</b>リネンボックスフルソファ 3人掛け（¥316,000／幅210×奥行90×高さ80cm）</span></li>
     </ul>
-    <div class="pri"><span>価格帯 <b>{% render '6johan-price-band', handles: 'block-sofa,natural-leather-sofa,cocoon-modern-sofa,linen-box-short-sofa,linen-box-full-sofa' %}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
+    <div class="pri"><span>価格帯 <b>{%- capture _inline -%}{%- render '6johan-price-band', handles: 'block-sofa,natural-leather-sofa,cocoon-modern-sofa,linen-box-short-sofa,linen-box-full-sofa' -%}{%- endcapture -%}{{ _inline | strip }}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
   </div>
   <nav class="jhb-toc" aria-label="目次">
     <span class="cap">CONTENTS</span>

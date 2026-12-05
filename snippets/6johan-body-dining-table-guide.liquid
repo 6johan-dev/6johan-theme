@@ -3,11 +3,11 @@
     <div class="cap">先に結論</div>
     <p class="big">2人で使うなら<u>直径80cm前後</u>、4人なら<u>幅160cmか直径130cm</u>。人数で天板の大きさを決めてから、形（丸・正方形・長方形）と脚の素材で選ぶと失敗しません。</p>
     <ul>
-      <li><i>1</i><span><b>2人・置く場所が狭いなら：</b>ソリッドレッグテーブル（{% render '6johan-price-range', handle: 'solid-leg-table' %}／幅80×奥行80×高さ75cm・タモ材）</span></li>
-      <li><i>2</i><span><b>4人でゆったり使うなら：</b>アリアルダイニングテーブル（{% render '6johan-price-range', handle: 'arial-dining-table' %}／幅160×奥行90×高さ75cm・タモ無垢天板）</span></li>
-      <li><i>3</i><span><b>円形で4〜6人なら：</b>ルミナラウンドダイニングテーブル（{% render '6johan-price-range', handle: 'lumina-round-dining-table' %}／直径130×高さ75cm）</span></li>
+      <li><i>1</i><span><b>2人・置く場所が狭いなら：</b>ソリッドレッグテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'solid-leg-table' -%}{%- endcapture -%}{{ _inline | strip }}／幅80×奥行80×高さ75cm・タモ材）</span></li>
+      <li><i>2</i><span><b>4人でゆったり使うなら：</b>アリアルダイニングテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'arial-dining-table' -%}{%- endcapture -%}{{ _inline | strip }}／幅160×奥行90×高さ75cm・タモ無垢天板）</span></li>
+      <li><i>3</i><span><b>円形で4〜6人なら：</b>ルミナラウンドダイニングテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'lumina-round-dining-table' -%}{%- endcapture -%}{{ _inline | strip }}／直径130×高さ75cm）</span></li>
     </ul>
-    <div class="pri"><span>価格帯 <b>{% render '6johan-price-band', handles: 'solid-leg-table,simple-round-table,solid-wood-steel-table,smooth-dining-table,arial-dining-table,lumina-round-dining-table' %}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
+    <div class="pri"><span>価格帯 <b>{%- capture _inline -%}{%- render '6johan-price-band', handles: 'solid-leg-table,simple-round-table,solid-wood-steel-table,smooth-dining-table,arial-dining-table,lumina-round-dining-table' -%}{%- endcapture -%}{{ _inline | strip }}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
   </div>
   <nav class="jhb-toc" aria-label="目次">
     <span class="cap">CONTENTS</span>

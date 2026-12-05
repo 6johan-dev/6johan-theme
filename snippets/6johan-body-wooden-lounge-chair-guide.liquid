@@ -3,11 +3,11 @@
     <div class="cap">先に結論</div>
     <p class="big">1人掛けは<u>幅57〜71cm</u>、くつろぎ重視なら<u>奥行75cm</u>。リビングなら<u>座面高36〜40cm</u>でソファと高さを揃えるのが基本です。</p>
     <ul>
-      <li><i>1</i><span><b>ゆったり包まれる：</b>オーガニックラウンジチェア（{% render '6johan-price-range', handle: 'lounge-organic-chair' %}／ナチュラルは最短7日発送）</span></li>
-      <li><i>2</i><span><b>価格と座り心地のバランス：</b>ラタンサプルラウンジチェア（{% render '6johan-price-range', handle: 'rattan-supple-lounge-chair' %}／在庫カラーは最短7日発送）</span></li>
-      <li><i>3</i><span><b>低めでリラックス：</b>ラタンリラックスチェア（{% render '6johan-price-range', handle: 'rattan-relax-chair' %}／チェリーのみ在庫）</span></li>
+      <li><i>1</i><span><b>ゆったり包まれる：</b>オーガニックラウンジチェア（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'lounge-organic-chair' -%}{%- endcapture -%}{{ _inline | strip }}／ナチュラルは最短7日発送）</span></li>
+      <li><i>2</i><span><b>価格と座り心地のバランス：</b>ラタンサプルラウンジチェア（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'rattan-supple-lounge-chair' -%}{%- endcapture -%}{{ _inline | strip }}／在庫カラーは最短7日発送）</span></li>
+      <li><i>3</i><span><b>低めでリラックス：</b>ラタンリラックスチェア（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'rattan-relax-chair' -%}{%- endcapture -%}{{ _inline | strip }}／チェリーのみ在庫）</span></li>
     </ul>
-    <div class="pri"><span>価格帯 <b>{% render '6johan-price-band', handles: 'lounge-organic-chair,rattan-supple-lounge-chair,rattan-relax-chair' %}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
+    <div class="pri"><span>価格帯 <b>{%- capture _inline -%}{%- render '6johan-price-band', handles: 'lounge-organic-chair,rattan-supple-lounge-chair,rattan-relax-chair' -%}{%- endcapture -%}{{ _inline | strip }}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
   </div>
   <nav class="jhb-toc" aria-label="目次">
     <span class="cap">CONTENTS</span>

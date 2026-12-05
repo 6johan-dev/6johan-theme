@@ -3,11 +3,11 @@
     <div class="cap">先に結論</div>
     <p class="big">ダイニング用のラタンチェアは<u>座面高43〜46cm</u>。天板高75cmのテーブルと合わせるなら、座面との差<u>30cm前後</u>が食事しやすい目安です。</p>
     <ul>
-      <li><i>1</i><span><b>迷ったらこの1脚：</b>ナチュラルラタンチェア（{% render '6johan-price-range', handle: 'natural-rattan-chair' %}／座面高43cm・タモ材フレーム）</span></li>
-      <li><i>2</i><span><b>予算を抑える：</b>シルバーフレームラタンチェア（{% render '6johan-price-range', handle: 'silver-frame-rattan-chair' %}／座面高46cm・しなるカンチレバー）</span></li>
-      <li><i>3</i><span><b>ゆったり座る：</b>ラタンラウンドアームチェア（{% render '6johan-price-range', handle: 'rattan-round-arm-chair' %}／幅60cm・アーム付き）</span></li>
+      <li><i>1</i><span><b>迷ったらこの1脚：</b>ナチュラルラタンチェア（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'natural-rattan-chair' -%}{%- endcapture -%}{{ _inline | strip }}／座面高43cm・タモ材フレーム）</span></li>
+      <li><i>2</i><span><b>予算を抑える：</b>シルバーフレームラタンチェア（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'silver-frame-rattan-chair' -%}{%- endcapture -%}{{ _inline | strip }}／座面高46cm・しなるカンチレバー）</span></li>
+      <li><i>3</i><span><b>ゆったり座る：</b>ラタンラウンドアームチェア（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'rattan-round-arm-chair' -%}{%- endcapture -%}{{ _inline | strip }}／幅60cm・アーム付き）</span></li>
     </ul>
-    <div class="pri"><span>価格帯 <b>{% render '6johan-price-band', handles: 'natural-rattan-chair,silver-frame-rattan-chair,rattan-armrest-chair,rattan-round-arm-chair,paper-code-chair' %}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
+    <div class="pri"><span>価格帯 <b>{%- capture _inline -%}{%- render '6johan-price-band', handles: 'natural-rattan-chair,silver-frame-rattan-chair,rattan-armrest-chair,rattan-round-arm-chair,paper-code-chair' -%}{%- endcapture -%}{{ _inline | strip }}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
   </div>
   <nav class="jhb-toc" aria-label="目次">
     <span class="cap">CONTENTS</span>

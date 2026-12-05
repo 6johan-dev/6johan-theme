@@ -3,11 +3,11 @@
     <div class="cap">先に結論</div>
     <p class="big">ソファ前のローテーブルは<u>天板高38〜42cm</u>、ソファ横のサイドテーブルは<u>50〜66cm</u>。基準はソファの座面高（40〜43cm）と肘掛けの高さです。</p>
     <ul>
-      <li><i>1</i><span><b>ソファ前に置くなら：</b>ベーシックテクスチャーローテーブル（{% render '6johan-price-range', handle: 'basic-texture-low-table' %}／W120×D55×H42cm）</span></li>
-      <li><i>2</i><span><b>ソファ横に置くなら：</b>ナチュラルモダンサイドテーブル（{% render '6johan-price-range', handle: 'natural-modern-circle-side-table' %}／直径45×H50cm・ガラス天板）</span></li>
-      <li><i>3</i><span><b>丸い天板で動きやすく：</b>ナチュラルモダンサークルセンターテーブル（{% render '6johan-price-range', handle: 'natural-modern-circle-center-table' %}／直径70×H38cm）</span></li>
+      <li><i>1</i><span><b>ソファ前に置くなら：</b>ベーシックテクスチャーローテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'basic-texture-low-table' -%}{%- endcapture -%}{{ _inline | strip }}／W120×D55×H42cm）</span></li>
+      <li><i>2</i><span><b>ソファ横に置くなら：</b>ナチュラルモダンサイドテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'natural-modern-circle-side-table' -%}{%- endcapture -%}{{ _inline | strip }}／直径45×H50cm・ガラス天板）</span></li>
+      <li><i>3</i><span><b>丸い天板で動きやすく：</b>ナチュラルモダンサークルセンターテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'natural-modern-circle-center-table' -%}{%- endcapture -%}{{ _inline | strip }}／直径70×H38cm）</span></li>
     </ul>
-    <div class="pri"><span>価格帯 <b>{% render '6johan-price-band', handles: 'basic-texture-low-table,natural-modern-circle-center-table,v-leg-low-table,the-low-table-long,natural-modern-circle-side-table,the-low-table-short' %}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
+    <div class="pri"><span>価格帯 <b>{%- capture _inline -%}{%- render '6johan-price-band', handles: 'basic-texture-low-table,natural-modern-circle-center-table,v-leg-low-table,the-low-table-long,natural-modern-circle-side-table,the-low-table-short' -%}{%- endcapture -%}{{ _inline | strip }}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
   </div>
   <nav class="jhb-toc" aria-label="目次">
     <span class="cap">CONTENTS</span>
