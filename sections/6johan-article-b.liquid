@@ -1,4 +1,9 @@
 {{ '6johan-article-b.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  記事内カート（snippets/6johan-article-buy-form.liquid）のAjax追加には product-form.js が要る。
+  Dawnでは商品/コレクションのセクションでしか読み込んでいないため、記事ページ用にここで読み込む。
+{%- endcomment -%}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 
 {%- comment -%}
   6JOHAN MAGAZINE — 記事テンプレート 案B（スマート比較・即決型）
