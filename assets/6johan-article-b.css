@@ -378,7 +378,7 @@
   .jhb-chips span { font-size: 9px; }
   .jhb-card .jhb-btn { font-size: 10.5px; padding: 9px 10px; margin-top: 10px; }
   .jhb-buy { padding-top: 10px; }
-  .jhb-buy__select { font-size: 11px; padding: 8px 26px 8px 9px; background-position: calc(100% - 14px) 53%, calc(100% - 9px) 53%; }
+  .jhb-buy__select { font-size: 10.5px; padding: 8px 24px 8px 9px; background-position: calc(100% - 13px) 53%, calc(100% - 8px) 53%; }
   .jhb-buybtn { font-size: 11px; padding: 11px 8px; letter-spacing: 0.04em; }
   .jhb-buy__link { font-size: 10.5px; margin-top: 8px; }
 

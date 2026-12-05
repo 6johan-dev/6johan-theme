@@ -78,7 +78,7 @@
                 data-prop="{{ _vprop | escape }}"
                 {% if v.id == _pv.id %}selected{% endif %}
               >
-                {{- v.title | escape }}｜{{ v.price | money -}}
+                {{- v.title | escape -}}
               </option>
             {%- endif -%}
           {%- endfor -%}
