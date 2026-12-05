@@ -76,6 +76,8 @@
                 value="{{ v.id }}"
                 data-price="{{ v.price | money | escape }}"
                 data-prop="{{ _vprop | escape }}"
+                data-state="{{ _vds[0] }}"
+                data-lead="{{ _vds[1] }}"
                 {% if v.id == _pv.id %}selected{% endif %}
               >
                 {{- v.title | escape -}}

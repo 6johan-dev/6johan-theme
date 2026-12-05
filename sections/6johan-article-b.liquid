@@ -257,6 +257,17 @@
       var card = sel.closest('.jhb-card');
       var price = card ? card.querySelector('[data-buy-price]') : null;
       if (price && opt.getAttribute('data-price')) price.innerHTML = opt.getAttribute('data-price') + '<em>税込</em>';
+      var pill = card ? card.querySelector('.jhb-card__img .jhb-pill') : null;
+      var state = opt.getAttribute('data-state');
+      if (pill && state) {
+        if (state === 'instock') {
+          pill.className = 'jhb-pill jhb-pill--in';
+          pill.textContent = '最短7日発送';
+        } else {
+          pill.className = 'jhb-pill jhb-pill--pre';
+          pill.textContent = opt.getAttribute('data-lead') || '約2〜3ヶ月';
+        }
+      }
       var btn = sel.form.querySelector('.jhb-buybtn');
       if (btn) {
         var digits = (opt.getAttribute('data-price') || '').replace(/[^0-9]/g, '');
