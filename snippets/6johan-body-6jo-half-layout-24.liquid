@@ -3,11 +3,11 @@
     <div class="cap">先に結論</div>
     <p class="big">6畳半（10.53㎡）は、家具を減らさなくても広く見せられます。効くのは面積ではなく<u>「通り道60cm」を先に引く・家具の背の高さを揃える・脚の見える家具で床をつなぐ</u>の3つ。この3つを守れば、6畳半でも主役になる家具を1点は置けます。</p>
     <ul>
-      <li><i>1</i><span><b>まず椅子1脚から試すなら：</b>ナチュラルラタンチェア（{% render '6johan-price-range', handle: 'natural-rattan-chair' %}／幅43×奥行47×高さ82cm・座面高43cm・ウッドフレーム＋ラタン座面）</span></li>
-      <li><i>2</i><span><b>主役を1点だけ置くなら：</b>ウッドサークルテーブル（{% render '6johan-price-range', handle: 'wood-circle-table' %}／直径80・90・100cm・高さ75cm・合板突板＋ブナ一本脚）</span></li>
-      <li><i>3</i><span><b>2人で食べる最小構成なら：</b>シンプルラウンドテーブル（{% render '6johan-price-range', handle: 'simple-round-table' %}／直径60・70・80cm・高さ74cm・MDF天板＋スチール脚）</span></li>
+      <li><i>1</i><span><b>まず椅子1脚から試すなら：</b>ナチュラルラタンチェア（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'natural-rattan-chair' -%}{%- endcapture -%}{{ _inline | strip }}／幅43×奥行47×高さ82cm・座面高43cm・ウッドフレーム＋ラタン座面）</span></li>
+      <li><i>2</i><span><b>主役を1点だけ置くなら：</b>ウッドサークルテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'wood-circle-table' -%}{%- endcapture -%}{{ _inline | strip }}／直径80・90・100cm・高さ75cm・合板突板＋ブナ一本脚）</span></li>
+      <li><i>3</i><span><b>2人で食べる最小構成なら：</b>シンプルラウンドテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'simple-round-table' -%}{%- endcapture -%}{{ _inline | strip }}／直径60・70・80cm・高さ74cm・MDF天板＋スチール脚）</span></li>
     </ul>
-    <div class="pri"><span>価格帯 <b>{% render '6johan-price-band', handles: 'natural-rattan-chair,simple-round-table,basic-texture-low-table,wood-circle-table,archwoodlowboard,linen-box-short-sofa' %}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
+    <div class="pri"><span>価格帯 <b>{%- capture _inline -%}{%- render '6johan-price-band', handles: 'natural-rattan-chair,simple-round-table,basic-texture-low-table,wood-circle-table,archwoodlowboard,linen-box-short-sofa' -%}{%- endcapture -%}{{ _inline | strip }}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
   </div>
   <nav class="jhb-toc" aria-label="目次">
     <span class="cap">CONTENTS</span>

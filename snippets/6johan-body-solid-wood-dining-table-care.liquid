@@ -3,11 +3,11 @@
     <div class="cap">先に結論</div>
     <p class="big">無垢材ダイニングテーブルのデメリットは、<u>反り・シミ・熱と変色</u>の3つに集約されます。どれも「湿度40〜60%を保つ」「水と油をそのまま放置しない」「熱いものはコースターを敷く」で実務的に抑えられます。逆に、この3つを守れない部屋なら、無垢は選ばないほうが後悔しません。</p>
     <ul>
-      <li><i>1</i><span><b>4人・160cmで無垢を選ぶなら：</b>アリアルダイニングテーブル（{% render '6johan-price-range', handle: 'arial-dining-table' %}／W160×D90×H75cm・天板タモ無垢材・脚強化プラスチック）</span></li>
-      <li><i>2</i><span><b>2人・80cmで無垢を選ぶなら：</b>ソリッドレッグテーブル（{% render '6johan-price-range', handle: 'solid-leg-table' %}／W80×D80×H75cm・タモ材）</span></li>
-      <li><i>3</i><span><b>椅子まで無垢で揃えるなら：</b>オーセンティックウッドチェア（{% render '6johan-price-range', handle: 'authentic-wood-chair' %}／W55×D54×H75cm・座面高44cm・タモ材）</span></li>
+      <li><i>1</i><span><b>4人・160cmで無垢を選ぶなら：</b>アリアルダイニングテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'arial-dining-table' -%}{%- endcapture -%}{{ _inline | strip }}／W160×D90×H75cm・天板タモ無垢材・脚強化プラスチック）</span></li>
+      <li><i>2</i><span><b>2人・80cmで無垢を選ぶなら：</b>ソリッドレッグテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'solid-leg-table' -%}{%- endcapture -%}{{ _inline | strip }}／W80×D80×H75cm・タモ材）</span></li>
+      <li><i>3</i><span><b>椅子まで無垢で揃えるなら：</b>オーセンティックウッドチェア（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'authentic-wood-chair' -%}{%- endcapture -%}{{ _inline | strip }}／W55×D54×H75cm・座面高44cm・タモ材）</span></li>
     </ul>
-    <div class="pri"><span>価格帯 <b>{% render '6johan-price-band', handles: 'solid-leg-table,arial-dining-table,authentic-wood-chair,lumina-round-dining-table' %}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
+    <div class="pri"><span>価格帯 <b>{%- capture _inline -%}{%- render '6johan-price-band', handles: 'solid-leg-table,arial-dining-table,authentic-wood-chair,lumina-round-dining-table' -%}{%- endcapture -%}{{ _inline | strip }}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
   </div>
   <nav class="jhb-toc" aria-label="目次">
     <span class="cap">CONTENTS</span>
