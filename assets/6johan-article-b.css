@@ -410,3 +410,5 @@
 .jhb-table--fees th { text-align: center; }
 .jhb-table--fees th:first-child,
 .jhb-table--fees td:first-child { text-align: left; }
+.jhb-table--fees th:last-child,
+.jhb-table--fees td:last-child { width: 18%; text-align: center; }
