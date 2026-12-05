@@ -399,3 +399,14 @@
 }
 
 /* synctest-20261120T2030 */
+
+/* ---------- 送料表（5列・固定レイアウト） ---------- */
+.jhb-table--fees { table-layout: fixed; min-width: 640px; }
+.jhb-table--fees th,
+.jhb-table--fees td { width: 18%; }
+.jhb-table--fees th:first-child,
+.jhb-table--fees td:first-child { width: 28%; min-width: 140px; }
+.jhb-table--fees td { text-align: center; }
+.jhb-table--fees th { text-align: center; }
+.jhb-table--fees th:first-child,
+.jhb-table--fees td:first-child { text-align: left; }
