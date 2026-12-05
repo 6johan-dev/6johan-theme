@@ -1,0 +1,112 @@
+{%- comment -%}
+  6JOHAN MAGAZINE — 記事内の商品カード（カート直結）
+  記事の「買い場」に置く商品カード。写真・商品名・実寸チップ・価格・納期はLiquidで描画し、
+  その場でカートに追加できる（商品ページを経由しない）。
+
+  - 価格・在庫・納期は商品データから自動（記事側に価格を書かない＝二重管理をなくす）
+  - 在庫ありのバリエーションを自動選択（売り切れの色は選択肢に出さない）
+  - 全バリエーション在庫切れのときは、カートボタンを出さず「在庫切れ」表示＋商品ページ導線だけにする
+  - 「商品ページを見る」はカード下部の控えめなテキストリンク（主導線はカート）
+
+  Accepts:
+    - handle         : {String} 商品ハンドル（必須。product を渡す場合は省略可）
+    - product        : {Object} 商品オブジェクト（任意）
+    - article_handle : {String} 記事ハンドル（UTM・GA4用）
+    - chips          : {String} 'W800|D800|H750|タモ材' のように | 区切り（任意）
+    - image          : {String} 画像URL（任意。既定は商品の featured_image）
+    - image_alt      : {String} 画像のalt（任意）
+    - note           : {String} カード下の小さな注記（任意）
+{%- endcomment -%}
+{%- liquid
+  assign _p = product
+  if _p == blank and handle != blank
+    assign _p = all_products[handle]
+  endif
+
+  assign _price_min = 0
+  assign _price_max = 0
+  assign _has_price = false
+  assign _avail_count = 0
+  for v in _p.variants
+    if v.available
+      assign _avail_count = _avail_count | plus: 1
+      if _has_price
+        if v.price < _price_min
+          assign _price_min = v.price
+        endif
+        if v.price > _price_max
+          assign _price_max = v.price
+        endif
+      else
+        assign _price_min = v.price
+        assign _price_max = v.price
+        assign _has_price = true
+      endif
+    endif
+  endfor
+
+  assign _pv = nil
+  for v in _p.variants
+    if v.available and v.inventory_management == 'shopify' and v.inventory_quantity > 0
+      assign _pv = v
+      break
+    endif
+  endfor
+  if _pv == nil
+    for v in _p.variants
+      if v.available
+        assign _pv = v
+        break
+      endif
+    endfor
+  endif
+
+  assign _utm = '?utm_source=blog&utm_medium=article&utm_campaign=' | append: article_handle | append: '&utm_content=' | append: _p.handle
+  assign _chips = chips | split: '|'
+  assign _alt = image_alt | default: _p.title
+-%}
+{%- if _p != blank -%}
+  {%- capture _ds -%}{%- render '6johan-delivery-state', variant: _pv, product: _p -%}{%- endcapture -%}
+  {%- assign _ds = _ds | strip | split: '|' -%}
+  {%- assign _st = _ds[0] -%}
+  {%- assign _lead = _ds[1] -%}
+
+  <article class="jhb-card">
+    <a class="jhb-card__img" href="{{ _p.url }}{{ _utm }}" aria-label="{{ _p.title | escape }}" data-ga-event="article_product_click" data-ga-article="{{ article_handle | escape }}" data-ga-product="{{ _p.handle | escape }}">
+      {%- if image != blank -%}
+        <img src="{{ image }}" alt="{{ _alt | escape }}" loading="lazy">
+      {%- elsif _p.featured_image -%}
+        {{ _p.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: _alt }}
+      {%- endif -%}
+      {%- if _pv == nil -%}
+        <span class="jhb-pill jhb-pill--out">在庫切れ</span>
+      {%- elsif _st == 'instock' -%}
+        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
+      {%- else -%}
+        <span class="jhb-pill jhb-pill--pre">{{ _lead | default: '約2〜3ヶ月' }}</span>
+      {%- endif -%}
+    </a>
+    <div class="jhb-card__body">
+      <div class="jhb-card__name">{{ _p.title }}</div>
+      {%- if chips != blank -%}
+        <div class="jhb-chips">
+          {%- for c in _chips -%}<span>{{ c | strip }}</span>{%- endfor -%}
+        </div>
+      {%- endif -%}
+      <div class="jhb-card__price" data-buy-price>
+        {%- if _has_price -%}
+          {{ _price_min | money }}{% if _price_max > _price_min %}〜{% endif %}<em>税込</em>
+        {%- else -%}
+          {{ _p.price | money }}<em>税込</em>
+        {%- endif -%}
+      </div>
+      {%- if _pv != nil -%}
+        {%- render '6johan-article-buy-form', product: _p, article_handle: article_handle -%}
+      {%- endif -%}
+      <a class="jhb-buy__link" href="{{ _p.url }}{{ _utm }}" data-ga-event="article_product_click" data-ga-article="{{ article_handle | escape }}" data-ga-product="{{ _p.handle | escape }}">商品ページを見る</a>
+      {%- if note != blank -%}
+        <p class="jhb-buy__note">{{ note }}</p>
+      {%- endif -%}
+    </div>
+  </article>
+{%- endif -%}

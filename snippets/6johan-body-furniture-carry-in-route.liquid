@@ -161,42 +161,9 @@
     <div class="r">画像をクリックで商品ページへ</div>
   </div>
   <div class="jhb-cards">
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/solid-leg-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=furniture-carry-in-route&amp;utm_content=solid-leg-table" aria-label="ソリッドレッグテーブル">
-        <img src="https://6johan.com/cdn/shop/products/square-dining-table-80cm-ash-main.png?v=1786080985&amp;width=900" alt="ソリッドレッグテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ソリッドレッグテーブル</div>
-        <div class="jhb-chips"><span>W800</span><span>D800</span><span>H750</span><span>脚を取り付け</span></div>
-        <div class="jhb-card__price">¥70,380<em>税込</em></div>
-        <a class="jhb-btn" href="/products/solid-leg-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=furniture-carry-in-route&amp;utm_content=solid-leg-table" data-ga-event="article_product_click" data-ga-article="furniture-carry-in-route" data-ga-product="solid-leg-table">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/simple-round-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=furniture-carry-in-route&amp;utm_content=simple-round-table" aria-label="シンプルラウンドテーブル">
-        <img src="https://6johan.com/cdn/shop/products/simple-round-table-main.jpg?v=1787636623&amp;width=900" alt="シンプルラウンドテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">シンプルラウンドテーブル</div>
-        <div class="jhb-chips"><span>直径70</span><span>H74</span><span>MDF＋スチール</span></div>
-        <div class="jhb-card__price">¥18,000<em>税込</em></div>
-        <a class="jhb-btn" href="/products/simple-round-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=furniture-carry-in-route&amp;utm_content=simple-round-table" data-ga-event="article_product_click" data-ga-article="furniture-carry-in-route" data-ga-product="simple-round-table">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/arial-dining-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=furniture-carry-in-route&amp;utm_content=arial-dining-table" aria-label="アリアルダイニングテーブル">
-        <img src="https://6johan.com/cdn/shop/files/ash-wood-dining-table-160cm-main.png?v=1785144669&amp;width=900" alt="アリアルダイニングテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">約2〜3ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">アリアルダイニングテーブル</div>
-        <div class="jhb-chips"><span>W1600</span><span>D900</span><span>H750</span><span>タモ無垢</span></div>
-        <div class="jhb-card__price">¥125,000<em>税込</em></div>
-        <a class="jhb-btn" href="/products/arial-dining-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=furniture-carry-in-route&amp;utm_content=arial-dining-table" data-ga-event="article_product_click" data-ga-article="furniture-carry-in-route" data-ga-product="arial-dining-table">商品ページへ</a>
-      </div>
-    </article>
+    {%- render '6johan-article-buy-card', handle: 'solid-leg-table', article_handle: 'furniture-carry-in-route', chips: 'W800|D800|H750|脚を取り付け', image: 'https://6johan.com/cdn/shop/products/square-dining-table-80cm-ash-main.png?v=1786080985&amp;width=900', image_alt: 'ソリッドレッグテーブル' -%}
+    {%- render '6johan-article-buy-card', handle: 'simple-round-table', article_handle: 'furniture-carry-in-route', chips: '直径70|H74|MDF＋スチール', image: 'https://6johan.com/cdn/shop/products/simple-round-table-main.jpg?v=1787636623&amp;width=900', image_alt: 'シンプルラウンドテーブル' -%}
+    {%- render '6johan-article-buy-card', handle: 'arial-dining-table', article_handle: 'furniture-carry-in-route', chips: 'W1600|D900|H750|タモ無垢', image: 'https://6johan.com/cdn/shop/files/ash-wood-dining-table-160cm-main.png?v=1785144669&amp;width=900', image_alt: 'アリアルダイニングテーブル' -%}
   </div>
 </div>
 
@@ -205,14 +172,7 @@
     <div class="l"><span class="num">12</span><h2>よくある質問</h2></div>
     <div class="r">寸法の相談はチャットで</div>
   </div>
-  <div class="jhb-faq">
-    <details><summary><span class="q">Q</span>搬入経路はどこまで測ればいいですか？</summary><div class="a"><span class="q">A</span><p>玄関・廊下・エレベーター・部屋の入口の4か所と、建物の入口です。それぞれ「通れる幅」を測り、巾木とドアの開閉ぶんを引いてください。いちばん狭いところが、家具の上限になります。</p></div></details>
-    <details><summary><span class="q">Q</span>玄関の幅が80cmでも160cmのテーブルは入りますか？</summary><div class="a"><span class="q">A</span><p>多くの場合入ります。天板を立てて、ドアの開口に対して斜めにすれば、必要な幅は天板の厚み＋角度ぶんに減ります。ただし立てた高さが160cmになるので、エレベーターや廊下の天井高に収まるかを確認してください。</p></div></details>
-    <details><summary><span class="q">Q</span>エレベーターに入らない場合はどうなりますか？</summary><div class="a"><span class="q">A</span><p>階段での搬入になりますが、共用部の使用に制限がある建物も多く、現実的には難しいことがあります。受注生産の商品は納期が2〜3ヶ月かかるため、注文前の確認が大切です。寸法が分かれば、チャットで一緒に確認します。</p></div></details>
-    <details><summary><span class="q">Q</span>搬入は玄関先までですか？設置はしてもらえますか？</summary><div class="a"><span class="q">A</span><p>玄関先までのお届けです。集合住宅は建物の指定場所までになります。開梱・設置・梱包材の回収は行っていません。設置が必要な場合は、ご注文前にチャットでご相談ください。</p></div></details>
-    <details><summary><span class="q">Q</span>組み立ては必要ですか？</summary><div class="a"><span class="q">A</span><p>多くの商品は完成品でお届けします。テーブルは脚の取り付けが必要なものが多く、組み立てが必要な商品は商品ページにその旨と必要な工具を記載しています。工具が付属している場合は、届いてすぐ組み立てられます。</p></div></details>
-    <details><summary><span class="q">Q</span>配達日時は指定できますか？</summary><div class="a"><span class="q">A</span><p>できます。出荷時に佐川急便の追跡番号をメールでお知らせするので、配達日時の指定・変更が可能です。受注生産品は製造完了後に出荷のご案内をします。管理会社の指定時間がある場合は、その時間帯に合わせて調整してください。</p></div></details>
-  </div>
+  {%- render '6johan-article-faq', article: article -%}
 </div>
 
 <div class="jhb-links">

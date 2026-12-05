@@ -220,7 +220,7 @@
   </div>
 </div>
 
-{%- comment -%} 記事→商品クリックの計測（GA4: article_product_click） {%- endcomment -%}
+{%- comment -%} 記事→商品クリック／記事内カート追加の計測（GA4） {%- endcomment -%}
 <script>
   (function () {
     function send(name, params) {
@@ -231,12 +231,34 @@
     document.addEventListener('click', function (e) {
       var el = e.target.closest ? e.target.closest('[data-ga-event]') : null;
       if (!el) return;
-      send(el.getAttribute('data-ga-event'), {
+      var params = {
         article: el.getAttribute('data-ga-article') || '',
         product: el.getAttribute('data-ga-product') || '',
         link_url: el.getAttribute('href') || ''
-      });
+      };
+      var value = el.getAttribute('data-ga-value');
+      if (value) params.value = parseFloat(value);
+      send(el.getAttribute('data-ga-event'), params);
     }, true);
+
+    // 記事内カート: サイズ・カラーを選び直したら、価格表示と配送区分をそのバリエーションに合わせる
+    document.addEventListener('change', function (e) {
+      var sel = e.target.closest ? e.target.closest('[data-buy-select]') : null;
+      if (!sel || !sel.form) return;
+      var opt = sel.options[sel.selectedIndex];
+      if (!opt) return;
+      var prop = sel.form.querySelector('[data-buy-prop]');
+      if (prop && opt.getAttribute('data-prop')) prop.value = opt.getAttribute('data-prop');
+      var card = sel.closest('.jhb-card');
+      var price = card ? card.querySelector('[data-buy-price]') : null;
+      if (price && opt.getAttribute('data-price')) price.innerHTML = opt.getAttribute('data-price') + '<em>税込</em>';
+      var btn = sel.form.querySelector('.jhb-buybtn');
+      if (btn) {
+        var digits = (opt.getAttribute('data-price') || '').replace(/[^0-9]/g, '');
+        if (digits) btn.setAttribute('data-ga-value', digits);
+        else btn.removeAttribute('data-ga-value');
+      }
+    });
   })();
 </script>
 

@@ -167,42 +167,9 @@
     <div class="r">画像をクリックで商品ページへ</div>
   </div>
   <div class="jhb-cards">
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/arial-dining-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=dining-table-160cm-4people&amp;utm_content=arial-dining-table" aria-label="アリアルダイニングテーブル">
-        <img src="https://6johan.com/cdn/shop/files/ash-wood-dining-table-160cm-main.png?v=1785144669&amp;width=900" alt="アリアルダイニングテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">約2〜3ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">アリアルダイニングテーブル</div>
-        <div class="jhb-chips"><span>W1600</span><span>D900</span><span>H750</span><span>タモ無垢</span></div>
-        <div class="jhb-card__price">¥125,000<em>税込</em></div>
-        <a class="jhb-btn" href="/products/arial-dining-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=dining-table-160cm-4people&amp;utm_content=arial-dining-table" data-ga-event="article_product_click" data-ga-article="dining-table-160cm-4people" data-ga-product="arial-dining-table">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/linea-crat-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=dining-table-160cm-4people&amp;utm_content=linea-crat-table" aria-label="リネアクラフトテーブル">
-        <img src="https://6johan.com/cdn/shop/files/ash-wood-dining-table-main.png?v=1785214624&amp;width=900" alt="リネアクラフトテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">リネアクラフトテーブル</div>
-        <div class="jhb-chips"><span>W1800・2000</span><span>D850</span><span>H750</span><span>タモ材</span></div>
-        <div class="jhb-card__price">¥262,400〜<em>税込</em></div>
-        <a class="jhb-btn" href="/products/linea-crat-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=dining-table-160cm-4people&amp;utm_content=linea-crat-table" data-ga-event="article_product_click" data-ga-article="dining-table-160cm-4people" data-ga-product="linea-crat-table">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/lumina-round-dining-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=dining-table-160cm-4people&amp;utm_content=lumina-round-dining-table" aria-label="ルミナラウンドダイニングテーブル">
-        <img src="https://6johan.com/cdn/shop/files/round-dining-table-130cm-ash-wood-main.png?v=1785144982&amp;width=900" alt="ルミナラウンドダイニングテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">約2〜3ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ルミナラウンドダイニングテーブル</div>
-        <div class="jhb-chips"><span>直径1300</span><span>H750</span><span>タモ＋ステンレス</span></div>
-        <div class="jhb-card__price">¥178,000<em>税込</em></div>
-        <a class="jhb-btn" href="/products/lumina-round-dining-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=dining-table-160cm-4people&amp;utm_content=lumina-round-dining-table" data-ga-event="article_product_click" data-ga-article="dining-table-160cm-4people" data-ga-product="lumina-round-dining-table">商品ページへ</a>
-      </div>
-    </article>
+    {%- render '6johan-article-buy-card', handle: 'arial-dining-table', article_handle: 'dining-table-160cm-4people', chips: 'W1600|D900|H750|タモ無垢', image: 'https://6johan.com/cdn/shop/files/ash-wood-dining-table-160cm-main.png?v=1785144669&amp;width=900', image_alt: 'アリアルダイニングテーブル' -%}
+    {%- render '6johan-article-buy-card', handle: 'linea-crat-table', article_handle: 'dining-table-160cm-4people', chips: 'W1800・2000|D850|H750|タモ材', image: 'https://6johan.com/cdn/shop/files/ash-wood-dining-table-main.png?v=1785214624&amp;width=900', image_alt: 'リネアクラフトテーブル' -%}
+    {%- render '6johan-article-buy-card', handle: 'lumina-round-dining-table', article_handle: 'dining-table-160cm-4people', chips: '直径1300|H750|タモ＋ステンレス', image: 'https://6johan.com/cdn/shop/files/round-dining-table-130cm-ash-wood-main.png?v=1785144982&amp;width=900', image_alt: 'ルミナラウンドダイニングテーブル' -%}
   </div>
 </div>
 
@@ -211,14 +178,7 @@
     <div class="l"><span class="num">09</span><h2>よくある質問</h2></div>
     <div class="r">寸法の相談はチャットで</div>
   </div>
-  <div class="jhb-faq">
-    <details><summary><span class="q">Q</span>160cmのダイニングテーブルに4人で狭いですか？</summary><div class="a"><span class="q">A</span><p>狭くありません。片側2人で1人80cm使えるので、下限の60cmを大きく上回ります。狭いと感じる場合は、奥行きが80cm以下、脚が端に寄っている、肘掛け椅子を使っている、のいずれかが原因です。</p></div></details>
-    <details><summary><span class="q">Q</span>4人掛けに必要なテーブルの幅は何cmですか？</summary><div class="a"><span class="q">A</span><p>下限は120cm、ゆったり使うなら160cmです。1人あたり60cmが下限、75〜80cmで余裕が生まれます。4人が日常的に座るなら160cm、来客時だけ4人なら120〜140cmでも足ります。</p></div></details>
-    <details><summary><span class="q">Q</span>160cmのテーブルは6畳に置けますか？</summary><div class="a"><span class="q">A</span><p>置けますが、狭く感じます。長辺3.52m側に沿わせれば幅方向は足りますが、椅子を引いた後ろの通路が54cmしか残りません。6畳で4人を想定するなら、直径90〜100cmの丸テーブルのほうが現実的です。</p></div></details>
-    <details><summary><span class="q">Q</span>奥行き90cmと80cmでは、何が変わりますか？</summary><div class="a"><span class="q">A</span><p>中央に残るスペースが変わります。奥行き90cmなら手前40cm＋奥40cm＋中央10cmで、大皿を置けます。80cmだと中央がゼロになり、4人で取り分ける料理が多いと皿をずらす必要が出ます。</p></div></details>
-    <details><summary><span class="q">Q</span>4人掛けに椅子は何脚必要ですか？</summary><div class="a"><span class="q">A</span><p>4脚です。160×90cmなら片側2脚ずつ。1脚あたりの座面幅が45cm前後なら、4脚並べても中央に10cm以上の隙間が残ります。肘掛け付きの椅子は張り出しがあるため、5cm以上あけて配置してください。</p></div></details>
-    <details><summary><span class="q">Q</span>160cmの天板は玄関から入りますか？</summary><div class="a"><span class="q">A</span><p>多くの場合入ります。天板を縦に立て、ドアの開口に対して斜めにすると、必要な幅は板の厚みぶんに減ります。ただし高さ160cmがエレベーターの内寸や天井に収まるかの確認が必要です。搬入経路の測り方は別記事でまとめています。</p></div></details>
-  </div>
+  {%- render '6johan-article-faq', article: article -%}
 </div>
 
 <div class="jhb-links">

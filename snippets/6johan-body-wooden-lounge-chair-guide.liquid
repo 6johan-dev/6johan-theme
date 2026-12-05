@@ -84,42 +84,9 @@
     <div class="r">画像をクリックで商品ページへ</div>
   </div>
   <div class="jhb-cards">
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/lounge-organic-chair?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=wooden-lounge-chair-guide&amp;utm_content=lounge-organic-chair" aria-label="オーガニックラウンジチェア">
-        <img src="https://cdn.shopify.com/s/files/1/0578/4430/2022/products/paper-cord-lounge-chair-natural.png?v=1785982736&amp;width=900" alt="オーガニックラウンジチェア" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">オーガニックラウンジチェア</div>
-        <div class="jhb-chips"><span>W710</span><span>D750</span><span>H740</span><span>ペーパーコード</span></div>
-        <div class="jhb-card__price">¥64,800<em>税込</em></div>
-        <a class="jhb-btn" href="/products/lounge-organic-chair?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=wooden-lounge-chair-guide&amp;utm_content=lounge-organic-chair" data-ga-event="article_product_click" data-ga-article="wooden-lounge-chair-guide" data-ga-product="lounge-organic-chair">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/rattan-supple-lounge-chair?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=wooden-lounge-chair-guide&amp;utm_content=rattan-supple-lounge-chair" aria-label="ラタンサプルラウンジチェア">
-        <img src="https://cdn.shopify.com/s/files/1/0578/4430/2022/products/supple-rattan-chair-natural.png?v=1786596217&amp;width=900" alt="ラタンサプルラウンジチェア" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ラタンサプルラウンジチェア</div>
-        <div class="jhb-chips"><span>W650</span><span>D720</span><span>H740</span><span>ラタン</span></div>
-        <div class="jhb-card__price">¥50,800<em>税込</em></div>
-        <a class="jhb-btn" href="/products/rattan-supple-lounge-chair?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=wooden-lounge-chair-guide&amp;utm_content=rattan-supple-lounge-chair" data-ga-event="article_product_click" data-ga-article="wooden-lounge-chair-guide" data-ga-product="rattan-supple-lounge-chair">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/rattan-relax-chair?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=wooden-lounge-chair-guide&amp;utm_content=rattan-relax-chair" aria-label="ラタンリラックスチェア">
-        <img src="https://cdn.shopify.com/s/files/1/0578/4430/2022/files/low-lounge-rattan-chair-cherry.png?v=1787201357&amp;width=900" alt="ラタンリラックスチェア" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ラタンリラックスチェア</div>
-        <div class="jhb-chips"><span>W570</span><span>D710</span><span>H720</span><span>座面高36cm</span></div>
-        <div class="jhb-card__price">¥54,800<em>税込</em></div>
-        <a class="jhb-btn" href="/products/rattan-relax-chair?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=wooden-lounge-chair-guide&amp;utm_content=rattan-relax-chair" data-ga-event="article_product_click" data-ga-article="wooden-lounge-chair-guide" data-ga-product="rattan-relax-chair">商品ページへ</a>
-      </div>
-    </article>
+    {%- render '6johan-article-buy-card', handle: 'lounge-organic-chair', article_handle: 'wooden-lounge-chair-guide', chips: 'W710|D750|H740|ペーパーコード', image: 'https://cdn.shopify.com/s/files/1/0578/4430/2022/products/paper-cord-lounge-chair-natural.png?v=1785982736&amp;width=900', image_alt: 'オーガニックラウンジチェア' -%}
+    {%- render '6johan-article-buy-card', handle: 'rattan-supple-lounge-chair', article_handle: 'wooden-lounge-chair-guide', chips: 'W650|D720|H740|ラタン', image: 'https://cdn.shopify.com/s/files/1/0578/4430/2022/products/supple-rattan-chair-natural.png?v=1786596217&amp;width=900', image_alt: 'ラタンサプルラウンジチェア' -%}
+    {%- render '6johan-article-buy-card', handle: 'rattan-relax-chair', article_handle: 'wooden-lounge-chair-guide', chips: 'W570|D710|H720|座面高36cm', image: 'https://cdn.shopify.com/s/files/1/0578/4430/2022/files/low-lounge-rattan-chair-cherry.png?v=1787201357&amp;width=900', image_alt: 'ラタンリラックスチェア' -%}
   </div>
 </div>
 
@@ -177,28 +144,7 @@
     <div class="l"><span class="num">03</span><h2>よくある質問</h2></div>
     <div class="r">サイズ・座り心地・納期について</div>
   </div>
-  <div class="jhb-faq">
-    <details open>
-      <summary><span class="q">Q</span>ソファと並べても高さは合いますか？</summary>
-      <div class="a"><span class="q">A</span><p>ソファの座面高は40〜42cmが一般的です。ラウンジチェアの座面高36〜40cmなら、並べたときに極端な段差が出ず、会話もしやすくなります。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>ペーパーコードは座り心地が硬くないですか？</summary>
-      <div class="a"><span class="q">A</span><p>張りのある編み込みのため、最初はやや硬めに感じます。使い込むうちに身体に沿うように馴染みます。座面にクッションを足すと、より柔らかく使えます。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>リビングに1脚だけ置いても浮きませんか？</summary>
-      <div class="a"><span class="q">A</span><p>無垢材とラタン・ペーパーコードの自然素材は、既存の家具と馴染みやすい色味です。ソファやテーブルと同じ系統の木色を選ぶとまとまりやすくなります。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>届くまでどれくらいかかりますか？</summary>
-      <div class="a"><span class="q">A</span><p>在庫のあるカラーは最短7日で発送します。受注生産カラーはお届けまで約2〜3ヶ月です。カラーによって納期が異なるため、最新の状況は各商品ページの表示をご確認ください。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>送料はいくらですか？</summary>
-      <div class="a"><span class="q">A</span><p>送料はお届け先の都道府県と梱包サイズで決まります。商品ページで都道府県を選ぶと、送料込みの合計金額が表示されます。</p></div>
-    </details>
-  </div>
+  {%- render '6johan-article-faq', article: article -%}
 </div>
 
 <div class="jhb-links">

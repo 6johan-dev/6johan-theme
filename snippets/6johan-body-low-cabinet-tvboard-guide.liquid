@@ -107,42 +107,9 @@
     <div class="r">画像をクリックで商品ページへ</div>
   </div>
   <div class="jhb-cards">
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/natural-low-cabinet?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=low-cabinet-tvboard-guide&amp;utm_content=natural-low-cabinet" aria-label="ナチュラルローキャビネット">
-        <img src="//6johan.com/cdn/shop/products/low-profile-storage-cabinet-main.jpg?v=1787198948&amp;width=900" alt="ナチュラルローキャビネット" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">受注生産 約2〜3ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ナチュラルローキャビネット</div>
-        <div class="jhb-chips"><span>W1000</span><span>D350</span><span>H450</span><span>パイン材</span></div>
-        <div class="jhb-card__price">¥49,800<em>税込</em></div>
-        <a class="jhb-btn" href="/products/natural-low-cabinet?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=low-cabinet-tvboard-guide&amp;utm_content=natural-low-cabinet" data-ga-event="article_product_click" data-ga-article="low-cabinet-tvboard-guide" data-ga-product="natural-low-cabinet">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/vintage-wood-appliance-side-board?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=low-cabinet-tvboard-guide&amp;utm_content=vintage-wood-appliance-side-board" aria-label="ヴィンテージウッドアプリアンスサイドボード">
-        <img src="//6johan.com/cdn/shop/files/wood-sideboard-150cm-main.png?v=1786342459&amp;width=900" alt="ヴィンテージウッドアプリアンスサイドボード" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">受注生産 約2〜3ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ヴィンテージウッドアプリアンスサイドボード</div>
-        <div class="jhb-chips"><span>W1500</span><span>D390</span><span>H530</span><span>パイン材</span></div>
-        <div class="jhb-card__price">¥149,800<em>税込</em></div>
-        <a class="jhb-btn" href="/products/vintage-wood-appliance-side-board?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=low-cabinet-tvboard-guide&amp;utm_content=vintage-wood-appliance-side-board" data-ga-event="article_product_click" data-ga-article="low-cabinet-tvboard-guide" data-ga-product="vintage-wood-appliance-side-board">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/archwoodlowboard?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=low-cabinet-tvboard-guide&amp;utm_content=archwoodlowboard" aria-label="アーチウッドローボード">
-        <img src="//6johan.com/cdn/shop/files/wood-tv-board-180cm-front-01.png?v=1785048201&amp;width=900" alt="アーチウッドローボード" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">受注生産 約2〜3ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">アーチウッドローボード</div>
-        <div class="jhb-chips"><span>W1800</span><span>D400</span><span>H520</span><span>スチール脚</span></div>
-        <div class="jhb-card__price">¥122,000<em>税込</em></div>
-        <a class="jhb-btn" href="/products/archwoodlowboard?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=low-cabinet-tvboard-guide&amp;utm_content=archwoodlowboard" data-ga-event="article_product_click" data-ga-article="low-cabinet-tvboard-guide" data-ga-product="archwoodlowboard">商品ページへ</a>
-      </div>
-    </article>
+    {%- render '6johan-article-buy-card', handle: 'natural-low-cabinet', article_handle: 'low-cabinet-tvboard-guide', chips: 'W1000|D350|H450|パイン材', image: '//6johan.com/cdn/shop/products/low-profile-storage-cabinet-main.jpg?v=1787198948&amp;width=900', image_alt: 'ナチュラルローキャビネット' -%}
+    {%- render '6johan-article-buy-card', handle: 'vintage-wood-appliance-side-board', article_handle: 'low-cabinet-tvboard-guide', chips: 'W1500|D390|H530|パイン材', image: '//6johan.com/cdn/shop/files/wood-sideboard-150cm-main.png?v=1786342459&amp;width=900', image_alt: 'ヴィンテージウッドアプリアンスサイドボード' -%}
+    {%- render '6johan-article-buy-card', handle: 'archwoodlowboard', article_handle: 'low-cabinet-tvboard-guide', chips: 'W1800|D400|H520|スチール脚', image: '//6johan.com/cdn/shop/files/wood-tv-board-180cm-front-01.png?v=1785048201&amp;width=900', image_alt: 'アーチウッドローボード' -%}
   </div>
 </div>
 
@@ -207,32 +174,7 @@
     <div class="l"><span class="num">03</span><h2>よくある質問</h2></div>
     <div class="r">高さ・幅・納期について</div>
   </div>
-  <div class="jhb-faq">
-    <details open>
-      <summary><span class="q">Q</span>テレビボードの高さは何cmがいいですか？</summary>
-      <div class="a"><span class="q">A</span><p>45〜53cmが目安です。ソファに座ったときの目線は100〜110cmで、画面の中心がそこに来るか少し下になる高さが疲れにくいといわれます。55V型なら台の高さ45〜53cmで、画面中心はおおむね80〜95cmに収まります。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>奥行35cmでレコーダーは載りますか？</summary>
-      <div class="a"><span class="q">A</span><p>薄型のBlu-rayレコーダーやゲーム機は奥行30cm前後なので、背面に配線の余白を5cm見込めば収まります。旧型のAVアンプなど奥行のある機器を使う場合は、奥行40cmのアーチウッドローボードやヴィンテージモダンサイドボードが安心です。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>引き戸とスライド扉は何が違いますか？</summary>
-      <div class="a"><span class="q">A</span><p>どちらも手前に開かない扉で、収納の前を人が通る場所に向いています。当店ではナチュラルローキャビネットをスライド扉、ヴィンテージウッドアプリアンスサイドボードを左右に滑る引き戸として表記しています。観音開きのような開閉スペースが要らないのが利点です。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>配線は隠せますか？</summary>
-      <div class="a"><span class="q">A</span><p>アーチウッドローボードは背面に配線孔があり、AV機器のコードを裏に回せます。ほかのモデルは背面が塞がっているため、壁と収納のあいだに配線を落とすか、配線カバーを使ってください。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>受注生産の商品は、届くまでどのくらいかかりますか？</summary>
-      <div class="a"><span class="q">A</span><p>ご注文から約2〜3ヶ月です。チェスト2台（ナチュラルブラックハンドルチェスト ミディアム・ナチュラルテクスチャーチェスト）は在庫があり、最短7日で発送します。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>耐荷重はどのくらいですか？</summary>
-      <div class="a"><span class="q">A</span><p>商品ごとに異なるため、ご使用のテレビの重量とあわせてチャットでご相談ください。設置面の水平と、脚の調整で安定させると、扉の開閉も滑らかになります。</p></div>
-    </details>
-  </div>
+  {%- render '6johan-article-faq', article: article -%}
 </div>
 
 <div class="jhb-links">

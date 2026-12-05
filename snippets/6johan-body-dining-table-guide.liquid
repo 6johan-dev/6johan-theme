@@ -107,42 +107,9 @@
     <div class="r">画像をクリックで商品ページへ</div>
   </div>
   <div class="jhb-cards">
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/solid-leg-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=dining-table-guide&amp;utm_content=solid-leg-table" aria-label="ソリッドレッグテーブル">
-        <img src="//6johan.com/cdn/shop/products/square-dining-table-80cm-ash-main.png?v=1786080985&amp;width=900" alt="ソリッドレッグテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ソリッドレッグテーブル</div>
-        <div class="jhb-chips"><span>W800</span><span>D800</span><span>H750</span><span>タモ材</span></div>
-        <div class="jhb-card__price">¥70,380<em>税込</em></div>
-        <a class="jhb-btn" href="/products/solid-leg-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=dining-table-guide&amp;utm_content=solid-leg-table" data-ga-event="article_product_click" data-ga-article="dining-table-guide" data-ga-product="solid-leg-table">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/arial-dining-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=dining-table-guide&amp;utm_content=arial-dining-table" aria-label="アリアルダイニングテーブル">
-        <img src="//6johan.com/cdn/shop/files/ash-wood-dining-table-160cm-main.png?v=1785144669&amp;width=900" alt="アリアルダイニングテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">受注生産 約2〜3ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">アリアルダイニングテーブル</div>
-        <div class="jhb-chips"><span>W1600</span><span>D900</span><span>H750</span><span>タモ無垢</span></div>
-        <div class="jhb-card__price">¥125,000<em>税込</em></div>
-        <a class="jhb-btn" href="/products/arial-dining-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=dining-table-guide&amp;utm_content=arial-dining-table" data-ga-event="article_product_click" data-ga-article="dining-table-guide" data-ga-product="arial-dining-table">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/lumina-round-dining-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=dining-table-guide&amp;utm_content=lumina-round-dining-table" aria-label="ルミナラウンドダイニングテーブル">
-        <img src="//6johan.com/cdn/shop/files/round-dining-table-130cm-ash-wood-main.png?v=1785144982&amp;width=900" alt="ルミナラウンドダイニングテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">受注生産 約2〜3ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ルミナラウンドダイニングテーブル</div>
-        <div class="jhb-chips"><span>φ1300</span><span>H750</span><span>タモ</span><span>ステンレス脚</span></div>
-        <div class="jhb-card__price">¥178,000<em>税込</em></div>
-        <a class="jhb-btn" href="/products/lumina-round-dining-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=dining-table-guide&amp;utm_content=lumina-round-dining-table" data-ga-event="article_product_click" data-ga-article="dining-table-guide" data-ga-product="lumina-round-dining-table">商品ページへ</a>
-      </div>
-    </article>
+    {%- render '6johan-article-buy-card', handle: 'solid-leg-table', article_handle: 'dining-table-guide', chips: 'W800|D800|H750|タモ材', image: '//6johan.com/cdn/shop/products/square-dining-table-80cm-ash-main.png?v=1786080985&amp;width=900', image_alt: 'ソリッドレッグテーブル' -%}
+    {%- render '6johan-article-buy-card', handle: 'arial-dining-table', article_handle: 'dining-table-guide', chips: 'W1600|D900|H750|タモ無垢', image: '//6johan.com/cdn/shop/files/ash-wood-dining-table-160cm-main.png?v=1785144669&amp;width=900', image_alt: 'アリアルダイニングテーブル' -%}
+    {%- render '6johan-article-buy-card', handle: 'lumina-round-dining-table', article_handle: 'dining-table-guide', chips: 'φ1300|H750|タモ|ステンレス脚', image: '//6johan.com/cdn/shop/files/round-dining-table-130cm-ash-wood-main.png?v=1785144982&amp;width=900', image_alt: 'ルミナラウンドダイニングテーブル' -%}
   </div>
 </div>
 
@@ -212,32 +179,7 @@
     <div class="l"><span class="num">03</span><h2>よくある質問</h2></div>
     <div class="r">サイズ・高さ・納期について</div>
   </div>
-  <div class="jhb-faq">
-    <details open>
-      <summary><span class="q">Q</span>2人暮らしなら直径60cmと80cm、どちらがいいですか？</summary>
-      <div class="a"><span class="q">A</span><p>2人で向かい合って食事をするなら直径80cmをおすすめします。皿2枚と取り皿1枚を並べると、直径60cmでは端がはみ出します。直径80cmなら中央に取り皿を置いても余裕があり、来客時に3人目が座ることもできます。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>4人で直径130cmの丸テーブルは窮屈ですか？</summary>
-      <div class="a"><span class="q">A</span><p>直径130cmの円周は約408cmなので、4人ならひとりあたり約102cm、6人でも約68cmの幅が取れます。4人では十分ゆったり、6人でも並んで座れます。ただし中央の取り皿までは手が届きにくくなるため、取り皿は各自の前に置くか、回転台を使うと取りやすくなります。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>天板高75cmに座面高43cmの椅子は合いますか？</summary>
-      <div class="a"><span class="q">A</span><p>差が32cmで、目安の28〜32cmに収まる組み合わせです。肘を天板に自然に置けて、食事のときに肩が上がりません。座面高45cmの椅子なら差は30cm。座面高が40cmを下回ると、天板が高く感じて前かがみになりやすくなります。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>受注生産の商品はなぜ2〜3ヶ月かかるのですか？</summary>
-      <div class="a"><span class="q">A</span><p>ご注文をいただいてから天板の加工と脚の組み立てを行うためです。在庫を持つと品質が落ちる天然木の商品は、受注生産でお作りしています。在庫がある商品は最短7日で発送します。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>組み立ては必要ですか？</summary>
-      <div class="a"><span class="q">A</span><p>商品によって異なります。脚の取り付けが必要なモデルは、付属の工具で15〜20分ほどです。同梱の説明書に手順を記載しています。不安な場合はご注文前後にチャットでご相談ください。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>天板に傷がついたときの手入れは？</summary>
-      <div class="a"><span class="q">A</span><p>日常は乾いた柔らかい布で乾拭きしてください。水拭きする場合は固く絞った布で軽く拭き、すぐに乾拭きします。無垢材は半年に一度ほど家具用オイルで栄養を補うと、艶と色が長持ちします。熱い鍋はコースターを敷いてください。</p></div>
-    </details>
-  </div>
+  {%- render '6johan-article-faq', article: article -%}
 </div>
 
 <div class="jhb-links">

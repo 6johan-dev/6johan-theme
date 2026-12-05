@@ -117,42 +117,9 @@
     <div class="r">画像をクリックで商品ページへ</div>
   </div>
   <div class="jhb-cards">
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/arial-dining-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=ceramic-table-break&amp;utm_content=arial-dining-table" aria-label="アリアルダイニングテーブル">
-        <img src="https://6johan.com/cdn/shop/files/ash-wood-dining-table-160cm-main.png?v=1785144669&amp;width=900" alt="アリアルダイニングテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">約2〜3ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">アリアルダイニングテーブル</div>
-        <div class="jhb-chips"><span>W1600</span><span>D900</span><span>H750</span><span>タモ無垢</span></div>
-        <div class="jhb-card__price">¥125,000<em>税込</em></div>
-        <a class="jhb-btn" href="/products/arial-dining-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=ceramic-table-break&amp;utm_content=arial-dining-table" data-ga-event="article_product_click" data-ga-article="ceramic-table-break" data-ga-product="arial-dining-table">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/solid-leg-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=ceramic-table-break&amp;utm_content=solid-leg-table" aria-label="ソリッドレッグテーブル">
-        <img src="https://6johan.com/cdn/shop/products/square-dining-table-80cm-ash-main.png?v=1786080985&amp;width=900" alt="ソリッドレッグテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ソリッドレッグテーブル</div>
-        <div class="jhb-chips"><span>W800</span><span>D800</span><span>H750</span><span>タモ材</span></div>
-        <div class="jhb-card__price">¥70,380<em>税込</em></div>
-        <a class="jhb-btn" href="/products/solid-leg-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=ceramic-table-break&amp;utm_content=solid-leg-table" data-ga-event="article_product_click" data-ga-article="ceramic-table-break" data-ga-product="solid-leg-table">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/lumina-round-dining-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=ceramic-table-break&amp;utm_content=lumina-round-dining-table" aria-label="ルミナラウンドダイニングテーブル">
-        <img src="https://6johan.com/cdn/shop/files/round-dining-table-130cm-ash-wood-main.png?v=1785144982&amp;width=900" alt="ルミナラウンドダイニングテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">約2〜3ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ルミナラウンドダイニングテーブル</div>
-        <div class="jhb-chips"><span>直径1300</span><span>H750</span><span>タモ＋ステンレス</span></div>
-        <div class="jhb-card__price">¥178,000<em>税込</em></div>
-        <a class="jhb-btn" href="/products/lumina-round-dining-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=ceramic-table-break&amp;utm_content=lumina-round-dining-table" data-ga-event="article_product_click" data-ga-article="ceramic-table-break" data-ga-product="lumina-round-dining-table">商品ページへ</a>
-      </div>
-    </article>
+    {%- render '6johan-article-buy-card', handle: 'arial-dining-table', article_handle: 'ceramic-table-break', chips: 'W1600|D900|H750|タモ無垢', image: 'https://6johan.com/cdn/shop/files/ash-wood-dining-table-160cm-main.png?v=1785144669&amp;width=900', image_alt: 'アリアルダイニングテーブル' -%}
+    {%- render '6johan-article-buy-card', handle: 'solid-leg-table', article_handle: 'ceramic-table-break', chips: 'W800|D800|H750|タモ材', image: 'https://6johan.com/cdn/shop/products/square-dining-table-80cm-ash-main.png?v=1786080985&amp;width=900', image_alt: 'ソリッドレッグテーブル' -%}
+    {%- render '6johan-article-buy-card', handle: 'lumina-round-dining-table', article_handle: 'ceramic-table-break', chips: '直径1300|H750|タモ＋ステンレス', image: 'https://6johan.com/cdn/shop/files/round-dining-table-130cm-ash-wood-main.png?v=1785144982&amp;width=900', image_alt: 'ルミナラウンドダイニングテーブル' -%}
   </div>
 </div>
 
@@ -161,14 +128,7 @@
     <div class="l"><span class="num">10</span><h2>よくある質問</h2></div>
     <div class="r">素材の相談はチャットで</div>
   </div>
-  <div class="jhb-faq">
-    <details><summary><span class="q">Q</span>セラミックテーブルはどのくらいの頻度で割れますか？</summary><div class="a"><span class="q">A</span><p>頻度の統計はありませんが、割れる原因は角への衝撃・急な温度差・設置面の歪みの3つに限られます。角をぶつけない、急冷しない、脚を増し締めする。この3つを守れば、長く使えます。</p></div></details>
-    <details><summary><span class="q">Q</span>セラミック天板が割れたら補修できますか？</summary><div class="a"><span class="q">A</span><p>補修はできません。接着で見た目を戻すことはできても、強度は戻らず、テーブルとして使うのは危険です。天板だけ交換できる製品もありますが、部品の供給期間は限られます。</p></div></details>
-    <details><summary><span class="q">Q</span>セラミックテーブルの処分はどうすればいいですか？</summary><div class="a"><span class="q">A</span><p>多くの自治体で粗大ごみ扱いです。品目名・手数料・持ち込み可否は自治体ごとに違うため、事前に電話で確認してください。一体型で大きいものは処理困難物として扱われることがあります。</p></div></details>
-    <details><summary><span class="q">Q</span>セラミックと木製、子どもがいる家庭ならどちらが安全ですか？</summary><div class="a"><span class="q">A</span><p>木製です。セラミックは角をぶつけると欠け、割れた破片でけがをする可能性があります。木製は角が欠けず、ぶつかっても大きく壊れません。角を丸く加工した天板なら、なお安心です。</p></div></details>
-    <details><summary><span class="q">Q</span>6JOHANのテーブルは熱い鍋を置いても割れませんか？</summary><div class="a"><span class="q">A</span><p>割れません。無垢材・突板・合板の天板は、熱で輪染みや白化が出ることはありますが、割れることはありません。鍋敷きを1枚使えば、ほぼ防げます。</p></div></details>
-    <details><summary><span class="q">Q</span>セラミック天板の重さはどのくらいですか？</summary><div class="a"><span class="q">A</span><p>製品と厚みで大きく変わります。同じ寸法の木製天板より重くなるのが一般的で、一人で運べない重さになることもあります。搬入経路と設置方法は、購入前に必ず確認してください。</p></div></details>
-  </div>
+  {%- render '6johan-article-faq', article: article -%}
 </div>
 
 <div class="jhb-links">

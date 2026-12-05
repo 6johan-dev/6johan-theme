@@ -92,54 +92,10 @@
     <div class="r">画像をクリックで商品ページへ</div>
   </div>
   <div class="jhb-cards jhb-cards--2">
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/leather-lounge-chair?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=leather-lounge-chair-guide&amp;utm_content=leather-lounge-chair" aria-label="レザーラウンジチェア">
-        <img src="https://cdn.shopify.com/s/files/1/0578/4430/2022/files/steel-frame-leather-chair-main.png?v=1786597864&amp;width=900" alt="レザーラウンジチェア" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">受注生産 約2〜3ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">レザーラウンジチェア</div>
-        <div class="jhb-chips"><span>W720</span><span>D650</span><span>H670</span><span>座面高37cm</span><span>フェイクレザー</span></div>
-        <div class="jhb-card__price">¥44,800<em>税込</em></div>
-        <a class="jhb-btn" href="/products/leather-lounge-chair?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=leather-lounge-chair-guide&amp;utm_content=leather-lounge-chair" data-ga-event="article_product_click" data-ga-article="leather-lounge-chair-guide" data-ga-product="leather-lounge-chair">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/armrest-leather-chair?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=leather-lounge-chair-guide&amp;utm_content=armrest-leather-chair" aria-label="アームレストレザーチェア">
-        <img src="https://cdn.shopify.com/s/files/1/0578/4430/2022/files/leather-cantilever-armchair-main.png?v=1786953850&amp;width=900" alt="アームレストレザーチェア" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">アームレストレザーチェア</div>
-        <div class="jhb-chips"><span>W600</span><span>D630</span><span>H770</span><span>座面高45cm</span><span>レザー</span></div>
-        <div class="jhb-card__price">¥46,800<em>税込</em></div>
-        <a class="jhb-btn" href="/products/armrest-leather-chair?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=leather-lounge-chair-guide&amp;utm_content=armrest-leather-chair" data-ga-event="article_product_click" data-ga-article="leather-lounge-chair-guide" data-ga-product="armrest-leather-chair">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/leather-chair?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=leather-lounge-chair-guide&amp;utm_content=leather-chair" aria-label="レザーチェア">
-        <img src="https://cdn.shopify.com/s/files/1/0578/4430/2022/files/leather-chair-main.png?v=1787386295&amp;width=900" alt="レザーチェア" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">受注生産 約2〜3ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">レザーチェア</div>
-        <div class="jhb-chips"><span>W460</span><span>D610</span><span>H780</span><span>座面高44cm</span><span>サドルレザー</span></div>
-        <div class="jhb-card__price">¥39,800<em>税込</em></div>
-        <a class="jhb-btn" href="/products/leather-chair?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=leather-lounge-chair-guide&amp;utm_content=leather-chair" data-ga-event="article_product_click" data-ga-article="leather-lounge-chair-guide" data-ga-product="leather-chair">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/lether-seat-arm-chair?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=leather-lounge-chair-guide&amp;utm_content=lether-seat-arm-chair" aria-label="レザーシートアームチェア">
-        <img src="https://cdn.shopify.com/s/files/1/0578/4430/2022/products/leather-lounge-chair-ash-main.png?v=1785981114&amp;width=900" alt="レザーシートアームチェア" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">レザーシートアームチェア</div>
-        <div class="jhb-chips"><span>W760</span><span>D760</span><span>H780</span><span>座面高40cm</span><span>リアルレザー</span></div>
-        <div class="jhb-card__price">¥98,000<em>税込</em></div>
-        <a class="jhb-btn" href="/products/lether-seat-arm-chair?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=leather-lounge-chair-guide&amp;utm_content=lether-seat-arm-chair" data-ga-event="article_product_click" data-ga-article="leather-lounge-chair-guide" data-ga-product="lether-seat-arm-chair">商品ページへ</a>
-      </div>
-    </article>
+    {%- render '6johan-article-buy-card', handle: 'leather-lounge-chair', article_handle: 'leather-lounge-chair-guide', chips: 'W720|D650|H670|座面高37cm|フェイクレザー', image: 'https://cdn.shopify.com/s/files/1/0578/4430/2022/files/steel-frame-leather-chair-main.png?v=1786597864&amp;width=900', image_alt: 'レザーラウンジチェア' -%}
+    {%- render '6johan-article-buy-card', handle: 'armrest-leather-chair', article_handle: 'leather-lounge-chair-guide', chips: 'W600|D630|H770|座面高45cm|レザー', image: 'https://cdn.shopify.com/s/files/1/0578/4430/2022/files/leather-cantilever-armchair-main.png?v=1786953850&amp;width=900', image_alt: 'アームレストレザーチェア' -%}
+    {%- render '6johan-article-buy-card', handle: 'leather-chair', article_handle: 'leather-lounge-chair-guide', chips: 'W460|D610|H780|座面高44cm|サドルレザー', image: 'https://cdn.shopify.com/s/files/1/0578/4430/2022/files/leather-chair-main.png?v=1787386295&amp;width=900', image_alt: 'レザーチェア' -%}
+    {%- render '6johan-article-buy-card', handle: 'lether-seat-arm-chair', article_handle: 'leather-lounge-chair-guide', chips: 'W760|D760|H780|座面高40cm|リアルレザー', image: 'https://cdn.shopify.com/s/files/1/0578/4430/2022/products/leather-lounge-chair-ash-main.png?v=1785981114&amp;width=900', image_alt: 'レザーシートアームチェア' -%}
   </div>
 </div>
 
@@ -203,32 +159,7 @@
     <div class="l"><span class="num">03</span><h2>よくある質問</h2></div>
     <div class="r">素材・サイズ・納期について</div>
   </div>
-  <div class="jhb-faq">
-    <details open>
-      <summary><span class="q">Q</span>フェイクレザーは安っぽく見えませんか？</summary>
-      <div class="a"><span class="q">A</span><p>最近のフェイクレザーは質感が向上しており、均一でマットな表情はモダンな空間によく合います。本革のような経年変化はありませんが、色あせしにくく、手入れも簡単です。質感の違いは実際に触れると分かりやすいので、チャットでご相談ください。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>ソファと同じ色のレザーチェアを選べますか？</summary>
-      <div class="a"><span class="q">A</span><p>当店のレザーチェアはホワイト・ブラウン・ブラックが中心です。ソファと完全に同じ色を揃えるより、1〜2段階濃い色を選ぶと、並べたときに奥行きが出てまとまりやすくなります。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>座面高37cmは低すぎませんか？</summary>
-      <div class="a"><span class="q">A</span><p>低めの設計ですが、背もたれが67cmの高さまであり、もたれると身体が包まれます。立ち座りが多い場所ではなく、読書やテレビなど長く座る場所に向いています。膝や腰に不安がある場合は、座面高44〜45cmのモデルが立ち座りしやすいです。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>片持ち（カンチレバー）は倒れませんか？</summary>
-      <div class="a"><span class="q">A</span><p>体重をかけると後方が沈む構造ですが、接地面が広く設計されているため通常の使用で倒れることはありません。椅子の後方に人が通る動線を作らない、接地面にフェルトを貼るなどで、より安定して使えます。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>届くまでどれくらいかかりますか？</summary>
-      <div class="a"><span class="q">A</span><p>在庫品はご注文から7日以内に発送します。受注生産の場合はお届けまで約2〜3ヶ月です。商品ごとに区分が異なるため、最新の状況は各商品ページでご確認ください。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>送料はいくらですか？</summary>
-      <div class="a"><span class="q">A</span><p>送料はお届け先の都道府県と梱包サイズで決まります。商品ページで都道府県を選ぶと、送料込みの合計金額が表示されます。2点以上のご購入で商品代金から5%OFFが自動適用されます。</p></div>
-    </details>
-  </div>
+  {%- render '6johan-article-faq', article: article -%}
 </div>
 
 <div class="jhb-links">

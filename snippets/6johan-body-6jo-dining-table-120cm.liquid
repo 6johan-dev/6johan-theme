@@ -187,42 +187,9 @@
     <div class="r">画像をクリックで商品ページへ</div>
   </div>
   <div class="jhb-cards">
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/simple-round-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=6jo-dining-table-120cm&amp;utm_content=simple-round-table" aria-label="シンプルラウンドテーブル">
-        <img src="https://6johan.com/cdn/shop/products/simple-round-table-main.jpg?v=1787636623&amp;width=900" alt="シンプルラウンドテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">シンプルラウンドテーブル</div>
-        <div class="jhb-chips"><span>直径70</span><span>H74</span><span>MDF＋スチール</span></div>
-        <div class="jhb-card__price">¥18,000<em>税込</em></div>
-        <a class="jhb-btn" href="/products/simple-round-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=6jo-dining-table-120cm&amp;utm_content=simple-round-table" data-ga-event="article_product_click" data-ga-article="6jo-dining-table-120cm" data-ga-product="simple-round-table">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/solid-leg-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=6jo-dining-table-120cm&amp;utm_content=solid-leg-table" aria-label="ソリッドレッグテーブル">
-        <img src="https://6johan.com/cdn/shop/products/square-dining-table-80cm-ash-main.png?v=1786080985&amp;width=900" alt="ソリッドレッグテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ソリッドレッグテーブル</div>
-        <div class="jhb-chips"><span>W800</span><span>D800</span><span>H750</span><span>タモ材</span></div>
-        <div class="jhb-card__price">¥70,380<em>税込</em></div>
-        <a class="jhb-btn" href="/products/solid-leg-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=6jo-dining-table-120cm&amp;utm_content=solid-leg-table" data-ga-event="article_product_click" data-ga-article="6jo-dining-table-120cm" data-ga-product="solid-leg-table">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/wood-circle-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=6jo-dining-table-120cm&amp;utm_content=wood-circle-table" aria-label="ウッドサークルテーブル">
-        <img src="https://6johan.com/cdn/shop/files/round-pedestal-dining-main.png?v=1787118906&amp;width=900" alt="ウッドサークルテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">約4ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ウッドサークルテーブル</div>
-        <div class="jhb-chips"><span>直径80・90・100</span><span>H750</span><span>4色</span></div>
-        <div class="jhb-card__price">¥98,000〜<em>税込</em></div>
-        <a class="jhb-btn" href="/products/wood-circle-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=6jo-dining-table-120cm&amp;utm_content=wood-circle-table" data-ga-event="article_product_click" data-ga-article="6jo-dining-table-120cm" data-ga-product="wood-circle-table">商品ページへ</a>
-      </div>
-    </article>
+    {%- render '6johan-article-buy-card', handle: 'simple-round-table', article_handle: '6jo-dining-table-120cm', chips: '直径70|H74|MDF＋スチール', image: 'https://6johan.com/cdn/shop/products/simple-round-table-main.jpg?v=1787636623&amp;width=900', image_alt: 'シンプルラウンドテーブル' -%}
+    {%- render '6johan-article-buy-card', handle: 'solid-leg-table', article_handle: '6jo-dining-table-120cm', chips: 'W800|D800|H750|タモ材', image: 'https://6johan.com/cdn/shop/products/square-dining-table-80cm-ash-main.png?v=1786080985&amp;width=900', image_alt: 'ソリッドレッグテーブル' -%}
+    {%- render '6johan-article-buy-card', handle: 'wood-circle-table', article_handle: '6jo-dining-table-120cm', chips: '直径80・90・100|H750|4色', image: 'https://6johan.com/cdn/shop/files/round-pedestal-dining-main.png?v=1787118906&amp;width=900', image_alt: 'ウッドサークルテーブル' -%}
   </div>
 </div>
 
@@ -231,14 +198,7 @@
     <div class="l"><span class="num">09</span><h2>よくある質問</h2></div>
     <div class="r">寸法の相談はチャットで</div>
   </div>
-  <div class="jhb-faq">
-    <details><summary><span class="q">Q</span>6畳に幅120cmのダイニングテーブルは置けますか？</summary><div class="a"><span class="q">A</span><p>置けます。ただし長辺を部屋の長い壁（3.5m側）に沿わせてください。幅120cmに椅子引き60cmを両端で足すと240cm必要なので、短辺（2.6m側）に沿わせると入りません。短辺に置くなら幅100cm以下が安全です。</p></div></details>
-    <details><summary><span class="q">Q</span>6畳に4人掛けは無理ですか？</summary><div class="a"><span class="q">A</span><p>無理ではありません。丸の直径90〜100cmなら6畳でも4人が囲めます。長方形で4人なら幅120cm以上必要で、片側60cmずつになるため、肘が当たりやすいのは事実です。4人での食事が週に何回あるかで決めると失敗しません。</p></div></details>
-    <details><summary><span class="q">Q</span>椅子を引くのに必要な奥行きはどのくらいですか？</summary><div class="a"><span class="q">A</span><p>60cmが下限、ゆったり座るなら70cmです。これは椅子の奥行きではなく、座るときに椅子を後ろへ引く動作に必要な距離です。肘掛け椅子や、背もたれが大きく傾く椅子は70cmで考えてください。</p></div></details>
-    <details><summary><span class="q">Q</span>6畳でダイニングとワークデスクを兼ねられますか？</summary><div class="a"><span class="q">A</span><p>兼ねられます。天板80cm角のテーブルに椅子1脚なら、残りの壁面をデスクや収納に使えます。天板高75cmはPC作業にも合う高さで、座面43〜45cmの椅子と組み合わせれば、食事と作業の両方に対応できます。</p></div></details>
-    <details><summary><span class="q">Q</span>丸テーブルと四角いテーブル、6畳ならどちらがいいですか？</summary><div class="a"><span class="q">A</span><p>6畳なら丸をおすすめします。角がないぶん、椅子を引く方向を変えられ、人が横を通るときも膝が当たりません。同じ直径でも体感のゆとりは丸のほうが大きく、直径80cmでも2人、90〜100cmなら4人が現実的です。</p></div></details>
-    <details><summary><span class="q">Q</span>在庫品と受注生産品で、届く日はどれくらい違いますか？</summary><div class="a"><span class="q">A</span><p>在庫品はご注文から最短7日で発送します。受注生産品はご注文後にお作りするため、約2〜3ヶ月（ウッドサークルテーブルは約4ヶ月）かかります。どちらかは商品ページのバッジで確認できます。同じカートに入れた場合は商品ごとに出荷します。</p></div></details>
-  </div>
+  {%- render '6johan-article-faq', article: article -%}
 </div>
 
 <div class="jhb-links">

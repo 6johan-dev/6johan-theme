@@ -100,42 +100,9 @@
     <div class="r">画像をクリックで商品ページへ</div>
   </div>
   <div class="jhb-cards">
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/block-sofa?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=sofa-guide&amp;utm_content=block-sofa" aria-label="ブロックソファ">
-        <img src="//6johan.com/cdn/shop/files/modular-sofa-ivory-main.png?v=1785216014&amp;width=900" alt="ブロックソファ" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ブロックソファ</div>
-        <div class="jhb-chips"><span>W850/1050</span><span>D850/1050</span><span>H700</span><span>リネン</span></div>
-        <div class="jhb-card__price">¥76,500〜<em>税込</em></div>
-        <a class="jhb-btn" href="/products/block-sofa?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=sofa-guide&amp;utm_content=block-sofa" data-ga-event="article_product_click" data-ga-article="sofa-guide" data-ga-product="block-sofa">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/cocoon-modern-sofa?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=sofa-guide&amp;utm_content=cocoon-modern-sofa" aria-label="コクーンモダンソファ">
-        <img src="//6johan.com/cdn/shop/files/boucle-lounge-sofa-128cm-main.png?v=1785148232&amp;width=900" alt="コクーンモダンソファ" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">受注生産 約2〜3ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">コクーンモダンソファ</div>
-        <div class="jhb-chips"><span>W1280</span><span>D980</span><span>H740</span><span>ブークレ</span></div>
-        <div class="jhb-card__price">¥172,000<em>税込</em></div>
-        <a class="jhb-btn" href="/products/cocoon-modern-sofa?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=sofa-guide&amp;utm_content=cocoon-modern-sofa" data-ga-event="article_product_click" data-ga-article="sofa-guide" data-ga-product="cocoon-modern-sofa">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/linen-box-full-sofa?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=sofa-guide&amp;utm_content=linen-box-full-sofa" aria-label="リネンボックスフルソファ">
-        <img src="//6johan.com/cdn/shop/files/linen-low-sofa-main-white.png?v=1785145804&amp;width=900" alt="リネンボックスフルソファ" loading="lazy">
-        <span class="jhb-pill jhb-pill--pre">受注生産 約2〜3ヶ月</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">リネンボックスフルソファ</div>
-        <div class="jhb-chips"><span>W1600/2100</span><span>D900</span><span>H800</span><span>天然リネン</span></div>
-        <div class="jhb-card__price">¥266,000〜<em>税込</em></div>
-        <a class="jhb-btn" href="/products/linen-box-full-sofa?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=sofa-guide&amp;utm_content=linen-box-full-sofa" data-ga-event="article_product_click" data-ga-article="sofa-guide" data-ga-product="linen-box-full-sofa">商品ページへ</a>
-      </div>
-    </article>
+    {%- render '6johan-article-buy-card', handle: 'block-sofa', article_handle: 'sofa-guide', chips: 'W850/1050|D850/1050|H700|リネン', image: '//6johan.com/cdn/shop/files/modular-sofa-ivory-main.png?v=1785216014&amp;width=900', image_alt: 'ブロックソファ' -%}
+    {%- render '6johan-article-buy-card', handle: 'cocoon-modern-sofa', article_handle: 'sofa-guide', chips: 'W1280|D980|H740|ブークレ', image: '//6johan.com/cdn/shop/files/boucle-lounge-sofa-128cm-main.png?v=1785148232&amp;width=900', image_alt: 'コクーンモダンソファ' -%}
+    {%- render '6johan-article-buy-card', handle: 'linen-box-full-sofa', article_handle: 'sofa-guide', chips: 'W1600/2100|D900|H800|天然リネン', image: '//6johan.com/cdn/shop/files/linen-low-sofa-main-white.png?v=1785145804&amp;width=900', image_alt: 'リネンボックスフルソファ' -%}
   </div>
 </div>
 
@@ -203,32 +170,7 @@
     <div class="l"><span class="num">03</span><h2>よくある質問</h2></div>
     <div class="r">サイズ・搬入・納期について</div>
   </div>
-  <div class="jhb-faq">
-    <details open>
-      <summary><span class="q">Q</span>2人掛けと3人掛けは、どう選べばいいですか？</summary>
-      <div class="a"><span class="q">A</span><p>普段座る人数で選ぶのが基本です。2人なら幅127〜160cm、3人なら幅210cm。来客時だけ3人になるなら、2人掛けにオットマンやチェアを足すほうが、普段のリビングが広く使えます。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>ブロックソファは2台並べて2人掛けにできますか？</summary>
-      <div class="a"><span class="q">A</span><p>できます。幅85cmを2台で170cm、幅105cmを2台で210cmになり、2人掛けやワイドソファとして使えます。L字に組むこともでき、引っ越しや家族構成の変化に合わせてレイアウトを変えられます。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>座面高40cmは低すぎませんか？</summary>
-      <div class="a"><span class="q">A</span><p>床座に近い高さなので、脚を伸ばしてくつろぐには向いていますが、立ち上がるときは膝に力が要ります。足腰に不安がある場合は、座面高43cmのナチュラルレザーソファや、ダイニングチェアに近い高さのソファを選ぶと楽です。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>マンションのエレベーターに3人掛けは入りますか？</summary>
-      <div class="a"><span class="q">A</span><p>エレベーターの扉幅・かごの奥行・高さで決まります。幅210cmのソファは斜めにしても入らないことがあるため、内寸を測ってご注文前にチャットでご相談ください。搬入経路が分かれば、入るかどうかを確認できます。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>受注生産だと、届くまでどのくらいかかりますか？</summary>
-      <div class="a"><span class="q">A</span><p>ご注文から約2〜3ヶ月です。ソファはご注文後に張地の裁断と組み立てを行うため、この期間をいただいています。ブロックソファは在庫があり、最短7日で発送します。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>組み立ては必要ですか？</summary>
-      <div class="a"><span class="q">A</span><p>脚の取り付けが必要なモデルがあります。付属の工具で15〜20分ほどで、同梱の説明書に手順を記載しています。ブロックソファは脚の取り付けのみです。</p></div>
-    </details>
-  </div>
+  {%- render '6johan-article-faq', article: article -%}
 </div>
 
 <div class="jhb-links">

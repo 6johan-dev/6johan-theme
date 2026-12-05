@@ -107,42 +107,9 @@
     <div class="r">画像をクリックで商品ページへ</div>
   </div>
   <div class="jhb-cards">
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/basic-texture-low-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=low-table-side-table-guide&amp;utm_content=basic-texture-low-table" aria-label="ベーシックテクスチャーローテーブル">
-        <img src="https://cdn.shopify.com/s/files/1/0578/4430/2022/products/ash-wood-coffee-table-120cm-main.png?v=1786080655&amp;width=900" alt="ベーシックテクスチャーローテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ベーシックテクスチャーローテーブル</div>
-        <div class="jhb-chips"><span>W1200</span><span>D550</span><span>H420</span><span>アッシュ無垢材</span></div>
-        <div class="jhb-card__price">¥41,280<em>税込</em></div>
-        <a class="jhb-btn" href="/products/basic-texture-low-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=low-table-side-table-guide&amp;utm_content=basic-texture-low-table" data-ga-event="article_product_click" data-ga-article="low-table-side-table-guide" data-ga-product="basic-texture-low-table">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/natural-modern-circle-side-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=low-table-side-table-guide&amp;utm_content=natural-modern-circle-side-table" aria-label="ナチュラルモダンサイドテーブル">
-        <img src="https://cdn.shopify.com/s/files/1/0578/4430/2022/products/woodcircletablesidebrownimage3.jpg?v=1683018543&amp;width=900" alt="ナチュラルモダンサイドテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ナチュラルモダンサイドテーブル</div>
-        <div class="jhb-chips"><span>φ450</span><span>H500</span><span>ガラス天板</span><span>スチール脚</span></div>
-        <div class="jhb-card__price">¥24,800<em>税込</em></div>
-        <a class="jhb-btn" href="/products/natural-modern-circle-side-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=low-table-side-table-guide&amp;utm_content=natural-modern-circle-side-table" data-ga-event="article_product_click" data-ga-article="low-table-side-table-guide" data-ga-product="natural-modern-circle-side-table">商品ページへ</a>
-      </div>
-    </article>
-    <article class="jhb-card">
-      <a class="jhb-card__img" href="/products/natural-modern-circle-center-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=low-table-side-table-guide&amp;utm_content=natural-modern-circle-center-table" aria-label="ナチュラルモダンサークルセンターテーブル">
-        <img src="https://cdn.shopify.com/s/files/1/0578/4430/2022/products/round-glass-center-table-main.png?v=1787385149&amp;width=900" alt="ナチュラルモダンサークルセンターテーブル" loading="lazy">
-        <span class="jhb-pill jhb-pill--in">最短7日発送</span>
-      </a>
-      <div class="jhb-card__body">
-        <div class="jhb-card__name">ナチュラルモダンサークルセンターテーブル</div>
-        <div class="jhb-chips"><span>φ700</span><span>H380</span><span>ガラス天板</span><span>円形</span></div>
-        <div class="jhb-card__price">¥49,800<em>税込</em></div>
-        <a class="jhb-btn" href="/products/natural-modern-circle-center-table?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=low-table-side-table-guide&amp;utm_content=natural-modern-circle-center-table" data-ga-event="article_product_click" data-ga-article="low-table-side-table-guide" data-ga-product="natural-modern-circle-center-table">商品ページへ</a>
-      </div>
-    </article>
+    {%- render '6johan-article-buy-card', handle: 'basic-texture-low-table', article_handle: 'low-table-side-table-guide', chips: 'W1200|D550|H420|アッシュ無垢材', image: 'https://cdn.shopify.com/s/files/1/0578/4430/2022/products/ash-wood-coffee-table-120cm-main.png?v=1786080655&amp;width=900', image_alt: 'ベーシックテクスチャーローテーブル' -%}
+    {%- render '6johan-article-buy-card', handle: 'natural-modern-circle-side-table', article_handle: 'low-table-side-table-guide', chips: 'φ450|H500|ガラス天板|スチール脚', image: 'https://cdn.shopify.com/s/files/1/0578/4430/2022/products/woodcircletablesidebrownimage3.jpg?v=1683018543&amp;width=900', image_alt: 'ナチュラルモダンサイドテーブル' -%}
+    {%- render '6johan-article-buy-card', handle: 'natural-modern-circle-center-table', article_handle: 'low-table-side-table-guide', chips: 'φ700|H380|ガラス天板|円形', image: 'https://cdn.shopify.com/s/files/1/0578/4430/2022/products/round-glass-center-table-main.png?v=1787385149&amp;width=900', image_alt: 'ナチュラルモダンサークルセンターテーブル' -%}
   </div>
 </div>
 
@@ -205,32 +172,7 @@
     <div class="l"><span class="num">03</span><h2>よくある質問</h2></div>
     <div class="r">高さ・サイズ・納期について</div>
   </div>
-  <div class="jhb-faq">
-    <details open>
-      <summary><span class="q">Q</span>ソファの座面高が分かりません。どう測ればいいですか？</summary>
-      <div class="a"><span class="q">A</span><p>座面のクッションが沈まない位置に定規を当て、床から座面までの高さを測ります。一般的なソファは40〜43cmです。測った高さから2〜4cm引いた数字が、ローテーブルの天板高の目安になります。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>ローテーブルとサイドテーブル、両方必要ですか？</summary>
-      <div class="a"><span class="q">A</span><p>ソファで食事や作業をするならローテーブル、飲み物やスマホをすぐ置きたいならサイドテーブルが便利です。1台で済ませるなら、天板が広く高さ50cm前後のサイド寄りのテーブルを選ぶと兼用できます。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>ガラス天板は子どもがいても大丈夫ですか？</summary>
-      <div class="a"><span class="q">A</span><p>当店のガラス天板は強化ガラスを使用しています。角に衝撃が集中しないよう、テーブルの角をカバーするか、ラグの上に置くと安心です。ひびが入った場合は使用を中止し、交換をご相談ください。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>組み立ては必要ですか？</summary>
-      <div class="a"><span class="q">A</span><p>商品によって異なります。脚の取り付けが必要なモデルは、付属の工具で15〜20分ほどです。詳しい手順は商品ページと同梱の説明書に記載しています。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>届くまでどれくらいかかりますか？</summary>
-      <div class="a"><span class="q">A</span><p>在庫のある商品はご注文から7日以内に発送します。受注生産となる場合はお届けまで約2〜3ヶ月です。最新の状況は各商品ページでご確認ください。</p></div>
-    </details>
-    <details>
-      <summary><span class="q">Q</span>送料はいくらですか？</summary>
-      <div class="a"><span class="q">A</span><p>送料はお届け先の都道府県と梱包サイズで決まります。商品ページで都道府県を選ぶと、送料込みの合計金額が表示されます。2点以上のご購入で商品代金から5%OFFが自動適用されます。</p></div>
-    </details>
-  </div>
+  {%- render '6johan-article-faq', article: article -%}
 </div>
 
 <div class="jhb-links">

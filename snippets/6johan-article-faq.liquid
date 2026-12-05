@@ -1,0 +1,46 @@
+{%- comment -%}
+  6JOHAN MAGAZINE — 記事の「よくある質問」（本文側の描画）
+  - 文言の出どころは2つだけ。記事の metafield custom.faq（JSON [{q,a}]）が入っていればそれ、
+    無ければ snippets/6johan-article-faq-data.liquid の記事別データ。
+  - FAQPage 構造化データ（snippets/6johan-article-faq-schema.liquid）も同じ出どころを使うので、
+    本文と構造化データの文言がずれない。
+  - 本文側のスニペットからは次の1行で呼ぶ:
+      {%- render '6johan-article-faq', article: article -%}
+  Accepts:
+    - article: {Object}（省略時はテンプレートの article）
+    - handle : {String} 記事ハンドル（省略時は article.handle）
+{%- endcomment -%}
+{%- liquid
+  assign _faq_article = article
+  assign _faq_items = _faq_article.metafields.custom.faq.value
+  if _faq_items == blank or _faq_items.first.q == blank
+    assign _faq_items = nil
+    capture _faq_raw
+      render '6johan-article-faq-data', handle: handle, article: _faq_article
+    endcapture
+    assign _faq_raw = _faq_raw | strip
+    if _faq_raw != blank
+      assign _faq_items = _faq_raw | split: '@@@'
+    endif
+  endif
+-%}
+{%- if _faq_items != blank and _faq_items.size > 0 -%}
+  <div class="jhb-faq">
+    {%- for item in _faq_items -%}
+      {%- if item.q != blank -%}
+        {%- assign _fq = item.q -%}
+        {%- assign _fa = item.a -%}
+      {%- else -%}
+        {%- assign _pair = item | split: '||||' -%}
+        {%- assign _fq = _pair[0] | strip -%}
+        {%- assign _fa = _pair[1] | strip -%}
+      {%- endif -%}
+      {%- if _fq != blank -%}
+        <details>
+          <summary><span class="q">Q</span>{{ _fq | escape }}</summary>
+          <div class="a"><span class="q">A</span><p>{{ _fa | escape }}</p></div>
+        </details>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}

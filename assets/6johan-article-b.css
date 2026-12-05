@@ -191,6 +191,75 @@
 .jhb-card__price em { font-style: normal; font-size: 10px; color: var(--jhb-sub); font-weight: 400; margin-left: 8px; }
 .jhb-card .jhb-btn { margin-top: 14px; width: 100%; }
 
+/* ---------- article buy (カート直結) ---------- */
+.jhb-buy { display: block; margin-top: auto; padding-top: 12px; }
+.jhb-buy .form { display: block; margin: 0; }
+.jhb-buy__select {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 9px 10px;
+  font-family: inherit;
+  font-size: 11.5px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--jhb-ink-2);
+  background: #fff;
+  border: 1px solid var(--jhb-border-dark);
+  border-radius: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--jhb-accent) 50%), linear-gradient(135deg, var(--jhb-accent) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 53%, calc(100% - 10px) 53%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 28px;
+  text-overflow: ellipsis;
+}
+.jhb-buy__select:focus-visible { outline: 1px solid var(--jhb-accent); outline-offset: 1px; }
+.jhb-buybtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  color: #fff;
+  background: var(--jhb-accent);
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.jhb-buybtn:hover { background: var(--jhb-accent-hover); }
+.jhb-buybtn[aria-disabled="true"],
+.jhb-buybtn.loading { opacity: 0.72; cursor: default; }
+.jhb-buybtn .loading__spinner { width: 14px; height: 14px; flex: 0 0 14px; }
+.jhb-buybtn .loading__spinner svg { width: 14px; height: 14px; }
+.jhb-buy .product-form__error-message-wrapper { display: block; margin-top: 8px; font-size: 10.5px; line-height: 1.6; color: #9a4a3f; }
+.jhb-buy .product-form__error-message-wrapper[hidden] { display: none; }
+.jhb-buy__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--jhb-sub);
+  text-decoration: none;
+  border-bottom: 1px solid var(--jhb-border-dark);
+  padding-bottom: 2px;
+}
+.jhb-buy__link:hover { color: var(--jhb-accent); border-bottom-color: var(--jhb-accent); }
+.jhb-buy__link::after { content: "→"; color: var(--jhb-accent); font-size: 10.5px; }
+.jhb-buy__note { font-size: 10px; line-height: 1.6; color: var(--jhb-sub); margin-top: 8px; letter-spacing: 0.02em; }
+
 /* ---------- axes ---------- */
 .jhb-axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--jhb-border); border: 1px solid var(--jhb-border); margin-top: 26px; }
 .jhb-axes > div { background: #fff; padding: 24px 22px; }
@@ -308,6 +377,10 @@
   .jhb-card__price { font-size: 15px; margin-top: 8px; }
   .jhb-chips span { font-size: 9px; }
   .jhb-card .jhb-btn { font-size: 10.5px; padding: 9px 10px; margin-top: 10px; }
+  .jhb-buy { padding-top: 10px; }
+  .jhb-buy__select { font-size: 11px; padding: 8px 26px 8px 9px; background-position: calc(100% - 14px) 53%, calc(100% - 9px) 53%; }
+  .jhb-buybtn { font-size: 11px; padding: 11px 8px; letter-spacing: 0.04em; }
+  .jhb-buy__link { font-size: 10.5px; margin-top: 8px; }
 
   .jhb-axes { margin-top: 18px; }
   .jhb-axes > div { padding: 18px 18px; }
