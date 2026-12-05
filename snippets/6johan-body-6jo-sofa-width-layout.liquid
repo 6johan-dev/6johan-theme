@@ -1,0 +1,172 @@
+<div class="jhb-top">
+  <div class="jhb-lead">
+    <div class="cap">先に結論</div>
+    <p class="big">6畳に2人掛けソファは置けます。条件は<u>奥行85〜98cmまで・幅127〜160cmまで</u>。6畳の短辺は約2.64mなので、ソファの奥行にローテーブルの奥行45〜70cmと通路60cmを足して、2.64mに収まるかを先に確かめてください。収まらない、あるいはダイニングも置きたいなら、<u>ソファをやめてラウンジチェア1脚＋ローテーブル</u>にするのが6畳の正解です。</p>
+    <ul>
+      <li><i>1</i><span><b>2人掛けを最小的に置くなら：</b>ブロックソファ（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'block-sofa' -%}{%- endcapture -%}{{ _inline | strip }}／幅85×奥行85×高さ70cm・リネン／2台並べれば幅170cmの2人掛け）</span></li>
+      <li><i>2</i><span><b>座面高43cmで肘掛けも欲しいなら：</b>ナチュラルレザーソファ（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'natural-leather-sofa' -%}{%- endcapture -%}{{ _inline | strip }}／幅127×奥行70×高さ78cm・PUレザー／{%- capture _inline -%}{%- render '6johan-lead-short', handle: 'natural-leather-sofa', style: 'plain' -%}{%- endcapture -%}{{ _inline | strip }}）</span></li>
+      <li><i>3</i><span><b>ソファを置かないなら：</b>レザーラウンジチェア（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'leather-lounge-chair' -%}{%- endcapture -%}{{ _inline | strip }}／幅72×奥行65×高さ67cm・座面高37cm）＋ラタングラスローテーブル（{%- capture _inline -%}{%- render '6johan-price-range', handle: 'rattan-glass-low-table' -%}{%- endcapture -%}{{ _inline | strip }}／幅70×奥行70×高さ45cm）</span></li>
+    </ul>
+    <div class="pri"><span>価格帯 <b>{%- capture _inline -%}{%- render '6johan-price-band', handles: 'block-sofa,natural-leather-sofa,cocoon-modern-sofa,linen-box-short-sofa,linen-box-full-sofa' -%}{%- endcapture -%}{{ _inline | strip }}</b></span><span>2点以上で<b>5%OFF</b>自動適用</span><span><b>30日</b>返品OK</span></div>
+  </div>
+  <nav class="jhb-toc" aria-label="目次">
+    <span class="cap">CONTENTS</span>
+    <ol>
+      <li><a href="#t1">6畳に置けるソファ5台と代替2点</a></li>
+      <li><a href="#s1">6畳の実寸は2.64×3.52m</a></li>
+      <li><a href="#s2">2人掛けの実寸は幅127〜160・奥行85〜98cm</a></li>
+      <li><a href="#s3">奥行＋テーブル＋通路60cmの引き算</a></li>
+      <li><a href="#s4">置くと決まること（面積比と併用）</a></li>
+      <li><a href="#s5">「置かない」という選択肢</a></li>
+      <li><a href="#s6">6JOHANのソファ5点の違い</a></li>
+      <li><a href="#s7">買う前に測る3か所</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+    </ol>
+  </nav>
+</div>
+
+<div class="jhb-tablecard" id="t1">
+  <div class="jhb-tablecard__head">
+    <div class="t"><b>3秒で分かる</b>6畳に置けるソファ5台と、置かない選択2点</div>
+    <div class="n">実寸 / 床面積比 / 価格 / 納期・在庫</div>
+  </div>
+  <div class="jhb-tablewrap">
+    <table class="jhb-table">
+      <thead>
+        <tr><th>商品</th><th>実寸 W×D×H（面積比）</th><th>価格</th><th>納期・在庫</th><th></th></tr>
+      </thead>
+      <tbody>
+        {%- render '6johan-article-table-row', handle: 'block-sofa', article_handle: '6jo-sofa-width-layout', name: 'ブロックソファ', badge: '2人掛け可', desc: 'リネン／モジュール式', dims: '幅85・105 × 奥行85・105 × 高さ70cm', dim_note: '85で7.4%／2台で幅170cm', rec: true -%}
+        {%- render '6johan-article-table-row', handle: 'natural-leather-sofa', article_handle: '6jo-sofa-width-layout', name: 'ナチュラルレザーソファ', desc: 'PUレザー／タモ材フレーム', dims: '幅127 × 奥行70 × 高さ78cm', dim_note: '座面高43cm／9.1%' -%}
+        {%- render '6johan-article-table-row', handle: 'cocoon-modern-sofa', article_handle: '6jo-sofa-width-layout', name: 'コクーンモダンソファ', desc: 'ブークレ／4色展開', dims: '幅128 × 奥行98 × 高さ74cm', dim_note: '2人掛け／12.9%' -%}
+        {%- render '6johan-article-table-row', handle: 'linen-box-short-sofa', article_handle: '6jo-sofa-width-layout', name: 'リネンボックスショートソファ', desc: '天然リネン／1人掛け', dims: '幅98 × 奥行70 × 高さ65cm', dim_note: '座面高40cm／7.1%' -%}
+        {%- render '6johan-article-table-row', handle: 'linen-box-full-sofa', article_handle: '6jo-sofa-width-layout', name: 'リネンボックスフルソファ', desc: '天然リネン／2人・3人掛け', dims: '幅160・210 × 奥行90 × 高さ80cm', dim_note: '2人掛けで14.8%', badge: '2人・3人' -%}
+        {%- render '6johan-article-table-row', handle: 'leather-lounge-chair', article_handle: '6jo-sofa-width-layout', name: 'レザーラウンジチェア', badge: '置かない選択', desc: 'ステンレスフレーム／フェイクレザー', dims: '幅72 × 奥行65 × 高さ67cm', dim_note: '座面高37cm／4.8%' -%}
+        {%- render '6johan-article-table-row', handle: 'rattan-glass-low-table', article_handle: '6jo-sofa-width-layout', name: 'ラタングラスローテーブル', badge: '置かない選択', desc: 'ガラス＋ラタンの2段', dims: '幅70 × 奥行70 × 高さ45cm', dim_note: '座面37〜40cmの横に／5.0%' -%}
+      </tbody>
+    </table>
+  </div>
+  <div class="jhb-hint">横にスクロールすると床面積比・価格・納期が表示されます</div>
+</div>
+<p class="jhb-note">※価格・在庫・納期はページ表示時点の商品データです。床面積比は6畳9.72㎡（1畳＝1.62㎡換算）に対して、幅×奥行の設置面積で計算しています。在庫品は最短7日で発送、受注生産の商品はお届けまで約2〜3ヶ月（一部商品は約4ヶ月）です。最新の状況は各商品ページでご確認ください。</p>
+
+<div class="jhb-trust">
+  <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h14v10H2zM16 10h4l3 3v4h-7"/><circle cx="6" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg>在庫品は最短7日発送</div>
+  <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v5a7 7 0 0 1-14 0z"/><path d="M5 5H2v3a3 3 0 0 0 3 3M19 5h3v3a3 3 0 0 1-3 3M12 15v5M8 21h8"/></svg>30日返品OK</div>
+  <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16l-1.5 12h-13z"/><path d="M9 6V4h6v2"/></svg>2点以上で5%OFF</div>
+  <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 3v-3H4z"/></svg>チャットで寸法相談</div>
+</div>
+
+<div class="jhb-hero">
+  <div class="jhb-hero__img"><img src="https://cdn.shopify.com/s/files/1/0578/4430/2022/files/boucle-lounge-sofa-128cm-room.png?v=1785148305&amp;width=1200" alt="幅128cmの2人掛けソファを置いたコンパクトなリビング" loading="lazy"></div>
+  <div class="jhb-hero__txt">
+    <div class="cap">6畳で最初に決めるのはソファの大きさ</div>
+    <h2>幅より先に、奥行と通路を測る</h2>
+    <p>6畳は江戸間で約2.64×3.52m、9.29㎡。不動産表示の9.72㎡（1畳1.62㎡）とは少しずれるので、判断は図面の数字ではなくメジャーで測った内法で行います。奥行98cmのコクーンモダンソファを長辺に沿わせると、残りは2.64−0.98＝1.66m。ここに奥行70cmのテーブルを置くと96cm、人が通る60cmを引くと36cmしか残りません。置けるかどうかは、この残り数字で決まります。</p>
+    <div class="m"><div><b>2.64m</b>6畳の短辺</div><div><b>3.52m</b>6畳の長辺</div><div><b>60cm</b>通路の下限</div><div><b>9.72㎡</b>6畳の面積</div></div>
+  </div>
+</div>
+
+<div class="jhb-sec" id="s1">
+  <div class="jhb-sec__head">
+    <div class="l"><span class="num">01</span><h2>6畳の実寸は約2.64×3.52m。短辺2.64mが勝負</h2></div>
+    <div class="r">面積より内法</div>
+  </div>
+  <p>6畳の広さは、不動産の表示では9.72㎡（1畳＝1.62㎡）。ただし畳の規格で内法は変わり、江戸間で約2.64×3.52m（9.29㎡）、団地間で約2.6×3.4m、京間で約2.86×3.82mと、短辺だけで20cm以上動きます。ソファが入るかどうかを決めるのは面積ではなく、<b>短辺の内法</b>です。</p>
+  <p>理由は、ソファを長辺の壁に沿って置くと、短辺の方向に「ソファの奥行＋テーブルの奥行＋通路」が一直線に並ぶからです。幅が何cmあっても、この3つの合計が短辺を超えたら、人はテーブルを回り込んで歩くことになります。まず短辺を測り、そこから引き算してください。</p>
+  <p>6JOHANの<a href="/pages/guide">家具の買い方ガイド</a>でも、通路は60cm以上（できれば80cm）を目安にしています。6畳でソファを置くなら、この60cmを削らないことが唯一の条件です。60cmを切ると、座る・立つ・掃除するがすべて窮屈になり、ソファが「置いてあるだけ」の家具になります。</p>
+</div>
+
+<div class="jhb-sec" id="s2">
+  <div class="jhb-sec__head">
+    <div class="l"><span class="num">02</span><h2>2人掛けの実寸は、幅127〜160cm・奥行85〜98cm</h2></div>
+    <div class="r">6JOHANの実測値</div>
+  </div>
+  <p>2人掛けと呼ばれるサイズは、幅127〜160cm、奥行85〜98cmです。6JOHANのラインナップでは、ナチュラルレザーソファが幅127×奥行70×高さ78cm、コクーンモダンソファが幅128×奥行98×高さ74cm、リネンボックスフルソファの2人掛けが幅160×奥行90×高さ80cm。奥行は70cmから98cmまで、28cmの差があります。</p>
+  <p>この28cmが、6畳では効きます。奥行70cmのナチュラルレザーソファなら、短辺2.64mから70cmを引いて1.94m。奥行98cmのコクーンなら1.66m。テーブルと通路に使える余白が、そのまま28cm減ります。2人掛けを選ぶときは、幅より先に奥行を見てください。</p>
+  <p>座面高も2種類あります。リネンボックスシリーズが40cm、ナチュラルレザーソファが43cm。3cmの差は、立ち座りの楽さと、ローテーブルの高さに効きます。座面40cmなら天板36〜38cm、座面43cmなら39〜41cmが目安です。ソファを決めてからテーブルを探すと、この計算が合わなくなります。</p>
+</div>
+
+<div class="jhb-sec" id="s3">
+  <div class="jhb-sec__head">
+    <div class="l"><span class="num">03</span><h2>奥行＋テーブル＋通路60cmの引き算で判定する</h2></div>
+    <div class="r">短辺2.64mで3パターン</div>
+  </div>
+  <p>短辺2.64mで計算します。<b>① 奥行85cmのブロックソファ＋奥行45cmのテーブル＋通路60cm＝190cm。</b>残り74cm。これがいちばん余裕のある組み合わせです。<b>② 奥行98cmのコクーン＋奥行45cm＋60cm＝203cm。</b>残り61cm。<b>③ 奥行90cmのフルソファ＋奥行70cm＋60cm＝220cm。</b>残り44cmで、ここまで来ると部屋の入口や窓の前に家具が寄ります。</p>
+  <p>つまり6畳で2人掛けを置く条件は、<b>奥行85〜98cmのソファ＋奥行45〜70cmのテーブル＋通路60cm</b>が、短辺に収まること。逆に言えば、奥行100cmを超えるソファや、奥行70cmを超えるテーブルを選ぶと、この式が崩れます。3人掛け（幅210×奥行90cm）は、6畳だと家具が部屋の半分を占める計算になり、おすすめしません。</p>
+  <p>幅の向きも確認してください。幅127〜160cmのソファは、長辺3.52m側に沿わせれば、左右に1m以上の余白が残ります。短辺2.64m側に置くと、幅160cmで残り1.04m。ドアの開閉や窓の前を塞ぐことになります。ソファは必ず長辺に、が6畳の原則です。</p>
+</div>
+
+<div class="jhb-sec" id="s4">
+  <div class="jhb-sec__head">
+    <div class="l"><span class="num">04</span><h2>置くと決まること。面積比12〜15%と引き換えに</h2></div>
+    <div class="r">ダイニングとの併用は不可</div>
+  </div>
+  <p>6畳9.72㎡に対する設置面積は、ブロックソファ85cmで0.72㎡・7.4%、ナチュラルレザーソファで0.89㎡・9.1%、コクーンモダンソファで1.25㎡・12.9%、リネンボックスフルソファ2人掛けで1.44㎡・14.8%です。12〜15%は、6畳では「主役を1つ選んだ」という数字です。</p>
+  <p>そのぶん、できなくなることがあります。<b>ダイニングテーブルの併用</b>です。直径70cmの丸テーブルに椅子2脚で、椅子を引く60cmを足すと、70×190cmの区画が必要になります。ソファとダイニングを両方置くと、6畳は通路がなくなります。どちらかを選ぶなら、食事の回数が多いならダイニング、座ってくつろぐ時間が長いならソファです。</p>
+  <p>もうひとつは<b>掃除のしやすさ</b>です。ソファの下に10cm以上の隙間がないと、掃除機のヘッドが入りません。6JOHANのソファは脚付きですが、高さはモデルで異なります。ソファを置く前に、床のどの部分が隠れるかを想像して、隠れても困らない場所に置いてください。</p>
+</div>
+
+<div class="jhb-sec" id="s5">
+  <div class="jhb-sec__head">
+    <div class="l"><span class="num">05</span><h2>「置かない」という選択肢。チェア1脚＋ローテーブル</h2></div>
+    <div class="r">0.96㎡で、動かせる</div>
+  </div>
+  <p>6畳でソファをやめるのは、負けではありません。レザーラウンジチェア（幅72×奥行65cm・0.47㎡）とラタングラスローテーブル（幅70×奥行70cm・0.49㎡）の合計は0.96㎡で、6畳の9.9%。コクーンモダンソファ1台（1.25㎡・12.9%）より小さく、しかも2つとも動かせます。来客時はテーブルを壁に寄せ、椅子を向かい合わせにできます。</p>
+  <p>高さも合います。レザーラウンジチェアの座面高は37cm、ラタングラスローテーブルの天板高は45cmで、差は8cm。サイドテーブルとしてはやや低く、ローテーブルとしてはやや高い位置ですが、座面37cmの椅子から手を伸ばしてコップを置くには十分です。ソファ（座面40〜43cm）とローテーブル（天板36〜41cm）の組み合わせより、天板が5cmほど高くなるぶん、食事には向きません。座って飲む・読む・PCを開く用途に向きます。</p>
+  <p>もうひとつの候補は、ラタンサプルラウンジチェア（幅65×奥行72cm・座面高40cm）とラタングラスローテーブルの組み合わせ。座面40cmに天板45cmで差5cmは、ローテーブルとして自然な高さです。編み目のラタンは背もたれが透けるので、部屋の奥の壁が見えたままになり、ソファより圧迫感が出ません。椅子1脚から始めて、必要になったら2脚目を足す、という買い方もできます。</p>
+</div>
+
+<div class="jhb-sec" id="s6">
+  <div class="jhb-sec__head">
+    <div class="l"><span class="num">06</span><h2>6JOHANのソファは5点。それぞれ何が違うか</h2></div>
+    <div class="r">モジュール・座面高・素材</div>
+  </div>
+  <p>6JOHANのソファは5点です。<b>ブロックソファ</b>は幅85cmと105cmのモジュール式で、2台並べると幅170cm・210cmの2人掛け・3人掛けになります。L字にも組めるので、引っ越しで間取りが変わっても使い直せます。<b>コクーンモダンソファ</b>は幅128×奥行98cmの2人掛けで、奥行を深く取ってあぐらもかける設計。ブークレ生地で4色展開です。</p>
+  <p><b>ナチュラルレザーソファ</b>は幅127×奥行70cm、座面高43cm。奥行を70cmに抑えてあるので、6畳でも通路を残しやすいモデルです。PUレザーなので、布と違って拭き掃除ができます。<b>リネンボックスショートソファ</b>は幅98×奥行70×高さ65cm、座面高40cmの1人掛け。2人掛けを置く余裕がない6畳で、まず1人分だけ確保する選択です。<b>リネンボックスフルソファ</b>は2人掛け（幅160cm）と3人掛け（幅210cm）。天然リネンで、座面高40cmです。</p>
+  <p>迷ったら、<b>奥行70cm以下の2点（ナチュラルレザーソファ／リネンボックスショートソファ）</b>から選んでください。奥行が浅いほど、6畳の短辺に余白が残ります。幅を広く取りたいならブロックソファを2台、座面の低さを優先するならリネンボックス。どのモデルも、搬入経路の確認は必要です。幅160cmのソファは箱のままでは入らないことがあるので、<a href="/blogs/6johan-magazine/furniture-carry-in-route">家具の搬入経路、どこまで測る？</a>を先に読んでください。</p>
+</div>
+
+<div class="jhb-sec" id="s7">
+  <div class="jhb-sec__head">
+    <div class="l"><span class="num">07</span><h2>買う前に測る3か所</h2></div>
+    <div class="r">メジャー1本で足りる</div>
+  </div>
+  <p><b>① 短辺の内法（壁から壁）。</b>巾木の出っ張りも含めて測ります。2.64mあると思っていたら2.58mだった、ということが普通にあります。② <b>ソファを置く壁の幅。</b>幅160cmのソファを置くなら、左右に10cmずつ余白を足して180cm必要です。③ <b>ドアの開口幅と、ドアを開けたときの軌道。</b>開口幅から5cm引いた幅が、家具の奥行の上限になります。</p>
+  <p>この3つが分かれば、置けるかどうかは計算で決まります。短辺 −（ソファ奥行＋テーブル奥行＋60cm）が0以上なら置ける、0未満ならソファを1人掛けにするか、置かない選択に切り替えてください。見た目で選ぶのは、この計算が通ってからで十分です。</p>
+  <p>迷ったら、部屋の寸法と、置きたい場所の写真をチャットで送ってください。短辺と長辺、ドアの位置が分かれば、どのモデルなら通路60cmを残せるか、その場で絞ります。LINEでも同じ相談ができます。</p>
+</div>
+
+<div class="jhb-sec">
+  <div class="jhb-sec__head">
+    <div class="l"><span class="num">08</span><h2>この記事で選んだ3点</h2></div>
+    <div class="r">2点以上で5%OFF</div>
+  </div>
+  <div class="jhb-cards">
+    {%- render '6johan-article-buy-card', handle: 'block-sofa', article_handle: '6jo-sofa-width-layout', chips: 'W850・1050|D850・1050|H700|リネン' -%}
+    {%- render '6johan-article-buy-card', handle: 'natural-leather-sofa', article_handle: '6jo-sofa-width-layout', chips: 'W1270|D700|H780|座面43' -%}
+    {%- render '6johan-article-buy-card', handle: 'leather-lounge-chair', article_handle: '6jo-sofa-width-layout', chips: 'W720|D650|H670|座面37' -%}
+  </div>
+</div>
+
+<div class="jhb-sec" id="faq">
+  <div class="jhb-sec__head">
+    <div class="l"><span class="num">09</span><h2>よくある質問</h2></div>
+    <div class="r">寸法の相談はチャットで</div>
+  </div>
+  {%- render '6johan-article-faq', article: article -%}
+</div>
+
+<div class="jhb-links">
+  <a href="/blogs/6johan-magazine/sofa-guide">ソファの選び方｜1人掛け・2人掛け・3人掛けを幅と座面高で比較</a>
+  <a href="/blogs/6johan-magazine/6jo-half-layout-24">6畳半のレイアウト24点｜狭いのに広く見える家具の選び方</a>
+  <a href="/blogs/6johan-magazine/low-table-height-size">ローテーブルの高さとサイズ｜ソファ座面から−2〜4cmで決める</a>
+  <a href="/blogs/6johan-magazine/furniture-carry-in-route">家具の搬入経路、どこまで測る？エレベーター・廊下・玄関のチェック手順</a>
+  <a href="/collections/sofa">ソファをすべて見る</a>
+  <a href="/pages/guide">サイズ・納期・送料・返品ガイド</a>
+</div>
+
+<div class="jhb-end">
+  <span>6JOHAN マガジン｜2026年12月5日 公開</span>
+  <span>価格・在庫・納期は表示時点の商品データ。最新の情報は各商品ページでご確認ください。</span>
+</div>

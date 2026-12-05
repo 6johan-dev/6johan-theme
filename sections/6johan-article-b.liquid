@@ -23,7 +23,7 @@
   assign faq = article.metafields.custom.faq.value
   assign art_slug = article.handle | split: '/' | last
   assign custom_body = false
-  if art_slug == 'wooden-lounge-chair-guide' or art_slug == 'rattan-sideboard-guide' or art_slug == 'rattan-dining-chair-guide' or art_slug == 'low-table-side-table-guide' or art_slug == 'leather-lounge-chair-guide' or art_slug == 'dining-table-guide' or art_slug == 'sofa-guide' or art_slug == 'low-cabinet-tvboard-guide' or art_slug == '6jo-dining-table-120cm' or art_slug == 'dining-table-160cm-4people' or art_slug == 'furniture-carry-in-route' or art_slug == 'ceramic-top-hot-pot' or art_slug == 'ceramic-table-break' or art_slug == '6jo-half-layout-24' or art_slug == 'solid-wood-dining-table-care' or art_slug == 'dining-table-120cm-4people' or art_slug == 'low-table-height-size' or art_slug == 'dining-chair-seat-height' or art_slug == 'desk-depth-40cm' or art_slug == 'side-table-height-50cm' or art_slug == 'sideboard-depth-width-120cm' or art_slug == 'hitorigurashi-dining-table-60cm'
+  if art_slug == 'wooden-lounge-chair-guide' or art_slug == 'rattan-sideboard-guide' or art_slug == 'rattan-dining-chair-guide' or art_slug == 'low-table-side-table-guide' or art_slug == 'leather-lounge-chair-guide' or art_slug == 'dining-table-guide' or art_slug == 'sofa-guide' or art_slug == 'low-cabinet-tvboard-guide' or art_slug == '6jo-dining-table-120cm' or art_slug == 'dining-table-160cm-4people' or art_slug == 'furniture-carry-in-route' or art_slug == 'ceramic-top-hot-pot' or art_slug == 'ceramic-table-break' or art_slug == '6jo-half-layout-24' or art_slug == 'solid-wood-dining-table-care' or art_slug == 'dining-table-120cm-4people' or art_slug == 'low-table-height-size' or art_slug == 'dining-chair-seat-height' or art_slug == 'desk-depth-40cm' or art_slug == 'side-table-height-50cm' or art_slug == 'sideboard-depth-width-120cm' or art_slug == 'hitorigurashi-dining-table-60cm' or art_slug == '6jo-sofa-width-layout' or art_slug == 'asian-furniture-6johan' or art_slug == 'furniture-online-shopping-guide'
     assign custom_body = true
   endif
 
@@ -139,6 +139,12 @@
           {%- render '6johan-body-sideboard-depth-width-120cm' -%}
         {%- elsif art_slug == 'hitorigurashi-dining-table-60cm' -%}
           {%- render '6johan-body-hitorigurashi-dining-table-60cm' -%}
+        {%- elsif art_slug == '6jo-sofa-width-layout' -%}
+          {%- render '6johan-body-6jo-sofa-width-layout' -%}
+        {%- elsif art_slug == 'asian-furniture-6johan' -%}
+          {%- render '6johan-body-asian-furniture-6johan' -%}
+        {%- elsif art_slug == 'furniture-online-shopping-guide' -%}
+          {%- render '6johan-body-furniture-online-shopping-guide' -%}
         {%- endif -%}
       {%- else -%}
         {{ article.content }}
