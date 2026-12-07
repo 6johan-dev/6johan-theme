@@ -20,12 +20,14 @@ Allow: /
 Disallow: /cart
 Disallow: /checkout
 Disallow: /account
+Disallow: /upload/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /cart
 Disallow: /checkout
 Disallow: /account
+Disallow: /upload/
 
 User-agent: ChatGPT-User
 Allow: /
@@ -35,6 +37,7 @@ Allow: /
 Disallow: /cart
 Disallow: /checkout
 Disallow: /account
+Disallow: /upload/
 
 User-agent: Perplexity-User
 Allow: /
@@ -50,6 +53,7 @@ Allow: /
 Disallow: /cart
 Disallow: /checkout
 Disallow: /account
+Disallow: /upload/
 
 User-agent: Claude-User
 Allow: /
@@ -59,3 +63,9 @@ Allow: /
 
 # AI向けのストア情報: https://6johan.com/llms.txt
 # 購入エージェント向け（UCP/MCP）: https://6johan.com/agents.md
+
+# 旧スパムURL（/upload/*.m3u8・*.webm 等・現在すべて404）のクロールを遮断
+# GSC「見つかりませんでした（404）」3,415件（2026-12-07時点）の主因。サイトマップには未収録。
+# Google/Bingは同一User-agentの複数グループを結合して解釈するため、上の「User-agent: *」のルールに加算される
+User-agent: *
+Disallow: /upload/
