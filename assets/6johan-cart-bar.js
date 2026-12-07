@@ -66,8 +66,11 @@
       document.body.classList.remove('sixj-cartbar-on');
       return;
     }
-    var empty = document.querySelector('#main-cart-footer .cart__empty-text') || document.querySelector('.cart__empty-text');
-    if (empty) {
+    /* Dawn はカートが空でも .cart__empty-text をDOMに残す（CSSで非表示）ため、
+       表示可否は実際の購入ボタンの有無・disabled で判断する。 */
+    var inlineCheckout = document.getElementById('checkout');
+    var isEmpty = !inlineCheckout || inlineCheckout.disabled;
+    if (isEmpty) {
       if (bar) {
         bar.classList.remove('is-on');
         bar.setAttribute('aria-hidden', 'true');
@@ -81,9 +84,8 @@
     var val = bar.querySelector('[data-sixj-cartbar-total]');
     if (val && total) val.textContent = total;
 
-    var inlineCheckout = document.getElementById('checkout');
     var btn = bar.querySelector('.sixj-cartbar__btn');
-    if (btn && inlineCheckout) btn.disabled = inlineCheckout.disabled;
+    if (btn) btn.disabled = false;
 
     var pbar = previewBarHeight();
     if (pbar) bar.style.setProperty('--sixj-pbar', pbar + 'px');
