@@ -32,7 +32,7 @@
     var el = document.querySelector('.sixj-csum--page [data-sixj-csum-total]');
     if (el) {
       var t = (el.textContent || '').trim();
-      if (t && t.indexOf('¥') === 0) return t;
+      if (t && t.indexOf('¥') === 0) return t.replace(/\s*（税込）\s*$/, '');
     }
     var host = document.querySelector('.sixj-csum--page[data-subtotal]');
     if (host) {
@@ -46,15 +46,15 @@
 
   function build() {
     var bar = document.createElement('div');
-    bar.className = 'sixj-cartbar';
+    bar.className = 'j6cartbar';
     bar.id = BAR_ID;
     bar.setAttribute('aria-hidden', 'true');
     bar.innerHTML =
-      '<div class="sixj-cartbar__sum">' +
-      '<span class="sixj-cartbar__label">合計（目安・税込）</span>' +
-      '<strong class="sixj-cartbar__value" data-sixj-cartbar-total></strong>' +
+      '<div class="j6cartbar__sum">' +
+      '<span class="j6cartbar__label">合計（目安・税込）</span>' +
+      '<strong class="j6cartbar__value" data-j6cartbar-total></strong>' +
       '</div>' +
-      '<button type="submit" class="sixj-cartbar__btn" name="checkout" form="cart">購入手続きに進む</button>';
+      '<button type="submit" class="j6cartbar__btn" name="checkout" form="cart">購入手続きに進む</button>';
     document.body.appendChild(bar);
     return bar;
   }
@@ -63,7 +63,7 @@
     var bar = document.getElementById(BAR_ID);
     if (!isCartPage()) {
       if (bar) bar.remove();
-      document.body.classList.remove('sixj-cartbar-on');
+      document.body.classList.remove('j6cartbar-on');
       return;
     }
     /* Dawn はカートが空でも .cart__empty-text をDOMに残す（CSSで非表示）ため、
@@ -75,16 +75,16 @@
         bar.classList.remove('is-on');
         bar.setAttribute('aria-hidden', 'true');
       }
-      document.body.classList.remove('sixj-cartbar-on');
+      document.body.classList.remove('j6cartbar-on');
       return;
     }
     if (!bar) bar = build();
 
     var total = readTotal();
-    var val = bar.querySelector('[data-sixj-cartbar-total]');
+    var val = bar.querySelector('[data-j6cartbar-total]');
     if (val && total) val.textContent = total;
 
-    var btn = bar.querySelector('.sixj-cartbar__btn');
+    var btn = bar.querySelector('.j6cartbar__btn');
     if (btn) btn.disabled = false;
 
     var pbar = previewBarHeight();
@@ -92,8 +92,14 @@
 
     bar.classList.add('is-on');
     bar.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('sixj-cartbar-on');
-    document.documentElement.style.setProperty('--sixj-cartbar-h', bar.offsetHeight + 'px');
+    document.body.classList.add('j6cartbar-on');
+    /* 高さはレイアウト確定後にもう一度測る（生成直後は0になり得る） */
+    function setHeight() {
+      var h = bar.offsetHeight || 69;
+      document.documentElement.style.setProperty('--j6cartbar-h', h + 'px');
+    }
+    setHeight();
+    if (window.requestAnimationFrame) window.requestAnimationFrame(setHeight);
   }
 
   function boot() {

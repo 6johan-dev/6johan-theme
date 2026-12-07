@@ -59,21 +59,21 @@
           内側だけをモーダルへ差し込むため、金額サマリーはこのブロックの内側に置く。
           送料はお届け先（既定=東京都 / localStorage の選択）ごとの目安。正確な額は購入手続き画面で確定。
         {%- endcomment -%}
-        <div class="sixj-notif-sum" data-sixj-notif data-subtotal="{{ cart.total_price }}">
+        <div class="j6notif-sum" data-sixj-notif data-subtotal="{{ cart.total_price }}">
           {%- for ci in cart.items -%}
             {%- assign _ci_size = ci.product.metafields.custom['_new'] | strip | replace: 'サイズ', '' | replace: ' ', '' | plus: 0 -%}
             <span hidden data-sixj-notif-item data-size="{{ _ci_size }}" data-qty="{{ ci.quantity }}"></span>
           {%- endfor -%}
-          <div class="sixj-notif-sum__row">
+          <div class="j6notif-sum__row">
             <span>商品小計</span><span>{{ cart.total_price | money }}</span>
           </div>
-          <div class="sixj-notif-sum__row">
+          <div class="j6notif-sum__row">
             <span>送料（目安）</span><span data-sixj-notif-fee>—</span>
           </div>
-          <div class="sixj-notif-sum__row sixj-notif-sum__total">
+          <div class="j6notif-sum__row j6notif-sum__total">
             <span>合計（目安・税込）</span><strong data-sixj-notif-total>{{ cart.total_price | money }}</strong>
           </div>
-          <p class="sixj-notif-sum__note">送料はお届け先で変わります。購入手続き画面で確定します。</p>
+          <p class="j6notif-sum__note">送料はお届け先で変わります。購入手続き画面で確定します。</p>
         </div>
       </div>
     </div>
