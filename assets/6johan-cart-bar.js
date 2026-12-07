@@ -54,8 +54,21 @@
       '<span class="j6cartbar__label">合計（目安・税込）</span>' +
       '<strong class="j6cartbar__value" data-j6cartbar-total></strong>' +
       '</div>' +
-      '<button type="submit" class="j6cartbar__btn" name="checkout" form="cart">購入手続きに進む</button>';
+      '<button type="button" class="j6cartbar__btn" data-j6cartbar-checkout>購入手続きに進む</button>';
     document.body.appendChild(bar);
+    /* テーマの「購入手続きに進む」(id=checkout) をそのまま押す。
+       form属性でフォームを送るだけだとテーマ/Shopify側の遷移処理を通らないことがある。 */
+    var go = bar.querySelector('[data-j6cartbar-checkout]');
+    if (go) {
+      go.addEventListener('click', function () {
+        var c = document.getElementById('checkout');
+        if (c && !c.disabled) {
+          c.click();
+        } else if (c) {
+          c.form && c.form.submit();
+        }
+      });
+    }
     return bar;
   }
 
