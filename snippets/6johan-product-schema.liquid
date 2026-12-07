@@ -1,4 +1,21 @@
+{%- comment -%}
+  6JOHAN 商品JSON-LD（SEO案1・2026-12-07 本番反映）
+  ─ 2026-12-07 に本番 `snippets/6johan-product-schema.liquid` へ反映した内容。
+  ─ 追加するのは 2項目:
+      1) Offer.hasMerchantReturnPolicy（30日返品／お客様都合は返送料負担）
+      2) Offer.shippingDetails（送料。値が用意できた時だけ出力する＝誤って「無料」と出さない）
+  ─ deliveryTime（お届け日数）は今回は入れない: 即納「最短7日発送」と受注生産「2〜3ヶ月」が
+    同じページに混在し、JSON-LDでは保証になりやすいため。GMC側の配送ポリシーで扱う。
+  ─ 送料は「梱包サイズ×都道府県」で決まる。JSON-LDに47都道府県分は書かず、
+    Googleが読む Merchant Center（配送ポリシー＋補助フィード）を正とする。
+    ここは「日本向けの最低額」を控えめに示す控え。
+  ─ 使い方:
+      ・送料込み価格へ移行した日      → sixj_free_shipping = true（全バリアント value:0）
+      ・移行前で実額を出したい商品    → 商品メタフィールド custom.ship_kanto に整数（例 4380）を入れる
+      ・どちらも無い場合は shippingDetails 自体を出さない（＝現状と同じ）
+{%- endcomment -%}
 {%- liquid
+  assign sixj_free_shipping = false
   assign rating_value = product.metafields.reviews.rating.value.rating
   assign rating_count = product.metafields.reviews.rating_count.value | default: 0
 -%}
@@ -28,13 +45,38 @@
     {%- comment -%} 表示バッジと揃えるため、在庫状況は 6johan-delivery-state で判定 {%- endcomment -%}
     {%- capture _vds -%}{%- render '6johan-delivery-state', variant: variant, product: product -%}{%- endcapture -%}
     {%- assign _vds = _vds | split: '|' -%}
+    {%- assign _ship_kanto = variant.metafields.custom.ship_kanto.value -%}
+    {%- assign _has_shipping = false -%}
+    {%- if sixj_free_shipping or _ship_kanto != blank -%}{%- assign _has_shipping = true -%}{%- endif -%}
     {
       "@type": "Offer",
       "url": {{ request.origin | append: variant.url | json }},
       "priceCurrency": {{ cart.currency.iso_code | json }},
       "price": {{ variant.price | divided_by: 100 }},
       "availability": "{% if _vds[0] == 'instock' %}https://schema.org/InStock{% elsif _vds[0] == 'backorder' %}https://schema.org/PreOrder{% else %}https://schema.org/OutOfStock{% endif %}",
-      "itemCondition": "https://schema.org/NewCondition"
+      "itemCondition": "https://schema.org/NewCondition",
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "JP",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/ReturnShippingFees"
+      }
+      {%- if _has_shipping %},
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "JP"
+        },
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "currency": "JPY",
+          "value": {% if sixj_free_shipping %}0{% else %}{{ _ship_kanto }}{% endif %}
+        }
+      }
+      {%- endif %}
       {%- if variant.sku != blank -%},
       "sku": {{ variant.sku | json }}
       {%- endif %}
