@@ -106,10 +106,11 @@
     bar.classList.add('is-on');
     bar.setAttribute('aria-hidden', 'false');
     document.body.classList.add('j6cartbar-on');
-    /* 高さはレイアウト確定後にもう一度測る（生成直後は0になり得る） */
+    /* 高さ・プレビューバーの逃げ幅をまとめて1つの変数に入れる（html要素に置くので子孫すべてに継承される） */
     function setHeight() {
       var h = bar.offsetHeight || 69;
       document.documentElement.style.setProperty('--j6cartbar-h', h + 'px');
+      document.documentElement.style.setProperty('--j6cartbar-gap', h + pbar + 14 + 'px');
     }
     setHeight();
     if (window.requestAnimationFrame) window.requestAnimationFrame(setHeight);

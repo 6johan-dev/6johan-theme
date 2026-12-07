@@ -140,7 +140,7 @@ body[class*="overflow-hidden-"] .j6ag__launcher {
 body.j6cartbar-on .j6ag__launcher {
   right: auto;
   left: 16px;
-  bottom: calc(var(--j6cartbar-h, 72px) + var(--j6ag-bar-offset, 0px) + 14px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--j6cartbar-gap, 86px) + env(safe-area-inset-bottom, 0px));
 }
 
 /* 商品ページの追従カートバーがPCでも出るようになったので、右端の購入ボタンに重ねない */
