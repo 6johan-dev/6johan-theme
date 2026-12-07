@@ -270,7 +270,7 @@
       send(el.getAttribute('data-ga-event'), params);
     }, true);
 
-    // 記事内カート: サイズ・カラーを選び直したら、価格表示と配送区分をそのバリエーションに合わせる
+    // 記事内カート: サイズ・カラーを選び直したら、価格表示とお届けをそのバリエーションに合わせる
     document.addEventListener('change', function (e) {
       var sel = e.target.closest ? e.target.closest('[data-buy-select]') : null;
       if (!sel || !sel.form) return;

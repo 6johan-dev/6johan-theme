@@ -2133,3 +2133,136 @@ body,
   letter-spacing: 0.08em;
   vertical-align: 1px;
 }
+
+/* ============================================================
+   カートページ下部固定CTA（スマホ） — 2026-12-07
+   スマホのカートは「購入手続きに進む」がファーストビュー外(y≈990)にあり、
+   合計金額とボタンを常に押せる状態にする。DOMは assets/6johan-cart-bar.js が作る。
+   ============================================================ */
+.sixj-cartbar { display: none; }
+
+@media screen and (max-width: 989px) {
+  .sixj-cartbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--sixj-pbar, 0px);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: #FFFFFF;
+    border-top: 1px solid #E8E5E0;
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+    transform: translateY(120%);
+    transition: transform 0.2s ease;
+  }
+  .sixj-cartbar.is-on { transform: translateY(0); }
+
+  body.sixj-cartbar-on { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+
+  .sixj-cartbar__sum {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .sixj-cartbar__label {
+    font-size: 10px;
+    color: #6B6B5E;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+  .sixj-cartbar__value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #292724;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    line-height: 1.3;
+  }
+  .sixj-cartbar__btn {
+    flex: 1 1 auto;
+    min-height: 48px;
+    padding: 0 12px;
+    background: #292724;
+    color: #FFFFFF;
+    border: 0;
+    font-family: var(--6j-font-body);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .sixj-cartbar__btn:disabled {
+    background: #E8E5E0;
+    color: #8A8A7A;
+    cursor: not-allowed;
+  }
+}
+
+/* ============================================================
+   カート追加モーダル（Dawn cart-notification）の金額表示 — 2026-12-07
+   ============================================================ */
+.cart-notification-product__price {
+  margin: 2px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #292724;
+  font-variant-numeric: tabular-nums;
+}
+.cart-notification-product__qty {
+  font-size: 11px;
+  font-weight: 400;
+  color: #6B6B5E;
+}
+.sixj-notif-sum {
+  margin: 10px 0 2px;
+  padding: 10px 12px;
+  background: #FAF9F7;
+  border: 1px solid #E8E5E0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #292724;
+}
+.sixj-notif-sum__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+.sixj-notif-sum__row > span:first-child { color: #4A4A40; }
+.sixj-notif-sum__total {
+  border-top: 1px solid #E8E5E0;
+  margin-top: 4px;
+  padding-top: 6px;
+}
+.sixj-notif-sum__total strong { font-size: 15px; font-weight: 700; }
+.sixj-notif-sum__note {
+  margin: 6px 0 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #6B6B5E;
+}
+
+/* カートページ: 5%OFF案内をCTAの直上に置く（2026-12-07） */
+.sixj-cart-offer-head {
+  margin: 14px 0 10px;
+}
+.sixj-cart-offer-head .cartboost--head {
+  padding: 10px 12px;
+  background: #FAF9F7;
+  border: 1px solid #E8E5E0;
+}
+.sixj-cart-offer-head .cartboost__title {
+  margin: 0;
+  font-size: 13px;
+}
+.sixj-cart-offer-head .cartboost__sub {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+}

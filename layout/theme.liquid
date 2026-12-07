@@ -60,13 +60,37 @@
         assign j6_seo_desc = 'はじめての家具選びで迷いやすいサイズの決め方、最短7日〜約2〜3ヶ月の納期、サイズ別の送料表、30日返品と法人の1年保証までを1ページに。6JOHANの家具を安心して選ぶための案内です。'
       endif
     -%}
+    {%- comment -%}
+      納期の表記統一（2026-12-07）
+      商品SEOタイトル／説明文に「最短7日発送」が入っていても、実際の在庫区分が受注生産なら
+      タイトル・説明文も受注生産の納期に置き換える（本文の「受注生産 約2〜3ヶ月」と矛盾させない）。
+      判定は 6johan-delivery-state（商品ページのバッジ・お届けBOX・カートの properties[お届け] と同一）。
+    {%- endcomment -%}
+    {%- liquid
+      assign j6_title_text = page_title
+      assign j6_desc_text = page_description
+      if template.name == 'product' and product != blank
+        capture j6_ds_raw
+          render '6johan-delivery-state', product: product
+        endcapture
+        assign j6_ds = j6_ds_raw | split: '|'
+        assign j6_ds_state = j6_ds[0] | strip
+        assign j6_ds_lead = j6_ds[1] | strip
+        if j6_ds_state == 'backorder'
+          assign j6_ds_title_lead = '受注生産・' | append: j6_ds_lead
+          assign j6_ds_desc_lead = '受注生産・お届けまで' | append: j6_ds_lead
+          assign j6_title_text = j6_title_text | replace: '最短7日で発送', j6_ds_title_lead | replace: '最短7日発送', j6_ds_title_lead
+          assign j6_desc_text = j6_desc_text | replace: '最短7日で発送', j6_ds_desc_lead | replace: '最短7日発送', j6_ds_desc_lead
+        endif
+      endif
+    -%}
     {%- if j6_seo_title != blank -%}
       <title>
         {{ j6_seo_title }}{% if current_page != 1 %} &ndash; {{ current_page }}ページ{% endif %}
       </title>
     {%- else -%}
     <title>
-      {{ page_title }}
+      {{ j6_title_text }}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
@@ -75,8 +99,8 @@
 
     {% if j6_seo_desc != blank %}
       <meta name="description" content="{{ j6_seo_desc | escape }}">
-    {%- elsif page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
+    {%- elsif j6_desc_text != blank %}
+      <meta name="description" content="{{ j6_desc_text | escape }}">
     {%- endif %}
 
     {% render 'meta-tags' %}
@@ -443,6 +467,10 @@
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+
+    {%- comment -%} 6JOHAN カートの下部固定CTA（スマホ）と追加直後モーダルの金額表示 {%- endcomment -%}
+    <script src="{{ '6johan-cart-bar.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ '6johan-cart-notify.js' | asset_url }}" defer="defer"></script>
 
     {%- comment -%} 6JOHAN AIコンシェルジュ（商品ページ以外の全ページ・右下ランチャー） {%- endcomment -%}
     {% section 'ai-concierge-global' %}

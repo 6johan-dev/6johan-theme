@@ -5,6 +5,9 @@
   Accepts:
   - context: {String} 'drawer' | 'page'
   - limit: {Number} 買い足し候補として出す商品数（既定2）
+  - mode: {String} 'all'（既定） | 'head' | 'list'
+      'head' は件数に応じた1行案内だけ（CTAの上に置く用）、
+      'list' は買い足し候補のカードだけ（CTAの下に置く用）を描画する。
   Notes:
   - 割引額は cart.cart_level_discount_applications がある場合のみ表示（チェックアウトで確定）
   - 送料の話はしない（2点で送料が上がるため）
@@ -12,8 +15,10 @@
 
 {%- if cart.item_count > 0 -%}
   {%- assign applied = cart.cart_level_discount_applications | first -%}
-  <div class="cartboost cartboost--{{ context | default: 'page' }}">
+  {%- assign cb_mode = mode | default: 'all' -%}
+  <div class="cartboost cartboost--{{ context | default: 'page' }}{% if cb_mode == 'head' %} cartboost--head{% endif %}{% if cb_mode == 'list' %} cartboost--list{% endif %}">
     {%- if cart.item_count >= 2 -%}
+      {%- if cb_mode != 'list' -%}
       <p class="cartboost__title">
         <span class="cartboost__tag">セット割</span>2点以上5%OFF（セット割）が適用中
       </p>
@@ -24,10 +29,14 @@
       {%- else -%}
         <p class="cartboost__sub">チェックアウトで自動的に適用されます。</p>
       {%- endif -%}
+      {%- endif -%}
     {%- else -%}
+      {%- if cb_mode != 'list' -%}
       <p class="cartboost__title">あと1点追加で<span class="cartboost__em">5%OFF</span>が自動適用されます</p>
       <p class="cartboost__sub">クーポンコードは不要です。組み合わせは自由です。</p>
+      {%- endif -%}
 
+      {%- if cb_mode != 'head' -%}
       {%- assign in_cart = '' -%}
       {%- for item in cart.items -%}
         {%- if in_cart == blank -%}
@@ -56,6 +65,7 @@
             {%- endif -%}
           {%- endfor -%}
         </div>
+      {%- endif -%}
       {%- endif -%}
     {%- endif -%}
   </div>

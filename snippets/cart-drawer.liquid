@@ -475,11 +475,6 @@
         </form>
       </cart-drawer-items>
       <div class="drawer__footer">
-        {%- comment -%} 6JOHAN セット割: 1点なら「あと1点」、2点以上なら「適用中」 {%- endcomment -%}
-        {%- if cart != empty -%}
-          {%- render '6johan-set-cart-offer', context: 'drawer', limit: 2 -%}
-        {%- endif -%}
-
         {%- if settings.show_cart_note -%}
           <details id="Details-CartDrawer">
             <summary>
@@ -570,6 +565,11 @@
         </div>
 
         <!-- CTAs -->
+
+        {%- comment -%} 6JOHAN セット割: 1点なら「あと1点」、2点以上なら「適用中」。押す前に見えるようCTAの直上（2026-12-07） {%- endcomment -%}
+        {%- if cart != empty -%}
+          {%- render '6johan-set-cart-offer', context: 'drawer', limit: 2 -%}
+        {%- endif -%}
 
         <div class="cart__ctas" {{ block.shopify_attributes }}>
           <button

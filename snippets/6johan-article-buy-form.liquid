@@ -4,7 +4,7 @@
 
   - 在庫ありのバリエーションだけを出す（売り切れの色・サイズは選択肢に出さない）
   - バリエーションが2つ以上ある商品は <select name="id"> を出す（色・サイズ）
-  - properties[配送区分] は 6johan-delivery-state の判定から作る
+  - properties[お届け] は 6johan-delivery-state の判定から作る
     （選んだバリエーションに合わせて、sections/6johan-article-b.liquid のJSが値を差し替える）
   - 追加はDawnの product-form（既存のセット割カード 6johan-set-card と同じ方式）。
     追加後はヘッダーのカート通知／ドロワーが開き、カートの数量が更新される。
@@ -91,7 +91,7 @@
       <input type="hidden" name="quantity" value="1">
       <input
         type="hidden"
-        name="properties[配送区分]"
+        name="properties[お届け]"
         data-buy-prop
         value="{{ _prop | escape }}"
       >

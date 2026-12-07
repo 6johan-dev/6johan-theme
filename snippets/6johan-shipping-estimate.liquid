@@ -19,7 +19,12 @@
   assign uid = section.id | default: product.id
 -%}
 
-{%- if size_num > 0 and product.available -%}
+{%- comment -%}
+  梱包サイズ（メタフィールド custom._new）が未登録の商品でもブロックごと消さず、
+  都道府県を選ぶと送料レンジの目安を出す（2026-12-07）。
+  サイズの数値そのものは店舗側の確認待ちのため変更しない。
+{%- endcomment -%}
+{%- if product.available -%}
 {%- comment -%} 送料テーブルは assets/6johan-shipping.js（カートの送料目安と共用） {%- endcomment -%}
 <script src="{{ '6johan-shipping.js' | asset_url }}"></script>
 <div class="sixj-ship" data-sixj-ship data-size="{{ size_num }}" data-price="{{ current_variant.price }}" data-product-id="{{ product.id }}">
@@ -66,7 +71,7 @@
   </label>
 
   <div class="sixj-ship__result" data-sixj-ship-result aria-live="polite">
-    <span class="sixj-ship__placeholder">都道府県を選ぶと送料と合計金額を表示します</span>
+    <span class="sixj-ship__placeholder">都道府県を選ぶと送料の目安を表示します</span>
   </div>
 
   <a href="{{ shipping_guide_url }}" class="sixj-ship__link">送料・配送について詳しく見る</a>
@@ -167,13 +172,30 @@
     var select = root.querySelector('[data-sixj-ship-pref]');
     var pref = select.value;
     if (!pref) {
-      result.innerHTML = '<span class="sixj-ship__placeholder">都道府県を選ぶと送料と合計金額を表示します</span>';
+      result.innerHTML = '<span class="sixj-ship__placeholder">都道府県を選ぶと送料の目安を表示します</span>';
       return;
     }
     var size = parseInt(root.getAttribute('data-size'), 10);
     var hit = lookupFee(size, pref);
     if (!hit) {
-      result.innerHTML = '<span class="sixj-ship__contact">' + pref + 'へのお届けは送料を個別にご案内します。ご注文前にお問い合わせください。</span>';
+      /* 送料表に無いサイズ（未登録／40・6・330 など）:
+         「個別にご案内」で購入を止めず、その地域のレンジを目安として出し、
+         確定はカート・決済画面であることを明記する。 */
+      var range = SHIP.feeRange ? SHIP.feeRange(pref) : null;
+      if (!range) {
+        result.innerHTML = '<span class="sixj-ship__contact">' + pref + 'へのお届けは送料を個別にご案内します。ご注文前にお問い合わせください。</span>';
+        return;
+      }
+      var qtyU = getQuantity(root);
+      var multU = Math.min(qtyU, MAX_MULTIPLIER);
+      var priceU = getVariantPrice(root) / 100 * qtyU;
+      var feeMin = range.min * multU;
+      var feeMax = range.max * multU;
+      result.innerHTML =
+        '<span class="sixj-ship__fee">送料 ' + yen(feeMin) + '〜' + yen(feeMax) + '</span>' +
+        '<span class="sixj-ship__area">（' + (range.area ? range.area + '・' : '') + '梱包サイズにより異なります）</span>' +
+        '<span class="sixj-ship__total">商品と合わせて <strong>' + yen(priceU + feeMin) + '〜' + yen(priceU + feeMax) + '</strong>（税込）</span>' +
+        '<span class="sixj-ship__multi">正確な送料はカート・決済画面で自動計算されます</span>';
       return;
     }
     var qty = getQuantity(root);

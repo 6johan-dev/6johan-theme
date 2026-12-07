@@ -135,6 +135,21 @@ body[class*="overflow-hidden-"] .j6ag__launcher {
   bottom: calc(92px + var(--j6ag-bar-offset, 0px) + env(safe-area-inset-bottom, 0px));
 }
 
+/* カートページの下部固定CTA（スマホ）と重ならないよう、その上へ・左寄せにする
+   （合計金額や「購入手続きに進む」を隠さない） */
+body.sixj-cartbar-on .j6ag__launcher {
+  right: auto;
+  left: 16px;
+  bottom: calc(var(--sixj-cartbar-h, 72px) + var(--sixj-pbar, 0px) + 14px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 商品ページの追従カートバーがPCでも出るようになったので、右端の購入ボタンに重ねない */
+@media (min-width: 990px) {
+  body.sticky-cart-active .j6ag__launcher {
+    bottom: calc(76px + var(--j6ag-bar-offset, 0px) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 @keyframes j6ag-rise {
   from {
     opacity: 0;

@@ -91,6 +91,36 @@
 }
 
 /* ===========================================
+   今すぐ購入（Dynamic checkout button）
+   カートに追加を主役にしたまま、その下に控えめな枠線ボタンで置く
+   =========================================== */
+.shopify-payment-button {
+  margin-top: 10px;
+}
+
+.shopify-payment-button__button--unbranded {
+  min-height: 48px;
+  background: #fff !important;
+  color: var(--6j-text, #292724) !important;
+  border: 1px solid var(--6j-text, #292724) !important;
+  border-radius: 0 !important;
+  font-family: var(--6j-font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  background: #F5F3EF !important;
+}
+
+.shopify-payment-button__more-options {
+  font-size: 11px;
+  color: var(--6j-text-sub, #6B6B5E);
+  text-underline-offset: 2px;
+}
+
+/* ===========================================
    折りたたみセクション（アコーディオン）
    =========================================== */
 .accordion summary {

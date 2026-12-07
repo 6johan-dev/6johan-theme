@@ -185,23 +185,14 @@
               </div>
             {%- else -%}
               {%- comment -%}
-                6JOHAN 購入前のご案内（2026-11-23）
-                同意チェックボックスは廃止し、CTA押下をもって同意とみなす注意書きに変更。
-                ボタンはカートが空のときだけ無効（Dawn標準の挙動）。
+                6JOHAN セット割: 点数に応じた1行案内。押す前に見えるようCTAの上へ（2026-12-07）。
+                買い足し候補のカードはCTAの下に置き、ボタンまでの距離を延ばさない。
               {%- endcomment -%}
-              <p
-                class="sixj-cart-agree"
-                style="margin: 0 0 12px; font-size: 12px; color: #6B6B5E; line-height: 1.7;"
-              >
-                「購入手続きに進む」を押すことで、<a
-                  href="/pages/guide#leadtime"
-                  target="_blank"
-                  style="color: #6B5B4F; text-decoration: underline;"
-                  >お届け時期</a
-                >と<a href="/pages/guide" target="_blank" style="color: #6B5B4F; text-decoration: underline;"
-                  >ショッピングガイド</a
-                >（送料・返品について）に同意したものとみなします。
-              </p>
+              {%- if cart != empty -%}
+                <div class="sixj-cart-offer-head">
+                  {%- render '6johan-set-cart-offer', context: 'page', mode: 'head' -%}
+                </div>
+              {%- endif -%}
 
               <div class="cart__ctas" {{ block.shopify_attributes }}>
                 <button
@@ -216,6 +207,25 @@
                 </button>
               </div>
 
+              {%- comment -%}
+                6JOHAN 購入前のご案内（2026-11-23 / CTAの下へ移動 2026-12-07）
+                同意チェックボックスは廃止し、CTA押下をもって同意とみなす注意書き。
+                押す前の心理的抵抗を減らすため、CTAの直下に小さく置く。
+              {%- endcomment -%}
+              <p
+                class="sixj-cart-agree"
+                style="margin: 10px 0 0; font-size: 11.5px; color: #6B6B5E; line-height: 1.65;"
+              >
+                「購入手続きに進む」を押すことで、<a
+                  href="/pages/guide#leadtime"
+                  target="_blank"
+                  style="color: #6B5B4F; text-decoration: underline;"
+                  >お届け時期</a
+                >と<a href="/pages/guide" target="_blank" style="color: #6B5B4F; text-decoration: underline;"
+                  >ショッピングガイド</a
+                >（送料・返品について）に同意したものとみなします。
+              </p>
+
               {%- if additional_checkout_buttons -%}
                 <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">
                   {{ content_for_additional_checkout_buttons }}
@@ -223,16 +233,12 @@
               {%- endif -%}
 
               <p class="sixj-cart-payments">
-                お支払い：クレジットカード／Shop Pay／Apple Pay／Google Pay／コンビニ（前払い）／ペイディ／PayPay／メルペイ
+                お支払い：クレジットカード／Shop Pay／Apple Pay／Google Pay／コンビニ（前払い）／ペイディ／PayPay／メルペイ／d払い／au PAY
               </p>
 
-              {%- comment -%}
-                6JOHAN セット割: 点数に応じた案内＋買い足し候補
-                PCでは合計と購入ボタンを先に見せたいので、CTAの下に置く（Phase 1 / 2026-11-22）
-              {%- endcomment -%}
               {%- if cart != empty -%}
                 <div class="sixj-cart-upsell">
-                  {%- render '6johan-set-cart-offer', context: 'page', limit: 3 -%}
+                  {%- render '6johan-set-cart-offer', context: 'page', mode: 'list', limit: 3 -%}
                 </div>
               {%- endif -%}
           {%- endcase -%}

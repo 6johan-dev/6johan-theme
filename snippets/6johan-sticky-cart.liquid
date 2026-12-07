@@ -142,13 +142,26 @@ body.sticky-cart-active {
   }
 }
 
+/*
+  PCでは「カートに追加」がファーストビュー外（y≈958）に沈むため、追従バーをPCでも出す（2026-12-07）。
+  横幅は本文と揃え、価格を左・ボタンを右に置く。
+*/
 @media (min-width: 990px) {
-  .sticky-cart-bar { display: none; }
-  body.sticky-cart-active { padding-bottom: 0; }
+  .sticky-cart-bar {
+    padding: 12px max(24px, calc((100vw - 1200px) / 2));
+  }
+  .sticky-cart-bar__price {
+    flex: 1 1 auto;
+  }
+  .sticky-cart-bar__cart-btn {
+    flex: 0 0 340px;
+    margin-left: auto;
+  }
+  body.sticky-cart-active { padding-bottom: 76px; }
 }
 {%- endstyle -%}
 
-<div class="sticky-cart-bar" id="stickyCartBar" aria-hidden="true">
+<div class="sticky-cart-bar" id="stickyCartBar" aria-hidden="true" data-sixj-sticky-bar>
   <div class="sticky-cart-bar__price">
     {%- if product.compare_at_price > product.price -%}
       <div class="sticky-cart-bar__price-compare">{{ product.compare_at_price | money }}</div>

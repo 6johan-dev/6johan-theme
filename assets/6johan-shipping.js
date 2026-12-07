@@ -61,6 +61,26 @@
     return { fee: row[area], area: AREA_LABEL[area] };
   }
 
+  /* 送料表に無いサイズ（未登録の商品メタフィールドや 40/6/330 などの値）でも
+     「個別にご案内」で止めず、その地域の送料レンジを目安として出せるようにする。
+     実際の送料はカート・決済画面で自動計算される。 */
+  function feeRange(pref) {
+    var area = PREF_AREA[pref];
+    if (!area) return null;
+    var min = null;
+    var max = null;
+    for (var key in TABLE) {
+      if (!Object.prototype.hasOwnProperty.call(TABLE, key)) continue;
+      var row = TABLE[key];
+      var fee = row.flat != null ? row.flat : row[area];
+      if (fee == null) continue;
+      if (min == null || fee < min) min = fee;
+      if (max == null || fee > max) max = fee;
+    }
+    if (min == null) return null;
+    return { min: min, max: max, area: AREA_LABEL[area] || '' };
+  }
+
   function readPref() {
     var v = null;
     try { v = window.localStorage.getItem(STORAGE_KEY); } catch (e) {}
@@ -81,6 +101,7 @@
     PREF_AREA: PREF_AREA,
     yen: yen,
     lookupFee: lookupFee,
+    feeRange: feeRange,
     readPref: readPref,
     writePref: writePref
   };

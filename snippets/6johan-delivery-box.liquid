@@ -4,7 +4,7 @@
 {%- endcomment -%}
 
 {%- comment -%}
-  納期区分は 6johan-delivery-state に集約（バッジ／カートの properties[配送区分] と共通）。
+  納期区分は 6johan-delivery-state に集約（バッジ／カートの properties[お届け] と共通）。
   sixj_lead は受注生産時の納期（例外3商品のみ約4ヶ月）。
 {%- endcomment -%}
 {%- capture _ds -%}{%- render '6johan-delivery-state', variant: product.selected_or_first_available_variant, product: product -%}{%- endcapture -%}
@@ -104,7 +104,7 @@
     }
   }
 
-  /* --- 配送区分の自動付与 v4 --- */
+  /* --- お届けの自動付与 v4 --- */
   function updateBackorderNote(state) {
     var prop = document.getElementById('sixj-delivery-prop');
     if (prop == null) return;
@@ -149,7 +149,7 @@
      別カラーに在庫があっても「すぐ届く」導線と噛み合わない。
      ?variant 未指定のときだけ、最初の在庫あり（インストック）バリアントを選ぶ。
      選択後は通常のバリアント切替と同じ経路（change イベント）に乗せるので、
-     価格・画像・配送BOX・カートの配送区分は product-info がサーバー描画で揃える。
+     価格・画像・配送BOX・カートのお届けは product-info がサーバー描画で揃える。
   ------------------------------------------------------------------------- */
   function selectFirstInStockVariant() {
     if (new URLSearchParams(window.location.search).get('variant')) return;

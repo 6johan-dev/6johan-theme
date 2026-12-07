@@ -17,6 +17,13 @@
           <p class="caption-with-letter-spacing light">{{ item.product.vendor }}</p>
         {%- endif -%}
         <h3 class="cart-notification-product__name h4">{{ item.product.title | escape }}</h3>
+        {%- comment -%} 追加直後に金額が分かるよう、明細金額を出す（2026-12-07） {%- endcomment -%}
+        <p class="cart-notification-product__price">
+          {{ item.final_line_price | money }}
+          {%- if item.quantity > 1 %} <span class="cart-notification-product__qty">（{{ item.price | money }} × {{ item.quantity }}）</span>{% endif -%}
+        </p>
+        {%- assign _notif_size = item.product.metafields.custom['_new'] | strip | replace: 'サイズ', '' | replace: ' ', '' | plus: 0 -%}
+        <span hidden data-sixj-notif-item data-size="{{ _notif_size }}" data-qty="{{ item.quantity }}"></span>
         <dl>
           {%- unless item.product.has_only_default_variant -%}
             {%- for option in item.options_with_values -%}
@@ -50,4 +57,22 @@
       </div>
     </div>
   {%- endfor -%}
+
+  {%- comment -%}
+    6JOHAN 追加直後のモーダルに小計・送料目安・合計を出す（2026-12-07）
+    送料はお届け先（既定=東京都 / localStorage の選択）ごとの目安。
+    正確な額は購入手続き画面で確定する。
+  {%- endcomment -%}
+  <div class="sixj-notif-sum" data-sixj-notif data-subtotal="{{ cart.total_price }}">
+    <div class="sixj-notif-sum__row">
+      <span>商品小計</span><span>{{ cart.total_price | money }}</span>
+    </div>
+    <div class="sixj-notif-sum__row">
+      <span>送料（目安）</span><span data-sixj-notif-fee>—</span>
+    </div>
+    <div class="sixj-notif-sum__row sixj-notif-sum__total">
+      <span>合計（目安・税込）</span><strong data-sixj-notif-total>{{ cart.total_price | money }}</strong>
+    </div>
+    <p class="sixj-notif-sum__note">送料はお届け先で変わります。購入手続き画面で確定します。</p>
+  </div>
 {%- endif -%}

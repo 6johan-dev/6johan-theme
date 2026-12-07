@@ -53,7 +53,7 @@
         >
           <input type="hidden" name="id" value="{{ pv.id }}">
           <input type="hidden" name="quantity" value="1">
-          <input type="hidden" name="properties[配送区分]" value="在庫品（最短7日発送）">
+          <input type="hidden" name="properties[お届け]" value="在庫品（最短7日発送）">
           <button type="submit" name="add" class="coordset__btn" aria-label="{{ product.title | escape }}をカートに追加">
             <span class="coordset__btn-label">＋ カートに追加（5%OFF対象）</span>
             {%- render 'loading-spinner' -%}
