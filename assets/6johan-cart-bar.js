@@ -93,6 +93,16 @@
     }
     if (!bar) bar = build();
 
+    /* PCでは下部CTAを出さない（右カラムのCTAがファーストビュー内にあるため）。
+       出していないときは body のクラスも外し、AIピルの位置を変えない。 */
+    var isMobile = window.matchMedia && window.matchMedia('(max-width: 989px)').matches;
+    if (!isMobile) {
+      bar.classList.remove('is-on');
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('j6cartbar-on');
+      return;
+    }
+
     var total = readTotal();
     var val = bar.querySelector('[data-j6cartbar-total]');
     if (val && total) val.textContent = total;
