@@ -136,11 +136,18 @@ body[class*="overflow-hidden-"] .j6ag__launcher {
 }
 
 /* カートページの下部固定CTA（スマホ）と重ならないよう、その上へ・左寄せにする
-   （合計金額や「購入手続きに進む」を隠さない） */
+   （合計金額や「購入手続きに進む」を隠さない）。文言は隠して丸アイコンだけにし、
+   カートの内容をできるだけ覆わないようにする。 */
 body.j6cartbar-on .j6ag__launcher {
   right: auto;
-  left: 16px;
+  left: 14px;
+  width: 52px;
+  padding: 0;
+  justify-content: center;
   bottom: calc(var(--j6cartbar-gap, 86px) + env(safe-area-inset-bottom, 0px));
+}
+body.j6cartbar-on .j6ag__launcher .j6ag__copy {
+  display: none;
 }
 
 /* 商品ページの追従カートバーがPCでも出るようになったので、右端の購入ボタンに重ねない */

@@ -149,6 +149,8 @@ body.sticky-cart-active {
 @media (min-width: 990px) {
   .sticky-cart-bar {
     padding: 12px max(24px, calc((100vw - 1200px) / 2));
+    /* 右下のチャットバブル（Channel Talk）が購入ボタンに重ならないよう右側を空ける */
+    padding-right: calc(max(24px, calc((100vw - 1200px) / 2)) + 76px);
   }
   .sticky-cart-bar__price {
     flex: 1 1 auto;
