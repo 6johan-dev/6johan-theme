@@ -497,6 +497,8 @@
                 {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
                 {%- comment -%} 寸法を色選択の直後に1行で出す（Phase 1 / 2026-11-20。データが無ければ何も出ない） {%- endcomment -%}
                 {% render '6johan-size-line', product: product %}
+                {%- comment -%} 組立の要否も色選択の直後に1行（2026-12-09。データが無ければ何も出ない） {%- endcomment -%}
+                {% render '6johan-assembly-line', product: product %}
                 {% render '6johan-delivery-box', product: product %}
               {%- when 'buy_buttons' -%}
                 {%- render 'buy-buttons',
