@@ -1,0 +1,63 @@
+{%- comment -%}
+  6JOHAN Assembly Line — 組立の要否を色選択の直後に1行で出す（2026-12-09）
+
+  目的:
+    組立の要否は購入判断に直結するのに、商品ページのどこにも出ていなかった。
+    「サイズ・寸法」アコーディオンの奥（購入ボタンより下）ではなく、
+    サイズ行（SIZE）と同じ位置・同じ見た目で、カートボタンより上に常時表示する。
+
+  データ: 6johan-assembly-state を判定ソースにする（custom.is_assembly / custom.assembly_note）
+  使い方: {% render '6johan-assembly-line', product: product %}
+    判定が無い商品では何も出力しない（空枠を作らない）。
+{%- endcomment -%}
+
+{%- capture _asm -%}{%- render '6johan-assembly-state', product: product -%}{%- endcapture -%}
+{%- assign _asm = _asm | split: '|' -%}
+{%- assign asm_state = _asm[0] | strip -%}
+{%- assign asm_note = _asm[1] | default: '' | strip -%}
+
+{%- if asm_state != blank -%}
+<style>
+  .sixj-assembly-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-family: var(--6j-font-body, -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Yu Gothic", "Meiryo", sans-serif);
+    font-size: 13px;
+    line-height: 1.5;
+    color: #292724;
+  }
+  .sixj-assembly-line__label {
+    flex: 0 0 auto;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #8A7A6E;
+  }
+  .sixj-assembly-line__value {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .sixj-assembly-line__value strong {
+    font-weight: 600;
+  }
+  @media screen and (max-width: 749px) {
+    .sixj-assembly-line {
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+  }
+</style>
+<div class="sixj-assembly-line sixj-assembly-line--{{ asm_state }}" data-sixj-assembly-line>
+  <span class="sixj-assembly-line__label">ASSEMBLY</span>
+  <span class="sixj-assembly-line__value">
+    {%- if asm_state == 'required' -%}
+      組立：<strong>要</strong>{% if asm_note != blank %}（{{ asm_note | escape }}）{% else %}（付属の工具で組み立て）{% endif %}
+    {%- else -%}
+      組立：<strong>不要</strong>（完成品でお届け）
+    {%- endif -%}
+  </span>
+</div>
+{%- endif -%}

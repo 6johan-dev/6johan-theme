@@ -1,0 +1,41 @@
+{%- comment -%}
+  6JOHAN Assembly State — 組立要否の唯一の判定ソース（Liquid）
+
+  目的:
+    「バイカラーカフェテーブル」の★4レビュー（2026-12-09 / 注文#4970）
+    「事前に組み立て配送かどうかが分からなかった」を受け、
+    組立の要否を商品ページに明示するための判定を1か所に集約する。
+    配送BOX・納期バッジが 6johan-delivery-state を共有しているのと同じ考え方。
+
+  データ:
+    custom.is_assembly  … boolean（true=組立要 / false=完成品）
+    custom.assembly_note … 任意のテキスト（例:「脚の取り付けのみ」）
+    未設定なら空を出力し、呼び出し側は何も描画しない（空枠を作らない）。
+
+  出力:
+    required|<note>   組立が必要
+    included|<note>   完成品でお届け
+    （空）            判定なし
+
+  使い方:
+    {%- capture _asm -%}{%- render '6johan-assembly-state', product: product -%}{%- endcapture -%}
+    {%- assign _asm = _asm | split: '|' -%}
+{%- endcomment -%}
+
+{%- liquid
+  assign _asm_raw = product.metafields.custom.is_assembly
+  if _asm_raw.value != nil
+    assign _asm_raw = _asm_raw.value
+  endif
+
+  assign _asm_state = ''
+  if _asm_raw == true
+    assign _asm_state = 'required'
+  elsif _asm_raw == false
+    assign _asm_state = 'included'
+  endif
+
+  assign _asm_note = product.metafields.custom.assembly_note.value | default: product.metafields.custom.assembly_note
+  assign _asm_note = _asm_note | strip
+-%}
+{%- if _asm_state != blank -%}{{ _asm_state }}|{{ _asm_note }}{%- endif -%}
