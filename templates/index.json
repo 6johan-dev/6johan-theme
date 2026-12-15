@@ -52,8 +52,8 @@
         "banner_mykBrA": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/autumn_to_winter_sale_pc.png",
-            "image_mobile": "shopify://shop_images/autumn_to_winter_sale_mobile.png",
+            "image": "shopify://shop_images/6johan_winter_sale_40off_pc_1600x800_fixed.jpg",
+            "image_mobile": "shopify://shop_images/6johan_winter_sale_40off_mobile_1000x1000_fixed.png",
             "hide_overlay": true,
             "label": "",
             "alt": "WINTER SALE 最大40%OFF｜冬のセール特集",
