@@ -56,7 +56,7 @@
             "image_mobile": "shopify://shop_images/autumn_to_winter_sale_mobile.png",
             "hide_overlay": true,
             "label": "",
-            "alt": "AUTUMN TO WINTER SALE 最大40%OFF｜秋冬セール特集",
+            "alt": "WINTER SALE 最大40%OFF｜冬のセール特集",
             "title": "",
             "subtitle": "",
             "cta_text": "詳しく見る",
@@ -106,6 +106,19 @@
       "settings": {
         "autoplay": true,
         "autoplay_speed": 6000
+      }
+    },
+    "6johan_express_band_k3Qd7m": {
+      "type": "6johan-express-band",
+      "name": "6JOHAN 即納商品帯",
+      "settings": {
+        "label": "QUICK DELIVERY",
+        "heading": "最短7日で届く在庫品",
+        "lead": "在庫品は最短7日で発送します。受注生産品は約2〜3ヶ月（一部約4ヶ月）です。",
+        "collection": "express-deliver",
+        "products_to_show": 4,
+        "show_view_all": true,
+        "view_all_text": "即納商品をすべて見る"
       }
     },
     "6johan_quick_category_dF9MET": {
@@ -546,19 +559,6 @@
       ],
       "settings": {
         "include_margins": true
-      }
-    },
-    "6johan_express_band_k3Qd7m": {
-      "type": "6johan-express-band",
-      "name": "6JOHAN 即納商品帯",
-      "settings": {
-        "label": "QUICK DELIVERY",
-        "heading": "最短7日で届く在庫品",
-        "lead": "在庫品は最短7日で発送します。受注生産品は約2〜3ヶ月（一部約4ヶ月）です。",
-        "collection": "express-deliver",
-        "products_to_show": 4,
-        "show_view_all": true,
-        "view_all_text": "即納商品をすべて見る"
       }
     }
   },
