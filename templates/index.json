@@ -60,7 +60,7 @@
             "title": "",
             "subtitle": "",
             "cta_text": "詳しく見る",
-            "url": "shopify://collections/autumn-to-winter-sale",
+            "url": "shopify://collections/winter-sale",
             "overlay_light": false
           }
         },
@@ -134,7 +134,7 @@
           "settings": {
             "icon": "sale",
             "label": "セール",
-            "link": "shopify://collections/autumn-to-winter-sale",
+            "link": "shopify://collections/winter-sale",
             "badge": "sale"
           }
         },
@@ -431,7 +431,7 @@
           "settings": {
             "image": "shopify://shop_images/autumn_to_winter_sale_mobile.png",
             "title": "AUTUMN TO WINTER SALE｜最大40%OFF",
-            "url": "shopify://collections/autumn-to-winter-sale"
+            "url": "shopify://collections/winter-sale"
           }
         },
         "banner_newarrival_1222": {
