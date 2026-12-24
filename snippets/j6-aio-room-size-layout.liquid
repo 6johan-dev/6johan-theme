@@ -1,0 +1,558 @@
+<style>
+.j6aio{--bg:#FAF9F7;--paper:#FFFFFF;--ink:#292724;--sub:#807C76;--line:#E8E5E0;--line-d:#D5D0C8;--accent:#6B5B4F;--ok:#4F6B4F;--warn:#9A6B3F;--ng:#A2504C;--wash:#F0EEE8;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic","Meiryo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:15px;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+.j6aio *{box-sizing:border-box}
+.j6aio__wrap{max-width:1120px;margin:0 auto;padding:32px 20px 56px}
+.j6aio__kick{font-size:11px;letter-spacing:.18em;color:var(--accent);margin:0 0 10px;font-weight:600}
+.j6aio h1{font-size:clamp(24px,4.2vw,36px);font-weight:600;line-height:1.35;letter-spacing:.02em;margin:0 0 12px}
+.j6aio__lead{font-size:15px;color:#45433D;margin:0 0 22px;max-width:760px}
+.j6aio__keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line-d);margin:0 0 8px}
+.j6aio__key{padding:14px 12px 14px 0}
+.j6aio__key + .j6aio__key{padding-left:14px;border-left:1px solid var(--line)}
+.j6aio__key b{display:block;font-size:clamp(22px,3.4vw,30px);font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:0}
+.j6aio__key span{display:block;font-size:12px;color:var(--sub);margin-top:4px}
+.j6aio h2{font-size:20px;font-weight:600;line-height:1.4;margin:48px 0 6px;padding-top:14px;border-top:1.5px solid var(--ink);letter-spacing:.02em}
+.j6aio__sub{font-size:13px;color:var(--sub);margin:0 0 14px}
+.j6aio h3{font-size:16px;font-weight:600;margin:26px 0 6px}
+.j6aio p{margin:0 0 12px}
+.j6aio__scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 10px}
+.j6aio table.fixed{table-layout:fixed}
+.j6aio table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55;font-variant-numeric:tabular-nums;background:var(--paper)}
+.j6aio th{background:var(--wash);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line-d);white-space:normal;vertical-align:bottom;font-size:12.5px;overflow-wrap:anywhere}
+.j6aio td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.j6aio tbody tr:last-child td{border-bottom:1px solid var(--line-d)}
+.j6aio td.num,.j6aio th.num{text-align:right}
+.j6aio td.c,.j6aio th.c{text-align:center}
+.j6aio tr.hl td{background:#fff;font-weight:600}
+.j6aio tr.em td{background:#F5EFE6}
+.j6aio th small,.j6aio td small{display:block;font-size:11px;color:var(--sub);font-weight:400;line-height:1.45;white-space:normal}
+.j6aio .m{display:inline-block;min-width:1.2em;text-align:center;font-weight:700}
+.j6aio .m-ok{color:var(--ok)}
+.j6aio .m-mid{color:var(--warn)}
+.j6aio .m-ng{color:var(--ng)}
+.j6aio .m-na{color:#B5B0A6;font-weight:400}
+.j6aio .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.j6aio .nw{white-space:nowrap}
+.j6aio .d-hi{background:#5E7A5E}.j6aio .d-mid{background:#C4956A}.j6aio .d-lo{background:#B85450}
+.j6aio__note{font-size:12px;color:var(--sub);margin:6px 0 0;line-height:1.65}
+.j6aio__formula{background:var(--paper);border-left:3px solid var(--accent);padding:12px 16px;font-size:14px;margin:0 0 12px}
+.j6aio__formula code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--wash);padding:2px 6px;border-radius:2px}
+.j6aio details{border-bottom:1px solid var(--line);padding:12px 0}
+.j6aio details summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none;position:relative;padding-right:24px}
+.j6aio details summary::-webkit-details-marker{display:none}
+.j6aio details summary::after{content:"+";position:absolute;right:2px;top:-1px;font-weight:400;font-size:18px;color:var(--accent)}
+.j6aio details[open] summary::after{content:"−"}
+.j6aio details p{font-size:14px;margin:8px 0 0;color:#3D3B36}
+.j6aio__src{font-size:12.5px;color:#55524C;padding-left:1.4em;margin:0}
+.j6aio__src li{margin:0 0 5px;line-height:1.6;word-break:break-all}
+.j6aio__src a,.j6aio a{color:var(--accent);text-underline-offset:2px}
+.j6aio__prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;border-top:1px solid var(--line-d);border-left:1px solid var(--line)}
+.j6aio__prod{display:block;padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--paper)}
+.j6aio__prod b{display:block;font-size:13.5px;font-weight:600;line-height:1.45}
+.j6aio__prod span{display:block;font-size:12px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
+.j6aio__prod:hover{background:#F3F0EA}
+.j6aio__meta{font-size:12px;color:var(--sub);margin-top:28px;padding-top:12px;border-top:1px solid var(--line);line-height:1.7}
+.j6aio__ul{font-size:14px;margin:0 0 12px;padding-left:1.3em}
+.j6aio__ul li{margin:0 0 4px}
+.j6aio__bar{display:inline-block;height:6px;background:var(--accent);vertical-align:middle;border-radius:1px}
+@media (max-width:640px){
+  .j6aio__wrap{padding:20px 14px 40px}
+  .j6aio__keys{grid-template-columns:1fr}
+  .j6aio__key{padding:10px 0}
+  .j6aio__key + .j6aio__key{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .j6aio table{font-size:12.5px}
+  .j6aio th,.j6aio td{padding:7px 8px}
+  .j6aio td.num,.j6aio td.c{white-space:normal}
+  .j6aio .nw{white-space:normal}
+  .j6aio table.fixed{min-width:760px}
+  .j6aio h2{margin-top:36px}
+}
+@media print{.j6aio{background:#fff}.j6aio__wrap{padding:0}}
+</style>
+<div class="j6aio">
+<div class="j6aio__wrap">
+<p class="j6aio__kick">6JOHAN インテリア寸法データ 02</p>
+<h1>畳数・間取り別「置ける家具サイズ＆動線余白」マトリクス</h1>
+<p class="j6aio__lead">家具は「天板のサイズ」ではなく「椅子を引いたときの寸法」で部屋に収まります。畳数から内寸を出し、椅子引き60〜75cm・通路60cm・扉と窓のクリアランスを差し引いた、置けるテーブルとソファの早見表です。</p>
+<div class="j6aio__keys">
+<div class="j6aio__key"><b>60–75 cm</b><span>椅子を引く余白（最小〜推奨）</span></div>
+<div class="j6aio__key"><b>60 cm</b><span>人が通る通路幅の最小</span></div>
+<div class="j6aio__key"><b>1.62 ㎡</b><span>1畳の面積（表示規約の下限）</span></div>
+</div>
+<p class="j6aio__note">背后を通る場合は100cm以上（KOKUYO・インテリアFORCE）。国交省の高齢者居住指針は通路780mm以上（推奨850mm）、出入口750mm以上（推奨800mm）。</p>
+<h2 id="geometry">畳数別 内寸と理論最大テーブル</h2>
+<p class="j6aio__sub">1畳1.62㎡・長方形4:3として内寸を算出。理論最大は両端に通路60cm、椅子側に60cm（奥行は100cmを上限）を確保した値です。テーブル3種の判定は、通路込みの占有寸法（下の『必要占有寸法』表と同値）を内寸と照合しています。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:7%"><col style="width:8%"><col style="width:14%"><col style="width:13%"><col style="width:10%"><col style="width:7%"><col style="width:8%"><col style="width:8%"><col style="width:12%"><col style="width:13%"></colgroup>
+<thead><tr>
+<th class="">畳数</th>
+<th class="num">面積(㎡)<small>×1.62㎡</small></th>
+<th class="c">内寸目安 短辺×長辺(cm)<small>4:3の長方形・5cm丸め</small></th>
+<th class="c">理論最大 長方形 W×D(cm)<small>両端に通路60cm</small></th>
+<th class="c">理論最大 丸 直径</th>
+<th class="c">2人用 丸80<small>通路込み165×195</small></th>
+<th class="c">4人用 120×80<small>通路込み210×200</small></th>
+<th class="c">6人用 180×80<small>通路込み270×210</small></th>
+<th class="">ソファ</th>
+<th class="c">ソファ最大幅<small>両端通路60cm</small></th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><b>6畳</b></td>
+<td class="num">9.72</td>
+<td class="c">270×360</td>
+<td class="c">240×100</td>
+<td class="c">直径150</td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="c"><span class="m m-mid">○</span></td>
+<td class="c"><span class="m m-mid">○</span></td>
+<td class="">2人掛け(幅160)可／ダイニングと同居：不可</td>
+<td class="c">幅240cmまで</td>
+</tr>
+<tr class="">
+<td class=""><b>8畳</b></td>
+<td class="num">12.96</td>
+<td class="c">310×415</td>
+<td class="c">295×100</td>
+<td class="c">直径190</td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="c"><span class="m m-mid">○</span></td>
+<td class="">2人掛け(幅160)可／ダイニングと同居：コンパクトソファなら可</td>
+<td class="c">幅295cmまで</td>
+</tr>
+<tr class="">
+<td class=""><b>10畳</b></td>
+<td class="num">16.20</td>
+<td class="c">350×465</td>
+<td class="c">345×100</td>
+<td class="c">直径230</td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="">2人掛け(幅160)可／ダイニングと同居：可（4人用＋2人掛け）</td>
+<td class="c">幅345cmまで</td>
+</tr>
+<tr class="">
+<td class=""><b>12畳</b></td>
+<td class="num">19.44</td>
+<td class="c">380×510</td>
+<td class="c">390×100</td>
+<td class="c">直径260</td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="">2人掛け(幅160)可／ダイニングと同居：可（6人用＋3人掛け）</td>
+<td class="c">幅390cmまで</td>
+</tr>
+<tr class="">
+<td class=""><b>14畳</b></td>
+<td class="num">22.68</td>
+<td class="c">410×550</td>
+<td class="c">430×100</td>
+<td class="c">直径290</td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="">2人掛け(幅160)可／ダイニングと同居：可（6〜8人用＋3人掛け）</td>
+<td class="c">幅430cmまで</td>
+</tr>
+</tbody></table></div>
+<p class="j6aio__note">判定：◎＝通路込み占有が収まり、置き場所の目安畳数（2人用6畳〜／4人用8畳〜／6人用10畳〜）以上。○＝通路込み占有は収まるが目安畳数未満で余白は最小限。×＝収まらない。部屋の形は実際には4:3とは限りません。江戸間は1.55㎡、京間は1.82㎡と実寸に幅があるため、購入前に必ず内法（内壁の寸法）を実測してください。</p>
+<h2 id="layout-matrix">間取り×畳数 置ける家具マトリクス</h2>
+<p class="j6aio__sub">同じ畳数でも、ワンルーム・1Kはベッドと同居するため実用の上限が下がります。1LDK・2LDKはLDKの畳数としての位置づけです。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:9%"><col style="width:5%"><col style="width:5%"><col style="width:11%"><col style="width:22%"><col style="width:14%"><col style="width:34%"></colgroup>
+<thead><tr>
+<th class="">間取り</th>
+<th class="c">畳数</th>
+<th class="c">該当<small>◎標準 ○有 △稀</small></th>
+<th class="c">内寸目安(cm)</th>
+<th class="">置けるテーブル（実用目安）</th>
+<th class="">ソファ</th>
+<th class="">動線・扉・窓の注意</th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><b>ワンルーム</b></td>
+<td class="c">6畳</td>
+<td class="c"><span class="m m-ok" style="font-size:15px">◎</span></td>
+<td class="c">270×360</td>
+<td class="">2人用（直径80の丸／75×75）</td>
+<td class="">不可（ベッドと同居）</td>
+<td class="">ベッドとダイニングの同居。2人用まで。壁付けなら幅100×奥行70まで。</td>
+</tr>
+<tr class="">
+<td class=""><b>ワンルーム</b></td>
+<td class="c">8畳</td>
+<td class="c"><span class="m m-ok" style="font-size:15px">◎</span></td>
+<td class="c">310×415</td>
+<td class="">4人用 120×80（壁付け）</td>
+<td class="">不可／一人暮らし用ソファなら可</td>
+<td class="">4人用は壁付けで。椅子を引く余白を片側だけ確保。</td>
+</tr>
+<tr class="">
+<td class=""><b>ワンルーム</b></td>
+<td class="c">10畳</td>
+<td class="c"><span class="m m-mid" style="font-size:15px">△</span></td>
+<td class="c">350×465</td>
+<td class="">4人用 120×80＋収納</td>
+<td class="">2人掛けなら可</td>
+<td class="">ワンルーム10畳は稀。実質1Rの広さ。</td>
+</tr>
+<tr class="">
+<td class=""><b>ワンルーム</b></td>
+<td class="c">12畳</td>
+<td class="c"><span class="m m-na" style="font-size:15px">—</span></td>
+<td class="c">380×510</td>
+<td class="">—</td>
+<td class="">—</td>
+<td class="">ワンルームとしてはほぼ見かけない広さ。</td>
+</tr>
+<tr class="">
+<td class=""><b>ワンルーム</b></td>
+<td class="c">14畳</td>
+<td class="c"><span class="m m-na" style="font-size:15px">—</span></td>
+<td class="c">410×550</td>
+<td class="">—</td>
+<td class="">—</td>
+<td class="">ワンルームとしてはほぼ見かけない広さ。</td>
+</tr>
+<tr class="">
+<td class=""><b>1K</b></td>
+<td class="c">6畳</td>
+<td class="c"><span class="m m-ok" style="font-size:15px">◎</span></td>
+<td class="c">270×360</td>
+<td class="">2人用（直径80の丸／75×75）</td>
+<td class="">不可</td>
+<td class="">一人暮らしの標準。2人用＋作業スペース。</td>
+</tr>
+<tr class="">
+<td class=""><b>1K</b></td>
+<td class="c">8畳</td>
+<td class="c"><span class="m m-ok" style="font-size:15px">◎</span></td>
+<td class="c">310×415</td>
+<td class="">4人用 120×80（壁付け）</td>
+<td class="">一人暮らし用ソファなら可</td>
+<td class="">4人用も壁付けなら入る。</td>
+</tr>
+<tr class="">
+<td class=""><b>1K</b></td>
+<td class="c">10畳</td>
+<td class="c"><span class="m m-mid" style="font-size:15px">○</span></td>
+<td class="c">350×465</td>
+<td class="">6人用 180×80 または 4人用＋ソファ</td>
+<td class="">2人掛け可</td>
+<td class="">広めの1K。6人用も理論上は可。</td>
+</tr>
+<tr class="">
+<td class=""><b>1K</b></td>
+<td class="c">12畳</td>
+<td class="c"><span class="m m-mid" style="font-size:15px">△</span></td>
+<td class="c">380×510</td>
+<td class="">6人用＋ソファ2人掛け</td>
+<td class="">2人掛け可</td>
+<td class="">1Kで12畳は稀。</td>
+</tr>
+<tr class="">
+<td class=""><b>1K</b></td>
+<td class="c">14畳</td>
+<td class="c"><span class="m m-na" style="font-size:15px">—</span></td>
+<td class="c">410×550</td>
+<td class="">—</td>
+<td class="">—</td>
+<td class="">1Kとしてはほぼ見かけない広さ。</td>
+</tr>
+<tr class="">
+<td class=""><b>1LDK</b></td>
+<td class="c">6畳</td>
+<td class="c"><span class="m m-mid" style="font-size:15px">△</span></td>
+<td class="c">270×360</td>
+<td class="">2人用</td>
+<td class="">不可</td>
+<td class="">LDKとしては表示基準未満。実質DK。</td>
+</tr>
+<tr class="">
+<td class=""><b>1LDK</b></td>
+<td class="c">8畳</td>
+<td class="c"><span class="m m-ok" style="font-size:15px">◎</span></td>
+<td class="c">310×415</td>
+<td class="">4人用 120×80（壁付け可）</td>
+<td class="">コンパクトソファなら可</td>
+<td class="">4人用を壁付け、または2人用＋コンパクトソファ。</td>
+</tr>
+<tr class="">
+<td class=""><b>1LDK</b></td>
+<td class="c">10畳</td>
+<td class="c"><span class="m m-ok" style="font-size:15px">◎</span></td>
+<td class="c">350×465</td>
+<td class="">4人用 120×80＋ソファ2人掛け／6人用180</td>
+<td class="">2人掛け可</td>
+<td class="">4人用＋ソファ2人掛けが同居できる。</td>
+</tr>
+<tr class="">
+<td class=""><b>1LDK</b></td>
+<td class="c">12畳</td>
+<td class="c"><span class="m m-mid" style="font-size:15px">○</span></td>
+<td class="c">380×510</td>
+<td class="">6人用 180×80＋ソファ2人掛け</td>
+<td class="">2人掛け可</td>
+<td class="">6人用＋ソファ。伸長式120→180が使いやすい。</td>
+</tr>
+<tr class="">
+<td class=""><b>1LDK</b></td>
+<td class="c">14畳</td>
+<td class="c"><span class="m m-mid" style="font-size:15px">△</span></td>
+<td class="c">410×550</td>
+<td class="">6〜8人用（200×90）＋ソファ3人掛け</td>
+<td class="">3人掛け可</td>
+<td class="">1LDKで14畳は稀。</td>
+</tr>
+<tr class="">
+<td class=""><b>2LDK</b></td>
+<td class="c">6畳</td>
+<td class="c"><span class="m m-na" style="font-size:15px">—</span></td>
+<td class="c">270×360</td>
+<td class="">—</td>
+<td class="">—</td>
+<td class="">2LDKのLDKは10畳以上が指導基準。</td>
+</tr>
+<tr class="">
+<td class=""><b>2LDK</b></td>
+<td class="c">8畳</td>
+<td class="c"><span class="m m-mid" style="font-size:15px">△</span></td>
+<td class="c">310×415</td>
+<td class="">4人用 120×80（壁付け）</td>
+<td class="">コンパクトソファなら可</td>
+<td class="">LDKとしては表示基準未満。</td>
+</tr>
+<tr class="">
+<td class=""><b>2LDK</b></td>
+<td class="c">10畳</td>
+<td class="c"><span class="m m-ok" style="font-size:15px">◎</span></td>
+<td class="c">350×465</td>
+<td class="">6人用 180×80 または 4人用＋ソファ</td>
+<td class="">2人掛け可</td>
+<td class="">4人用＋ソファ、または6人用を壁付け。</td>
+</tr>
+<tr class="">
+<td class=""><b>2LDK</b></td>
+<td class="c">12畳</td>
+<td class="c"><span class="m m-ok" style="font-size:15px">◎</span></td>
+<td class="c">380×510</td>
+<td class="">6人用 180×80＋ソファ2〜3人掛け</td>
+<td class="">3人掛け可</td>
+<td class="">6人用＋ソファ3人掛けも。</td>
+</tr>
+<tr class="">
+<td class=""><b>2LDK</b></td>
+<td class="c">14畳</td>
+<td class="c"><span class="m m-ok" style="font-size:15px">◎</span></td>
+<td class="c">410×550</td>
+<td class="">8人用 200×90（伸長式）＋ソファ3人掛け＋収納</td>
+<td class="">3人掛け可</td>
+<td class="">家族の団らん＋来客対応。</td>
+</tr>
+</tbody></table></div>
+<p class="j6aio__note">「該当」は一般的な出現頻度の目安（◎標準 ○あり得る △稀 —ほぼなし）。LDKの最低広さは、居室1部屋で8畳以上、2部屋以上で10畳以上（不動産公正取引協議会連合会の指導基準）。</p>
+<h2 id="rules">動線・余白の数値ルール（出典つき）</h2>
+<p class="j6aio__sub">上の表はすべてこの数値に基づいています。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:18%"><col style="width:27%"><col style="width:47%"><col style="width:8%"></colgroup>
+<thead><tr>
+<th class="">項目</th>
+<th class="">数値・目安</th>
+<th class="">出典</th>
+<th class=""></th>
+</tr></thead><tbody>
+<tr class="">
+<td class="">1人分の卓上スペース</td>
+<td class=""><b>幅60〜70cm × 奥行35〜40cm</b></td>
+<td class="">インテリアFORCE／IKEAは「1人あたり約60cm」</td>
+<td class=""><a href="https://interior-supply.jp/layout/dining-table/" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">4人掛け・6人掛けの幅</td>
+<td class=""><b>4人用 幅120cm以上／6人用 幅180cm以上</b></td>
+<td class="">IKEA ダイニングテーブル カテゴリFAQ</td>
+<td class=""><a href="https://www.ikea.com/jp/ja/cat/dining-tables-21825/" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">椅子を引く余白</td>
+<td class=""><b>60cm（最小）〜75cm（推奨）</b></td>
+<td class="">リプラン／インテリアFORCE／KOKUYO</td>
+<td class=""><a href="https://www.replan.ne.jp/articles/57060/" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">着席した状態の奥行</td>
+<td class=""><b>テーブル端から椅子の後ろまで約50cm</b></td>
+<td class="">インテリアFORCE</td>
+<td class=""><a href="https://interior-supply.jp/layout/dining-table/" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">着席者の後ろを人が通る</td>
+<td class=""><b>100cm以上</b></td>
+<td class="">KOKUYO／インテリアFORCE</td>
+<td class=""><a href="https://workstyle.kokuyo.co.jp/shop/pg/1diningtable-arrangement/" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">通路幅（何も持たず通る）</td>
+<td class=""><b>60cm以上</b></td>
+<td class="">インテリアFORCE</td>
+<td class=""><a href="https://interior-supply.jp/layout/dining-space/" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">物を持って通る</td>
+<td class=""><b>75cm</b></td>
+<td class="">インテリアFORCE</td>
+<td class=""><a href="https://interior-supply.jp/layout/dining-space/" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">住宅指針の通路有効幅</td>
+<td class=""><b>780mm以上（基本）／850mm以上（推奨）</b></td>
+<td class="">国土交通省「高齢者が居住する住宅の設計に係る指針」</td>
+<td class=""><a href="https://www.mlit.go.jp/common/001267569.pdf" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">住宅指針の出入口有効幅</td>
+<td class=""><b>750mm以上（基本）／800mm以上（推奨）</b></td>
+<td class="">同上</td>
+<td class=""><a href="https://www.mlit.go.jp/common/001267569.pdf" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">1畳の面積（表示）</td>
+<td class=""><b>1.62㎡以上</b></td>
+<td class="">不動産公正取引協議会連合会 表示規約</td>
+<td class=""><a href="https://www.rftc.jp/webkanri/kanri/wp-content/uploads/2025/08/20250826_kiyakushuu.pdf" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">畳の実寸（地域差）</td>
+<td class=""><b>団地間1.44／江戸間1.55／中京間1.66／六一間1.71／京間1.82㎡</b></td>
+<td class="">DAIKEN</td>
+<td class=""><a href="https://www.daiken.jp/buildingmaterials/tatami/columnipe/002/" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">家具背面と壁のすき間</td>
+<td class=""><b>10cm程度（通気）</b></td>
+<td class="">インテリアオフィス メンテナンスマニュアル</td>
+<td class=""><a href="https://interoffice.co.jp/-assets/cms/2023/05/IO_maintenance_manual_vol1.pdf" rel="nofollow noopener">出典</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="openings">扉・窓・搬入経路のクリアランス</h2>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:18%"><col style="width:32%"><col style="width:50%"></colgroup>
+<thead><tr>
+<th class="">開口部・経路</th>
+<th class="">必要寸法</th>
+<th class="">配置の注意</th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><b>開き戸（室内ドア）</b></td>
+<td class="">有効幅75〜80cm（高齢者指針：基本750mm／推奨800mm）</td>
+<td class="">扉の前には扉幅分（約75〜80cm）の回転スペースを空ける。家具・食器棚は開き勝手に置かない。</td>
+</tr>
+<tr class="">
+<td class=""><b>引き戸</b></td>
+<td class="">有効幅75〜80cm（引き残し分を除く）</td>
+<td class="">引き残し側に家具を置くと開かなくなる。戸袋・引き代に注意。</td>
+</tr>
+<tr class="">
+<td class=""><b>掃き出し窓・窓</b></td>
+<td class="">カーテンの収納10〜15cm＋開閉の手元20cm</td>
+<td class="">窓の前にテーブルを置く場合は、開閉できる距離（目安20〜30cm）を空ける。※編集部目安</td>
+</tr>
+<tr class="">
+<td class=""><b>家具背面</b></td>
+<td class="">壁から10cm程度</td>
+<td class="">通気・カビ防止（インテリアオフィス メンテナンスマニュアル）。</td>
+</tr>
+<tr class="">
+<td class=""><b>搬入経路</b></td>
+<td class="">玄関ドア有効開口75〜80cm、室内ドア70〜75cm</td>
+<td class="">幅180cmの天板は立てて通す。奥行80〜90cmが通るかを先に確認（ToScale）。</td>
+</tr>
+</tbody></table></div>
+<h2 id="tables-4p">4人用・6人用の必要占有寸法</h2>
+<p class="j6aio__sub">ToScaleの整理（椅子引き60cm版）に、着席50cm・後ろを通る100cmの目安を併記。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:22%"><col style="width:18%"><col style="width:18%"><col style="width:14%"><col style="width:28%"></colgroup>
+<thead><tr>
+<th class="">人数（天板目安）</th>
+<th class="">椅子を引いた占有(cm)</th>
+<th class="">通路まで含めた必要(cm)</th>
+<th class="">目安の畳数</th>
+<th class="">置き場所の目安</th>
+</tr></thead><tbody>
+<tr class="">
+<td class="">2人用（丸80／75×75）</td>
+<td class="">75〜80 × 195</td>
+<td class="">165〜170 × 195</td>
+<td class="">約2畳（3.2㎡）</td>
+<td class="">6畳・8畳のワンルーム・1K</td>
+</tr>
+<tr class="">
+<td class="">4人用（120×80）</td>
+<td class="">120 × 200</td>
+<td class="">210 × 200</td>
+<td class="">約2.5畳（4.2㎡）</td>
+<td class="">8畳以上のLDK・1K</td>
+</tr>
+<tr class="">
+<td class="">6人用（180×80〜90）</td>
+<td class="">180 × 200〜210</td>
+<td class="">270 × 210</td>
+<td class="">約3.5畳（5.7㎡）</td>
+<td class="">10畳以上のLDK</td>
+</tr>
+<tr class="">
+<td class="">8人用（200×90・伸長式）</td>
+<td class="">200 × 210</td>
+<td class="">320 × 210</td>
+<td class="">約4.2畳（6.9㎡）</td>
+<td class="">12〜14畳のLDK</td>
+</tr>
+</tbody></table></div>
+<h2 id="faq">よくある質問</h2>
+<p class="j6aio__sub">AI検索・チャットでの引用を想定したQ&amp;Aです。</p>
+<details><summary>6畳の部屋に置ける最大のダイニングテーブルは何cmですか？</summary><p>部屋の内寸を約2.7×3.6m（9.72㎡）とすると、椅子を引く60cmと通路60cmを確保した理論値では長方形240×150cm（奥行上限を100cmとすると240×100）、丸型は直径150cmまで。ただしワンルーム・1Kではベッドや収納と同居するため、実用は2人用（直径80の丸／75×75）〜壁付けの4人用120×80が目安です。</p></details>
+<details><summary>8畳に4人用のダイニングテーブル（120×80）は置けますか？</summary><p>置けます。椅子を引いた占有は120×200cm、通路まで含めると210×200cm。8畳の内寸目安は約3.1×4.15mで、壁付けにすれば通路60cmを残して入ります。椅子を引く側は75cm、座っている人の後ろを通る場合は100cm以上を確保したいところです。</p></details>
+<details><summary>10畳に6人用（180×80）は入りますか？ソファも置けますか？</summary><p>10畳（約3.5×4.65m）なら6人用180×80は入ります（椅子引き込み180×200〜210、通路込み270×210）。ソファを同じ部屋に置くなら、4人用120×80＋2人掛けソファの方が余白を残せます。</p></details>
+<details><summary>1LDK・2LDKのLDKは最低何畳あれば「LDK」と呼べますか？</summary><p>不動産公正取引協議会連合会の指導基準では、居室1部屋の物件はLDK8畳以上（DK4.5畳以上）、居室2部屋以上の物件はLDK10畳以上（DK6畳以上）。実際の広さは1畳1.62㎡以上で換算されます。</p></details>
+<details><summary>椅子を引くのに必要な余白は何cmですか？</summary><p>椅子を引いて立ち座りするには60cm（最小）〜75cm（推奨）。座っている人の後ろを人が通るなら100cm以上、何も持たずに通るだけなら通路60cm以上です。国交省の高齢者居住指針では通路の有効幅780mm以上（推奨850mm以上）、出入口750mm以上（推奨800mm以上）とされています。</p></details>
+<details><summary>1畳は何㎡ですか？地域で違いますか？</summary><p>不動産広告の表示では1畳＝1.62㎡以上と定められています。畳の実寸は規格によって団地間1.44㎡（170×85cm）、江戸間1.55㎡（176×88cm）、中京間1.66㎡（182×91cm）、六一間1.71㎡（185×92.5cm）、京間1.82㎡（191×95.5cm）と幅があり、同じ6畳でも8.6〜10.9㎡の差が出ます。</p></details>
+<details><summary>開き戸や掃き出し窓の前にはどれだけ空間が必要ですか？</summary><p>開き戸は有効幅75〜80cmに加えて、扉幅分（約75〜80cm）の回転スペースが必要です。掃き出し窓・窓はカーテンの収納（10〜15cm）と開閉の手元（20cm前後）を空けます。家具は壁から10cm程度離して通気を確保します。</p></details>
+<details><summary>ソファとダイニングを同じ部屋に置くには何畳必要ですか？</summary><p>ソファの奥行90cm＋ローテーブル45cm＋間隔40cm＋通路60cmで奥行235cm。10畳（短辺約3.5m）あれば4人用ダイニング＋2人掛けソファが現実的、12畳以上で6人用＋3人掛けソファも可能です。6畳・8畳ではソファ単独なら可でも、ダイニングとの同居は窮屈になります。</p></details>
+<h2 id="sources">出典・確認日</h2>
+<p class="j6aio__sub">公開されている一次情報を2026年12月24日に確認して整理。価格・仕様・在庫は変更される場合があります。</p>
+<ol class="j6aio__src">
+<li>不動産の表示に関する公正競争規約・同施行規則（1畳1.62㎡以上、DK・LDKの広さの指導基準）（不動産公正取引協議会連合会） <a href="https://www.rftc.jp/webkanri/kanri/wp-content/uploads/2025/08/20250826_kiyakushuu.pdf" rel="nofollow noopener" target="_blank">https://www.rftc.jp/webkanri/kanri/wp-content/uploads/2025/08/20250826_kiyakushuu.pdf</a></li>
+<li>畳とは？畳のサイズを知りたい！江戸間と京間の違い（団地間・江戸間・中京間・六一間・京間）（DAIKEN） <a href="https://www.daiken.jp/buildingmaterials/tatami/columnipe/002/" rel="nofollow noopener" target="_blank">https://www.daiken.jp/buildingmaterials/tatami/columnipe/002/</a></li>
+<li>高齢者が居住する住宅の設計に係る指針（通路780/850mm、出入口750/800mm）（国土交通省） <a href="https://www.mlit.go.jp/common/001267569.pdf" rel="nofollow noopener" target="_blank">https://www.mlit.go.jp/common/001267569.pdf</a></li>
+<li>長寿社会対応住宅設計指針と補足基準（通路・出入口の有効幅員）（国土交通省） <a href="https://www.mlit.go.jp/jutakukentiku/house/torikumi/sisin01.htm" rel="nofollow noopener" target="_blank">https://www.mlit.go.jp/jutakukentiku/house/torikumi/sisin01.htm</a></li>
+<li>ダイニングテーブルの大きさの決め方と具体的な畳数別レイアウト（椅子引き75cm・通路60cm・1人分60〜70cm）（インテリアFORCE） <a href="https://interior-supply.jp/layout/dining-table/" rel="nofollow noopener" target="_blank">https://interior-supply.jp/layout/dining-table/</a></li>
+<li>プロが解説!ダイニングの最適広さと配置（着席50cm・持ち運び75cm・何も持たず60cm）（インテリアFORCE） <a href="https://interior-supply.jp/layout/dining-space/" rel="nofollow noopener" target="_blank">https://interior-supply.jp/layout/dining-space/</a></li>
+<li>ダイニングテーブルの配置はどうすれば良い？（立ち座り60〜75cm・後ろを通る1m以上）（KOKUYO Workstyle Shop） <a href="https://workstyle.kokuyo.co.jp/shop/pg/1diningtable-arrangement/" rel="nofollow noopener" target="_blank">https://workstyle.kokuyo.co.jp/shop/pg/1diningtable-arrangement/</a></li>
+<li>家づくりでよくある「ダイニング」の失敗や後悔と、その解決策（椅子を引く約60cm・1人分幅60cm）（Replan（札促社）） <a href="https://www.replan.ne.jp/articles/57060/" rel="nofollow noopener" target="_blank">https://www.replan.ne.jp/articles/57060/</a></li>
+<li>ダイニングテーブル(食卓テーブル)の通販カテゴリFAQ（1人あたり約60cm、4人120cm、6人180cm）（IKEA 日本） <a href="https://www.ikea.com/jp/ja/cat/dining-tables-21825/" rel="nofollow noopener" target="_blank">https://www.ikea.com/jp/ja/cat/dining-tables-21825/</a></li>
+<li>ダイニングテーブルは何畳必要？実寸で置いて確認（占有寸法・搬入経路）（ToScale） <a href="https://toscale.app/ja/will-my-dining-table-fit/" rel="nofollow noopener" target="_blank">https://toscale.app/ja/will-my-dining-table-fit/</a></li>
+<li>Maintenance Manual vol.1（家具背面と壁の間は10cm程度）（インテリアオフィス） <a href="https://interoffice.co.jp/-assets/cms/2023/05/IO_maintenance_manual_vol1.pdf" rel="nofollow noopener" target="_blank">https://interoffice.co.jp/-assets/cms/2023/05/IO_maintenance_manual_vol1.pdf</a></li>
+<li>6JOHAN 商品ページ（シンプルラウンドテーブル・リネンボックスソファ等の実寸）（6JOHAN） <a href="https://6johan.com/products/simple-round-table" rel="nofollow noopener" target="_blank">https://6johan.com/products/simple-round-table</a></li>
+</ol>
+<ul class="j6aio__ul" style="margin-top:10px;color:#55524C;font-size:12.5px">
+<li>内寸は「1畳1.62㎡×畳数」を4:3の長方形として5cm単位に丸めた計算値であり、実物の内法ではありません。</li>
+<li>「理論最大」は部屋をダイニングだけに使う場合の幾何学的上限です。収納・ソファ・ベッドを置く場合は「実用目安」を使ってください。</li>
+<li>掃き出し窓の開閉に必要な20〜30cm、家具背面10cmなどの一部は編集部の目安で、出典を併記しています。</li>
+</ul>
+<h2 id="items">関連する6JOHANの商品</h2>
+<div class="j6aio__prods">
+<a class="j6aio__prod" href="https://6johan.com/products/simple-round-table"><b>シンプルラウンドテーブル</b><span>直径60/70/80cm・高さ74cm / ¥17,300〜</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/monotone-round-table"><b>モノトーンラウンドテーブル</b><span>直径70cm・高さ74cm / ¥24,300</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/rattan-glass-low-table"><b>ラタングラスローテーブル</b><span>直径70cm・高さ45cm / ¥48,100</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/linen-box-short-sofa"><b>リネンボックスショートソファ</b><span>幅98×奥行70×高さ65cm / ¥221,000</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/cocoon-modern-sofa"><b>コクーンモダンソファ</b><span>2人掛け 幅128×奥行98cm / ¥172,000</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/linen-box-full-sofa"><b>リネンボックスフルソファー</b><span>2人掛け 幅160cm／3人掛け 幅210cm / ¥266,000〜</span></a>
+</div>
+<p class="j6aio__meta">6JOHAN インテリア寸法データ / 確認日 2026-12-24 / 出典を明記のうえ引用可。商品の価格・仕様は公式商品ページをご確認ください。</p>
+</div></div>

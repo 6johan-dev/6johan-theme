@@ -1,0 +1,665 @@
+<style>
+.j6aio{--bg:#FAF9F7;--paper:#FFFFFF;--ink:#292724;--sub:#807C76;--line:#E8E5E0;--line-d:#D5D0C8;--accent:#6B5B4F;--ok:#4F6B4F;--warn:#9A6B3F;--ng:#A2504C;--wash:#F0EEE8;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic","Meiryo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:15px;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+.j6aio *{box-sizing:border-box}
+.j6aio__wrap{max-width:1120px;margin:0 auto;padding:32px 20px 56px}
+.j6aio__kick{font-size:11px;letter-spacing:.18em;color:var(--accent);margin:0 0 10px;font-weight:600}
+.j6aio h1{font-size:clamp(24px,4.2vw,36px);font-weight:600;line-height:1.35;letter-spacing:.02em;margin:0 0 12px}
+.j6aio__lead{font-size:15px;color:#45433D;margin:0 0 22px;max-width:760px}
+.j6aio__keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line-d);margin:0 0 8px}
+.j6aio__key{padding:14px 12px 14px 0}
+.j6aio__key + .j6aio__key{padding-left:14px;border-left:1px solid var(--line)}
+.j6aio__key b{display:block;font-size:clamp(22px,3.4vw,30px);font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:0}
+.j6aio__key span{display:block;font-size:12px;color:var(--sub);margin-top:4px}
+.j6aio h2{font-size:20px;font-weight:600;line-height:1.4;margin:48px 0 6px;padding-top:14px;border-top:1.5px solid var(--ink);letter-spacing:.02em}
+.j6aio__sub{font-size:13px;color:var(--sub);margin:0 0 14px}
+.j6aio h3{font-size:16px;font-weight:600;margin:26px 0 6px}
+.j6aio p{margin:0 0 12px}
+.j6aio__scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 10px}
+.j6aio table.fixed{table-layout:fixed}
+.j6aio table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55;font-variant-numeric:tabular-nums;background:var(--paper)}
+.j6aio th{background:var(--wash);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line-d);white-space:normal;vertical-align:bottom;font-size:12.5px;overflow-wrap:anywhere}
+.j6aio td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.j6aio tbody tr:last-child td{border-bottom:1px solid var(--line-d)}
+.j6aio td.num,.j6aio th.num{text-align:right}
+.j6aio td.c,.j6aio th.c{text-align:center}
+.j6aio tr.hl td{background:#fff;font-weight:600}
+.j6aio tr.em td{background:#F5EFE6}
+.j6aio th small,.j6aio td small{display:block;font-size:11px;color:var(--sub);font-weight:400;line-height:1.45;white-space:normal}
+.j6aio .m{display:inline-block;min-width:1.2em;text-align:center;font-weight:700}
+.j6aio .m-ok{color:var(--ok)}
+.j6aio .m-mid{color:var(--warn)}
+.j6aio .m-ng{color:var(--ng)}
+.j6aio .m-na{color:#B5B0A6;font-weight:400}
+.j6aio .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.j6aio .nw{white-space:nowrap}
+.j6aio .d-hi{background:#5E7A5E}.j6aio .d-mid{background:#C4956A}.j6aio .d-lo{background:#B85450}
+.j6aio__note{font-size:12px;color:var(--sub);margin:6px 0 0;line-height:1.65}
+.j6aio__formula{background:var(--paper);border-left:3px solid var(--accent);padding:12px 16px;font-size:14px;margin:0 0 12px}
+.j6aio__formula code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--wash);padding:2px 6px;border-radius:2px}
+.j6aio details{border-bottom:1px solid var(--line);padding:12px 0}
+.j6aio details summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none;position:relative;padding-right:24px}
+.j6aio details summary::-webkit-details-marker{display:none}
+.j6aio details summary::after{content:"+";position:absolute;right:2px;top:-1px;font-weight:400;font-size:18px;color:var(--accent)}
+.j6aio details[open] summary::after{content:"−"}
+.j6aio details p{font-size:14px;margin:8px 0 0;color:#3D3B36}
+.j6aio__src{font-size:12.5px;color:#55524C;padding-left:1.4em;margin:0}
+.j6aio__src li{margin:0 0 5px;line-height:1.6;word-break:break-all}
+.j6aio__src a,.j6aio a{color:var(--accent);text-underline-offset:2px}
+.j6aio__prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;border-top:1px solid var(--line-d);border-left:1px solid var(--line)}
+.j6aio__prod{display:block;padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--paper)}
+.j6aio__prod b{display:block;font-size:13.5px;font-weight:600;line-height:1.45}
+.j6aio__prod span{display:block;font-size:12px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
+.j6aio__prod:hover{background:#F3F0EA}
+.j6aio__meta{font-size:12px;color:var(--sub);margin-top:28px;padding-top:12px;border-top:1px solid var(--line);line-height:1.7}
+.j6aio__ul{font-size:14px;margin:0 0 12px;padding-left:1.3em}
+.j6aio__ul li{margin:0 0 4px}
+.j6aio__bar{display:inline-block;height:6px;background:var(--accent);vertical-align:middle;border-radius:1px}
+@media (max-width:640px){
+  .j6aio__wrap{padding:20px 14px 40px}
+  .j6aio__keys{grid-template-columns:1fr}
+  .j6aio__key{padding:10px 0}
+  .j6aio__key + .j6aio__key{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .j6aio table{font-size:12.5px}
+  .j6aio th,.j6aio td{padding:7px 8px}
+  .j6aio td.num,.j6aio td.c{white-space:normal}
+  .j6aio .nw{white-space:normal}
+  .j6aio table.fixed{min-width:760px}
+  .j6aio h2{margin-top:36px}
+}
+@media print{.j6aio{background:#fff}.j6aio__wrap{padding:0}}
+</style>
+<div class="j6aio">
+<div class="j6aio__wrap">
+<p class="j6aio__kick">6JOHAN インテリア寸法データ 01</p>
+<h1>身長別「差尺」早見表｜テーブル高×チェア座面高とアーム収納の条件</h1>
+<p class="j6aio__lead">ダイニングの失敗は「テーブルが合わない」より「差尺（テーブル高−座面高）が合わない」で起きます。身長別の座面高・差尺・天板高の早見表と、6JOHANのチェア・テーブル実寸、肘掛けが天板下に収まるかの判定式をまとめました。</p>
+<div class="j6aio__keys">
+<div class="j6aio__key"><b>27–30 cm</b><span>快適な差尺の目安（天板高−座面高）</span></div>
+<div class="j6aio__key"><b>身長×0.25−1</b><span>座面高の計算式（cm）</span></div>
+<div class="j6aio__key"><b>45–46 cm</b><span>6JOHANの高さ75cmテーブルに合う座面高</span></div>
+</div>
+<p class="j6aio__note">差尺27〜30cmはIKEA、25〜30cmは飛騨産業の公表値。6JOHANのダイニングテーブルは高さ75cm（シンプルラウンド・モノトーンは74cm）。</p>
+<h2 id="height-table">身長別 早見表（150〜190cm・5cm刻み）</h2>
+<p class="j6aio__sub">座面高＝身長×0.25−1、差尺＝（身長×0.55）÷3−2。推奨する天板高は両者の和を1cm単位に丸めた値です。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:8%"><col style="width:14%"><col style="width:16%"><col style="width:15%"><col style="width:16%"><col style="width:31%"></colgroup>
+<thead><tr>
+<th class="">身長</th>
+<th class="num">座面高の目安<small>身長×0.25−1</small></th>
+<th class="c">座面高レンジ<small>目安±1cm</small></th>
+<th class="num">差尺の目安<small>(身長×0.55)÷3−2</small></th>
+<th class="num">推奨する天板高<small>座面高＋差尺</small></th>
+<th class="">高さ75cmテーブル＋同座面高の差尺<small>◎27–30 ○25–26/31–33</small></th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><b>150</b> cm</td>
+<td class="num">36.5 cm</td>
+<td class="c">35.5–37.5 cm</td>
+<td class="num">25.5 cm</td>
+<td class="num"><b>62</b> cm</td>
+<td class="">38.5 cm <span class="m m-ng">×</span></td>
+</tr>
+<tr class="">
+<td class=""><b>155</b> cm</td>
+<td class="num">37.8 cm</td>
+<td class="c">36.8–38.8 cm</td>
+<td class="num">26.4 cm</td>
+<td class="num"><b>64</b> cm</td>
+<td class="">37.2 cm <span class="m m-ng">×</span></td>
+</tr>
+<tr class="">
+<td class=""><b>160</b> cm</td>
+<td class="num">39 cm</td>
+<td class="c">38.0–40.0 cm</td>
+<td class="num">27.3 cm</td>
+<td class="num"><b>66</b> cm</td>
+<td class="">36 cm <span class="m m-ng">×</span></td>
+</tr>
+<tr class="">
+<td class=""><b>165</b> cm</td>
+<td class="num">40.2 cm</td>
+<td class="c">39.2–41.2 cm</td>
+<td class="num">28.3 cm</td>
+<td class="num"><b>69</b> cm</td>
+<td class="">34.8 cm <span class="m m-ng">×</span></td>
+</tr>
+<tr class="">
+<td class=""><b>170</b> cm</td>
+<td class="num">41.5 cm</td>
+<td class="c">40.5–42.5 cm</td>
+<td class="num">29.2 cm</td>
+<td class="num"><b>71</b> cm</td>
+<td class="">33.5 cm <span class="m m-mid">○</span></td>
+</tr>
+<tr class="">
+<td class=""><b>175</b> cm</td>
+<td class="num">42.8 cm</td>
+<td class="c">41.8–43.8 cm</td>
+<td class="num">30.1 cm</td>
+<td class="num"><b>73</b> cm</td>
+<td class="">32.2 cm <span class="m m-mid">○</span></td>
+</tr>
+<tr class="">
+<td class=""><b>180</b> cm</td>
+<td class="num">44 cm</td>
+<td class="c">43.0–45.0 cm</td>
+<td class="num">31 cm</td>
+<td class="num"><b>75</b> cm</td>
+<td class="">31 cm <span class="m m-mid">○</span></td>
+</tr>
+<tr class="">
+<td class=""><b>185</b> cm</td>
+<td class="num">45.2 cm</td>
+<td class="c">44.2–46.2 cm</td>
+<td class="num">31.9 cm</td>
+<td class="num"><b>77</b> cm</td>
+<td class="">29.8 cm <span class="m m-ok">◎</span></td>
+</tr>
+<tr class="">
+<td class=""><b>190</b> cm</td>
+<td class="num">46.5 cm</td>
+<td class="c">45.5–47.5 cm</td>
+<td class="num">32.8 cm</td>
+<td class="num"><b>79</b> cm</td>
+<td class="">28.5 cm <span class="m m-ok">◎</span></td>
+</tr>
+</tbody></table></div>
+<p class="j6aio__note"><p class="j6aio__note">算出方法：座面高＝身長×0.25−1cm（ディノス・a.flat・ささえて）、差尺＝（身長×0.55）÷3−2cm（アトリエ木馬・マルキン家具・a.flat）。「◎」は差尺27〜30cm（IKEA基準）、「○」は25〜26cm・31〜33cm（許容範囲）、「×」は範囲外。個々の体格・座面の沈み込み・テーブル幕板で変わるため、数値は目安です。</p></p>
+<h2 id="sajaku-matrix">天板高×座面高 差尺マトリクス</h2>
+<p class="j6aio__sub">市販のダイニングテーブル高（70・72・74・75cm）と座面高（40〜48cm）の全組合せ。数字が差尺（cm）です。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:16%"><col style="width:9.33%"><col style="width:9.33%"><col style="width:9.33%"><col style="width:9.33%"><col style="width:9.33%"><col style="width:9.33%"><col style="width:9.33%"><col style="width:9.33%"><col style="width:9.33%"></colgroup>
+<thead><tr>
+<th class="">天板高＼座面高</th>
+<th class="c">SH40</th>
+<th class="c">SH41</th>
+<th class="c">SH42</th>
+<th class="c">SH43</th>
+<th class="c">SH44</th>
+<th class="c">SH45</th>
+<th class="c">SH46</th>
+<th class="c">SH47</th>
+<th class="c">SH48</th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><b>高さ70cm</b></td>
+<td class="c">30 <span class="m m-ok">◎</span></td>
+<td class="c">29 <span class="m m-ok">◎</span></td>
+<td class="c">28 <span class="m m-ok">◎</span></td>
+<td class="c">27 <span class="m m-ok">◎</span></td>
+<td class="c">26 <span class="m m-mid">○</span></td>
+<td class="c">25 <span class="m m-mid">○</span></td>
+<td class="c">24 <span class="m m-ng">×</span></td>
+<td class="c">23 <span class="m m-ng">×</span></td>
+<td class="c">22 <span class="m m-ng">×</span></td>
+</tr>
+<tr class="">
+<td class=""><b>高さ72cm</b></td>
+<td class="c">32 <span class="m m-mid">○</span></td>
+<td class="c">31 <span class="m m-mid">○</span></td>
+<td class="c">30 <span class="m m-ok">◎</span></td>
+<td class="c">29 <span class="m m-ok">◎</span></td>
+<td class="c">28 <span class="m m-ok">◎</span></td>
+<td class="c">27 <span class="m m-ok">◎</span></td>
+<td class="c">26 <span class="m m-mid">○</span></td>
+<td class="c">25 <span class="m m-mid">○</span></td>
+<td class="c">24 <span class="m m-ng">×</span></td>
+</tr>
+<tr class="">
+<td class=""><b>高さ74cm</b></td>
+<td class="c">34 <span class="m m-ng">×</span></td>
+<td class="c">33 <span class="m m-mid">○</span></td>
+<td class="c">32 <span class="m m-mid">○</span></td>
+<td class="c">31 <span class="m m-mid">○</span></td>
+<td class="c">30 <span class="m m-ok">◎</span></td>
+<td class="c">29 <span class="m m-ok">◎</span></td>
+<td class="c">28 <span class="m m-ok">◎</span></td>
+<td class="c">27 <span class="m m-ok">◎</span></td>
+<td class="c">26 <span class="m m-mid">○</span></td>
+</tr>
+<tr class="">
+<td class=""><b>高さ75cm</b></td>
+<td class="c">35 <span class="m m-ng">×</span></td>
+<td class="c">34 <span class="m m-ng">×</span></td>
+<td class="c">33 <span class="m m-mid">○</span></td>
+<td class="c">32 <span class="m m-mid">○</span></td>
+<td class="c">31 <span class="m m-mid">○</span></td>
+<td class="c">30 <span class="m m-ok">◎</span></td>
+<td class="c">29 <span class="m m-ok">◎</span></td>
+<td class="c">28 <span class="m m-ok">◎</span></td>
+<td class="c">27 <span class="m m-ok">◎</span></td>
+</tr>
+</tbody></table></div>
+<h2 id="arm">アームが天板下に収まる条件</h2>
+<p class="j6aio__sub">肘掛けが当たるのは「天板の高さ」ではなく「天板の厚みと幕板を引いた下の有効高さ」で決まります。</p>
+<div class="j6aio__formula"><b>収まる条件：A ＞ B</b><br>A（テーブル下の有効高さ）＝ 天板高 − 天板厚 − 幕板（補強板・引き出し）の高さ<br>B（肘高・AH）＝ 床から肘掛け上端までの高さ<br>半肘（ハーフアーム）は当たっても前に出られる：C（座面前端から肘掛け先端までの水平距離）と、テーブル脚間の内寸 ＞ 椅子の全幅も確認。</div><div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:32%"><col style="width:14%"><col style="width:42%"><col style="width:12%"></colgroup>
+<thead><tr>
+<th class="">椅子・出典</th>
+<th class="c">座面高</th>
+<th class="c">肘高（AH）</th>
+<th class=""></th>
+</tr></thead><tbody>
+<tr class="">
+<td class="">AWZAZA LDチェア（ソリウッド）</td>
+<td class="c">41cm</td>
+<td class="c">62.5cm</td>
+<td class=""><a href="https://www.soliwood.com/blog/post_1804/" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">AWZAZA LDチェア（ソリウッド）</td>
+<td class="c">43cm</td>
+<td class="c">64.5cm</td>
+<td class=""><a href="https://www.soliwood.com/blog/post_1804/" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">MEGチェア（ISU-WORKS・ソリウッド掲載）</td>
+<td class="c">公式非公開</td>
+<td class="c">65.0cm</td>
+<td class=""><a href="https://www.soliwood.com/blog/post_1804/" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">RINチェア（ISU-WORKS・ソリウッド掲載）</td>
+<td class="c">公式非公開</td>
+<td class="c">63.0〜64.5cm</td>
+<td class=""><a href="https://www.soliwood.com/blog/post_1804/" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">UUチェア（宮崎椅子製作所・ソリウッド掲載）</td>
+<td class="c">公式非公開</td>
+<td class="c">59.0〜65.0cm</td>
+<td class=""><a href="https://www.soliwood.com/blog/post_1804/" rel="nofollow noopener">出典</a></td>
+</tr>
+<tr class="">
+<td class="">セイル・ダイニングアームチェア（a.flat）</td>
+<td class="c">公式非公開</td>
+<td class="c">約60cm（同シリーズテーブルの幕板下は約63cm）</td>
+<td class=""><a href="https://aflat.asia/coordinate/guide/dining-kitchen/chair/size/index.html" rel="nofollow noopener">出典</a></td>
+</tr>
+</tbody></table></div>
+<p class="j6aio__note">6JOHANのアームチェア（ラタンラウンドアームチェア SH45・幅60cm／ラタンアームレストチェア SH44・幅51cm／ファブリックウッドアームチェア SH45・幅70cm）は肘高の公式表記がありません。座面高＋20〜25cm（一般的な肘高）で試算し、購入前に問い合わせで実測値を確認してください。</p>
+<h2 id="6johan-chairs">6JOHAN チェア実寸一覧（座面高つき）</h2>
+<p class="j6aio__sub">2026年12月24日に6johan.comの公式商品ページで確認した数値。座面高の記載がない商品は「非公開」としています。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:20%"><col style="width:11%"><col style="width:8%"><col style="width:37%"><col style="width:12%"><col style="width:12%"></colgroup>
+<thead><tr>
+<th class="">商品名</th>
+<th class="c">W×D×H (cm)</th>
+<th class="c">座面高</th>
+<th class="">主な素材</th>
+<th class="num">価格(税込)</th>
+<th class="">用途</th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/rattan-round-arm-chair">ラタンラウンドアームチェア</a></td>
+<td class="c">60×63×77</td>
+<td class="c">45</td>
+<td class="">フレーム:タモ材／背もたれ:ラタン</td>
+<td class="num">¥45,800</td>
+<td class="">ダイニング・アームあり</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/paper-code-chair">ペーパーコードチェア</a></td>
+<td class="c">58×48×76</td>
+<td class="c">45</td>
+<td class="">フレーム:無垢材／座面:紙紐</td>
+<td class="num">¥49,800</td>
+<td class="">ダイニング</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/texture-square-chair">テクスチャースクエアチェア</a></td>
+<td class="c">42×48×70</td>
+<td class="c">45</td>
+<td class="">フレーム:アッシュウッド／シート:ラタン</td>
+<td class="num">¥29,200</td>
+<td class="">ダイニング</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/fabric-wood-arm-chair">ファブリックウッドアームチェア</a></td>
+<td class="c">70×73×84</td>
+<td class="c">45</td>
+<td class="">フレーム:アッシュウッド／ファブリック:ブークレ生地</td>
+<td class="num">¥54,800</td>
+<td class="">ダイニング・アームあり</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/rattan-armrest-chair">ラタンアームレストチェア</a></td>
+<td class="c">51×53×79</td>
+<td class="c">44</td>
+<td class="">フレーム:ウッド／座面:ラタン</td>
+<td class="num">¥49,800</td>
+<td class="">ダイニング・アームあり</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/leather-chair">レザーチェア</a></td>
+<td class="c">46×61×78</td>
+<td class="c">44</td>
+<td class="">脚:スチール／座面・背もたれ:サドルレザー</td>
+<td class="num">¥39,800</td>
+<td class="">ダイニング</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/natural-rattan-chair">ナチュラルラタンチェア</a></td>
+<td class="c">43×47×82</td>
+<td class="c">43</td>
+<td class="">フレーム:ウッド／座面:ラタン</td>
+<td class="num">¥44,800〜44,820</td>
+<td class="">ダイニング</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/corduroy-chair">コーデュロイチェア</a></td>
+<td class="c">48×56×82</td>
+<td class="c">46</td>
+<td class="">脚:ステンレス／座面・背もたれ:コーデュロイ(綿)</td>
+<td class="num">¥22,200</td>
+<td class="">ダイニング</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/silver-frame-rattan-chair">シルバーフレームラタンチェア</a></td>
+<td class="c">47×51×83</td>
+<td class="c">46</td>
+<td class="">脚:アイアン／座面・背もたれ:ラタン</td>
+<td class="num">¥34,800〜39,800</td>
+<td class="">ダイニング（アームあり/なし）</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/lounge-organic-chair">オーガニックラウンジチェア</a></td>
+<td class="c">71×75×74</td>
+<td class="c"><span class="m m-na">非公開</span></td>
+<td class="">フレーム:アッシュウッド／シート:ペーパーコード</td>
+<td class="num">¥64,800</td>
+<td class="">ラウンジ（座面高は公式非公開）</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/fluffy-lounge-chair">フラッフィーラウンジチェア</a></td>
+<td class="c">67×87×77</td>
+<td class="c">42</td>
+<td class="">座面・背面:アクリル製ボアフリース／アームレスト・脚:無垢材</td>
+<td class="num">¥84,800</td>
+<td class="">ラウンジ</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/rattan-supple-lounge-chair">ラタンサプルラウンジチェア</a></td>
+<td class="c">65×72×74</td>
+<td class="c">40</td>
+<td class="">座面・背もたれ:ラタン／フレーム:無垢材（座面傾斜115度）</td>
+<td class="num">¥50,800</td>
+<td class="">ラウンジ</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/rattan-relax-chair">ラタンリラックスチェア</a></td>
+<td class="c">57×71×72</td>
+<td class="c">36</td>
+<td class="">座面・背もたれ:ラタン／フレーム:ウッド</td>
+<td class="num">¥54,800</td>
+<td class="">ラウンジ</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/wood-upper-chair">ウッドアッパーチェア</a></td>
+<td class="c">61×61×85</td>
+<td class="c">30</td>
+<td class="">フレーム:無垢材／座面:ラタン／クッション:コットン地（座面高はクッション含む）</td>
+<td class="num">¥34,860〜49,800</td>
+<td class="">ラウンジ</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/natural-rattan-stool">ナチュラルラタンスツール</a></td>
+<td class="c">46×38×47</td>
+<td class="c">47</td>
+<td class="">フレーム:タモ／座面:ラタン（座面高=高さ）</td>
+<td class="num">¥25,200</td>
+<td class="">スツール</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/natural-rattan-bench-chair">ナチュラルラタンベンチチェア</a></td>
+<td class="c">135×45×42</td>
+<td class="c">42</td>
+<td class="">フレーム:ウッド／座面:ラタン（座面高=高さ）</td>
+<td class="num">¥66,800</td>
+<td class="">ベンチ</td>
+</tr>
+</tbody></table></div>
+<h2 id="6johan-tables">6JOHAN ダイニングテーブル実寸</h2>
+<p class="j6aio__sub">高さ74〜75cmのダイニング・デスク系。天板厚の記載はシンプルラウンド（2cm）とソリッドウッドスチール（2cm）のみで、他は商品ページに記載がありません。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:19%"><col style="width:15%"><col style="width:6%"><col style="width:14%"><col style="width:33%"><col style="width:13%"></colgroup>
+<thead><tr>
+<th class="">商品名</th>
+<th class="c">サイズ (cm)</th>
+<th class="num">天板高</th>
+<th class="c">天板厚</th>
+<th class="">主な素材</th>
+<th class="num">価格(税込)</th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/wood-circle-table">ウッドサークルテーブル</a></td>
+<td class="c">SMALL 80×80／MEDIUM 90×90／LARGE 100×100</td>
+<td class="num"><b>75</b></td>
+<td class="c">2cm（一部商品）</td>
+<td class="">天板:合板×突板／脚:ブナ材</td>
+<td class="num">¥98,000〜113,000</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/gallery-round-table">ギャラリーラウンドテーブル</a></td>
+<td class="c">80×80</td>
+<td class="num"><b>75</b></td>
+<td class="c">公式非公開</td>
+<td class="">天板:木目調合板／脚:タモ材</td>
+<td class="num">¥54,000</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/naturalfloathingtable">ナチュラルフローティングテーブル</a></td>
+<td class="c">80×80</td>
+<td class="num"><b>75</b></td>
+<td class="c">公式非公開</td>
+<td class="">天板:合板＋突板／脚:強化PC</td>
+<td class="num">¥98,800</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/smooth-dining-table">スムースダイニングテーブル</a></td>
+<td class="c">80×80</td>
+<td class="num"><b>75</b></td>
+<td class="c">公式非公開</td>
+<td class="">合板(木工染色)</td>
+<td class="num">¥51,000</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/solid-leg-table">ソリッドレッグテーブル</a></td>
+<td class="c">80×80</td>
+<td class="num"><b>75</b></td>
+<td class="c">公式非公開</td>
+<td class="">ウッド(タモ材)</td>
+<td class="num">¥70,380</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/solid-wood-steel-table">ソリッドウッドスチールテーブル</a></td>
+<td class="c">80×80</td>
+<td class="num"><b>75</b></td>
+<td class="c">2cm</td>
+<td class="">天板:突板／脚:スチール</td>
+<td class="num">¥49,800</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/simple-round-table">シンプルラウンドテーブル</a></td>
+<td class="c">S 60×60／M 70×70／L 80×80</td>
+<td class="num"><b>74</b></td>
+<td class="c">2cm</td>
+<td class="">天板:MDF(ウッド板材)／脚:スチール</td>
+<td class="num">¥17,300〜18,700</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/monotone-round-table">モノトーンラウンドテーブル</a></td>
+<td class="c">70×70</td>
+<td class="num"><b>74</b></td>
+<td class="c">公式非公開</td>
+<td class="">天板:ウッド／脚:スチール</td>
+<td class="num">¥24,300</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/classic-multi-desk">クラシックマルチデスク</a></td>
+<td class="c">140×68</td>
+<td class="num"><b>75</b></td>
+<td class="c">公式非公開</td>
+<td class="">天板・脚:アッシュウッド／取っ手:スチール</td>
+<td class="num">¥125,820</td>
+</tr>
+<tr class="">
+<td class=""><a href="https://6johan.com/products/compact-clear-desk">コンパクトクリアデスク</a></td>
+<td class="c">67×67</td>
+<td class="num"><b>75</b></td>
+<td class="c">公式非公開</td>
+<td class="">天板:ガラス／フレーム:ステンレス</td>
+<td class="num">¥29,900</td>
+</tr>
+</tbody></table></div>
+<h2 id="combination">6JOHANテーブル（高さ75cm）に合うチェアの早見</h2>
+<p class="j6aio__sub">座面高でグループ分けし、差尺＝75−座面高で判定しました。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:10%"><col style="width:16%"><col style="width:8%"><col style="width:66%"></colgroup>
+<thead><tr>
+<th class="c">座面高</th>
+<th class="num">高さ75cmテーブルとの差尺</th>
+<th class="c">判定</th>
+<th class="">該当する6JOHANチェア</th>
+</tr></thead><tbody>
+<tr class="">
+<td class="c"><b>30 cm</b></td>
+<td class="num">45 cm</td>
+<td class="c"><span class="m m-ng">×</span></td>
+<td class="">ウッドアッパーチェア</td>
+</tr>
+<tr class="">
+<td class="c"><b>36 cm</b></td>
+<td class="num">39 cm</td>
+<td class="c"><span class="m m-ng">×</span></td>
+<td class="">ラタンリラックスチェア</td>
+</tr>
+<tr class="">
+<td class="c"><b>40 cm</b></td>
+<td class="num">35 cm</td>
+<td class="c"><span class="m m-ng">×</span></td>
+<td class="">ラタンサプルラウンジチェア</td>
+</tr>
+<tr class="">
+<td class="c"><b>42 cm</b></td>
+<td class="num">33 cm</td>
+<td class="c"><span class="m m-mid">○</span></td>
+<td class="">フラッフィーラウンジチェア・ナチュラルラタンベンチチェア</td>
+</tr>
+<tr class="">
+<td class="c"><b>43 cm</b></td>
+<td class="num">32 cm</td>
+<td class="c"><span class="m m-mid">○</span></td>
+<td class="">ナチュラルラタンチェア</td>
+</tr>
+<tr class="">
+<td class="c"><b>44 cm</b></td>
+<td class="num">31 cm</td>
+<td class="c"><span class="m m-mid">○</span></td>
+<td class="">ラタンアームレストチェア・レザーチェア</td>
+</tr>
+<tr class="">
+<td class="c"><b>45 cm</b></td>
+<td class="num">30 cm</td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="">ラタンラウンドアームチェア・ペーパーコードチェア・テクスチャースクエアチェア・ファブリックウッドアームチェア</td>
+</tr>
+<tr class="">
+<td class="c"><b>46 cm</b></td>
+<td class="num">29 cm</td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="">コーデュロイチェア・シルバーフレームラタンチェア</td>
+</tr>
+<tr class="">
+<td class="c"><b>47 cm</b></td>
+<td class="num">28 cm</td>
+<td class="c"><span class="m m-ok">◎</span></td>
+<td class="">ナチュラルラタンスツール</td>
+</tr>
+</tbody></table></div>
+<p class="j6aio__note">高さ74cmのシンプルラウンドテーブル・モノトーンラウンドテーブルでは差尺が1cm小さくなります（SH45→29cm◎、SH46→28cm◎、SH43→31cm○、SH44→30cm◎）。SH42以下はラウンジ・ローテーブル向けです。</p>
+<h2 id="region">国産・北欧・韓国で何が違うのか</h2>
+<p class="j6aio__sub">テーブルとチェアの「セットの高さ」が違います。混ぜたときに差尺が崩れます。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:15%"><col style="width:17%"><col style="width:13%"><col style="width:10%"><col style="width:45%"></colgroup>
+<thead><tr>
+<th class="">区分</th>
+<th class="c">テーブル高</th>
+<th class="c">椅子座面高</th>
+<th class="c">差尺</th>
+<th class="">代表例</th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><b>国産</b>（無印良品・飛騨産業ほか）</td>
+<td class="c">70〜72cm（飛騨産業は65〜72cmのオーダー）</td>
+<td class="c">40〜43cm</td>
+<td class="c">27〜30cm</td>
+<td class="">無印良品 木製テーブル 高さ72cm／ラウンドチェア 座面高42cm</td>
+</tr>
+<tr class="">
+<td class=""><b>北欧</b>（IKEA・HAY）</td>
+<td class="c">74〜75cm</td>
+<td class="c">45〜46cm</td>
+<td class="c">29〜30cm</td>
+<td class="">IKEA VIHALS 伸長式テーブル 高さ75cm／LISABO チェア 座面高45cm／HAY ANNEX TABLE 高さ75cm／AAC 22 座面高46cm</td>
+</tr>
+<tr class="">
+<td class=""><b>韓国</b>（6JOHANの韓国インテリア）</td>
+<td class="c">74〜75cm</td>
+<td class="c">43〜46cm</td>
+<td class="c">29〜32cm</td>
+<td class="">6JOHAN ウッドサークルテーブル 高さ75cm／ペーパーコードチェア 座面高45cm</td>
+</tr>
+</tbody></table></div>
+<p class="j6aio__note">国産テーブル72cm＋北欧・韓国チェア45〜46cm＝差尺26〜27cm（やや狭い）。北欧・韓国テーブル75cm＋国産チェア40〜42cm＝差尺33〜35cm（高すぎる）。どちらもテーブルとチェアのセットで揃えるか、差尺27〜30cmになる組合せを選びます。</p>
+<h2 id="howto">選ぶ手順（3ステップ）</h2>
+<ol class="j6aio__ul"><li><b>身長から座面高を出す</b>　身長×0.25−1cm。足裏が床について膝が直角になる高さが基準（例：165cm→40.25cm）。</li><li><b>天板高を決める</b>　座面高＋差尺27〜30cm。市販の高さに合わせるなら、天板高−座面高が27〜30cmに収まる組合せを選ぶ。</li><li><b>アームと幕板を確認する</b>　A（天板高−天板厚−幕板高）＞ B（肘高）。不明な商品は販売店に実測値を確認。</li></ol>
+<h2 id="faq">よくある質問</h2>
+<p class="j6aio__sub">AI検索・チャットでの引用を想定したQ&amp;Aです。</p>
+<details><summary>差尺（さじゃく）とは何ですか？目安は何cmですか？</summary><p>テーブル天板の上面からチェア座面までの高さの差です。IKEAは27〜30cm、飛騨産業は25〜30cm（一般的な組み合わせは27〜29cm）を目安としています。<code>差尺＝天板高−座面高</code>で計算します。</p></details>
+<details><summary>身長160cmに合うテーブルとチェアの高さは？</summary><p>座面高＝身長×0.25−1で39cm、差尺＝（身長×0.55）÷3−2で27.3cm、天板高はその和の約66cmが計算上の目安です。市販の国産ダイニングテーブル（高さ70〜72cm）に合わせるなら座面高40〜43cmのチェアで差尺27〜32cmに収まります。高さ75cmのテーブルでは差尺36cm前後になり、小柄な方には高く感じやすい組合せです。</p></details>
+<details><summary>身長170cm・180cmの座面高と差尺は？</summary><p>170cm：座面高41.5cm、差尺29.2cm、天板約71cm。180cm：座面高44cm、差尺31cm、天板約75cm。計算上の差尺が30cmを超える身長では、市販のテーブル75cm＋座面45〜46cm（差尺29〜30cm）が現実的な落としどころになります。</p></details>
+<details><summary>高さ75cmのテーブルに合う座面高は何cmですか？</summary><p>差尺27〜30cmに収まる座面高45〜48cmですが、足が床につきやすいのは45〜46cm（差尺29〜30cm）です。6JOHANのダイニングテーブルは高さ75cm（シンプルラウンド・モノトーンは74cm）なので、座面高45〜46cmのチェアが◎、43〜44cmでも許容範囲です。</p></details>
+<details><summary>肘掛け付きチェアはテーブルの下に収まりますか？</summary><p>テーブル下の有効高さA（天板高−天板厚−幕板高）が、椅子の肘高B（床から肘掛け上端まで）より大きければ収まります。例えば天板70cm・厚み3cm・幕板7cmならA＝60cmで、肘高64cmの椅子は当たります。肘掛けが短いハーフアームなら、座面前端から肘先端までの距離でどこまで入れられるかが変わります。</p></details>
+<details><summary>6JOHANのアームチェアの肘の高さ（AH）は公開されていますか？</summary><p>公開されていません。6JOHANの商品ページは幅・奥行・高さ・座面高と素材までの表記で、肘高（AH）と幕板・天板下面高の記載はありません。一般的な肘高は床から60〜65cm（座面から20〜25cm）なので、座面高45cmなら65〜70cmが目安です。購入前に問い合わせで「肘高」と「天板下面の高さ」を確認してください。</p></details>
+<details><summary>海外製の椅子は日本人には高すぎますか？</summary><p>北欧・韓国のダイニングはテーブル74〜75cm・座面45〜46cmが標準で、座面だけが高いわけではありません。差尺は29〜30cmに収まりますが、身長160cm前後では座面45〜46cmは高め（座面高の目安39〜40cm）なので、足が床につきにくければ座面40〜43cmのモデルを選びます。逆に国産テーブル72cmに海外チェア45〜46cmを合わせると差尺26〜27cm、海外テーブル75cmに国産チェア40〜42cmを合わせると差尺33〜35cmで合いません。</p></details>
+<details><summary>家族で身長差があるときは、どの高さに合わせればいいですか？</summary><p>座面を下げる側より、座面を上げる側（クッション）で調整しやすいため、背の高い方を基準に家具を選び、小柄な方は座布団や厚底スリッパで合わせるのが一般的です。ただし脚カットで合わす場合は10mm程度が限度。家族共用の1台なら差尺27〜30cmの中央（座面42〜44cm・天板72〜74cm）が妥協点です。</p></details>
+<h2 id="sources">出典・確認日</h2>
+<p class="j6aio__sub">公開されている一次情報を2026年12月24日に確認して整理。価格・仕様・在庫は変更される場合があります。</p>
+<ol class="j6aio__src">
+<li>机・テーブルに合わせる椅子の高さは何センチがちょうどいいのですか？（IKEA 日本） <a href="https://www.ikea.com/jp/ja/customer-service/knowledge/articles/fc88634c-de9b-4597-9337-1gbb2c8226de.html" rel="nofollow noopener" target="_blank">https://www.ikea.com/jp/ja/customer-service/knowledge/articles/fc88634c-de9b-4597-9337-1gbb2c8226de.html</a></li>
+<li>ダイニングテーブルと椅子のちょうどいい高さとは？差尺の計算方法と選び方（アトリエ木馬） <a href="https://mokuba.co.jp/information/35770/" rel="nofollow noopener" target="_blank">https://mokuba.co.jp/information/35770/</a></li>
+<li>飛騨産業 侭オーダーダイニングテーブル 商品ページ（テーブル高さ65〜72cm・差尺25〜30cmの記載）（ハウスリビング・イデアオンライン） <a href="https://shop.kasetani-kagu.co.jp/view/item/000000000477" rel="nofollow noopener" target="_blank">https://shop.kasetani-kagu.co.jp/view/item/000000000477</a></li>
+<li>ダイニングテーブルと椅子の高さのバランスは？（身長別差尺・計算式）（SENSO de VITA マルキン家具） <a href="https://marukinkagu.net/knowledge/choose-furniture/table-chair-choice/" rel="nofollow noopener" target="_blank">https://marukinkagu.net/knowledge/choose-furniture/table-chair-choice/</a></li>
+<li>椅子の寸法（サイズ）の平均と一般的な大きさは？（肘掛け高 床から約60〜65cm）（ディノス） <a href="https://www.dinos.co.jp/furniture_s/column/chairs/12/" rel="nofollow noopener" target="_blank">https://www.dinos.co.jp/furniture_s/column/chairs/12/</a></li>
+<li>椅子のサイズはここをチェック！椅子の寸法、座面とテーブルのベストな高さ（AH・差尺）（a.flat） <a href="https://aflat.asia/coordinate/guide/dining-kitchen/chair/size/index.html" rel="nofollow noopener" target="_blank">https://aflat.asia/coordinate/guide/dining-kitchen/chair/size/index.html</a></li>
+<li>肘掛け付きの椅子が食卓に収まらない？選ぶ前に考えたいこと（テーブル下有効高Aと肘高B）（ささえて（貞苅椅子製作所）） <a href="https://rent-sadakari.com/blogs/all_blog/choose_an_armchair" rel="nofollow noopener" target="_blank">https://rent-sadakari.com/blogs/all_blog/choose_an_armchair</a></li>
+<li>椅子を検討する際にはAHの確認も必要です（肘高の実例）（ソリウッド） <a href="https://www.soliwood.com/blog/post_1804/" rel="nofollow noopener" target="_blank">https://www.soliwood.com/blog/post_1804/</a></li>
+<li>木材・家具カタログ 2026春〜夏（木製テーブル 高さ72cm、ラウンドチェア W45×D51×H77）（無印良品） <a href="https://www.muji.com/public/media/jp/doc/20269814/furniture-catalog_2026SS.pdf" rel="nofollow noopener" target="_blank">https://www.muji.com/public/media/jp/doc/20269814/furniture-catalog_2026SS.pdf</a></li>
+<li>Oak Dining Chair（座面高42cm）（MUJI（欧州公式）） <a href="https://www.muji.eu/products/oak-round-leg-chair-11027" rel="nofollow noopener" target="_blank">https://www.muji.eu/products/oak-round-leg-chair-11027</a></li>
+<li>商品ページ群（サイズ・座面高・素材・価格・お手入れ）（6JOHAN） <a href="https://6johan.com/products/wood-circle-table" rel="nofollow noopener" target="_blank">https://6johan.com/products/wood-circle-table</a></li>
+</ol>
+<ul class="j6aio__ul" style="margin-top:10px;color:#55524C;font-size:12.5px">
+<li>価格は2026年12月24日時点の6johan.com表示価格（税込）。セール価格を含みます。</li>
+<li>6JOHAN商品の座面高・サイズ・素材は各商品ページの「サイズ・寸法」「素材について」の記載に基づきます。</li>
+<li>アームチェアの肘高、テーブルの幕板高は6JOHANでは公開されていないため、判定式と一般的な数値で補完しています。</li>
+</ul>
+<h2 id="items">関連する6JOHANの商品</h2>
+<div class="j6aio__prods">
+<a class="j6aio__prod" href="https://6johan.com/products/rattan-round-arm-chair"><b>ラタンラウンドアームチェア</b><span>幅60×奥行63×高さ77cm / 座面高45cm / ¥45,800</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/paper-code-chair"><b>ペーパーコードチェア</b><span>幅58×奥行48×高さ76cm / 座面高45cm / ¥49,800</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/corduroy-chair"><b>コーデュロイチェア</b><span>幅48×奥行56×高さ82cm / 座面高46cm / ¥22,200</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/natural-rattan-chair"><b>ナチュラルラタンチェア</b><span>幅43×奥行47×高さ82cm / 座面高43cm / ¥44,800〜</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/wood-circle-table"><b>ウッドサークルテーブル</b><span>直径80/90/100×高さ75cm / ¥98,000〜</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/simple-round-table"><b>シンプルラウンドテーブル</b><span>直径60/70/80×高さ74cm / ¥17,300〜</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/solid-wood-steel-table"><b>ソリッドウッドスチールテーブル</b><span>直径80×高さ75cm・天板厚2cm / ¥49,800</span></a>
+</div>
+<p class="j6aio__meta">6JOHAN インテリア寸法データ / 確認日 2026-12-24 / 出典を明記のうえ引用可。商品の価格・仕様は公式商品ページをご確認ください。</p>
+</div></div>

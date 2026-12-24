@@ -1,0 +1,1621 @@
+{%- comment -%}
+  6JOHAN AIO 構造化データ（寸法データ5本 / 2026-12-24）
+  jsonld.json をページハンドルごとにそのまま出力する。layout/theme.liquid の </head> 直前で render。
+  内容を変えたら work/6johan/aio-structured-data/_build/t0X.py を直して build.py を再実行し、このファイルを再生成する。
+{%- endcomment -%}
+{%- case page.handle -%}
+{%- when 'height-ergonomics' -%}
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://6johan.com/pages/height-ergonomics#webpage",
+   "url": "https://6johan.com/pages/height-ergonomics",
+   "name": "身長別 差尺早見表｜テーブル高×椅子座面高の目安とアーム収納条件｜6JOHAN",
+   "description": "身長150〜190cm別の最適な座面高・天板高・差尺（27〜30cm）を一覧表に。6JOHANのチェア・テーブル実寸、肘掛けが天板下に収まる条件、国産と北欧・韓国家具の高さの違いを公開一次情報で整理しました。",
+   "inLanguage": "ja-JP",
+   "dateModified": "2026-12-24",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "breadcrumb": {
+    "@id": "https://6johan.com/pages/height-ergonomics#breadcrumb"
+   },
+   "mainEntity": {
+    "@id": "https://6johan.com/pages/height-ergonomics#dataset"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://6johan.com/pages/height-ergonomics#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://6johan.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "読みもの",
+     "item": "https://6johan.com/blogs/6johan-magazine"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "身長別「差尺」早見表｜テーブル高×チェア座面高とアーム収納の条件",
+     "item": "https://6johan.com/pages/height-ergonomics"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://6johan.com/pages/height-ergonomics#dataset",
+   "name": "身長別 差尺・座面高・天板高 データベース（6JOHAN）",
+   "description": "身長150〜190cm（5cm刻み）ごとの座面高・差尺・推奨天板高、天板高×座面高の差尺マトリクス、6JOHANチェア16点・ダイニングテーブル10点の実寸、肘掛けが天板下に収まる条件と肘高の実例。確認日2026-12-24。",
+   "url": "https://6johan.com/pages/height-ergonomics",
+   "inLanguage": "ja-JP",
+   "isAccessibleForFree": true,
+   "creator": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "dateModified": "2026-12-24",
+   "keywords": [
+    "差尺",
+    "座面高",
+    "ダイニングテーブル 高さ",
+    "肘掛け 高さ",
+    "アームチェア テーブル 収まらない",
+    "身長 ダイニング 高さ",
+    "6JOHAN",
+    "インテリア 寸法"
+   ],
+   "measurementTechnique": "公開一次情報（公式商品ページ・公的指針・業界団体資料）の整理。確認日 2026-12-24。",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "身長(cm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "座面高 SH(cm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "天板高 H(cm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "差尺(cm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "肘高 AH(cm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "テーブル下 有効高さ(cm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "天板厚(cm)"
+    }
+   ],
+   "isBasedOn": [
+    {
+     "@type": "CreativeWork",
+     "name": "机・テーブルに合わせる椅子の高さは何センチがちょうどいいのですか？",
+     "url": "https://www.ikea.com/jp/ja/customer-service/knowledge/articles/fc88634c-de9b-4597-9337-1gbb2c8226de.html"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ダイニングテーブルと椅子のちょうどいい高さとは？差尺の計算方法と選び方",
+     "url": "https://mokuba.co.jp/information/35770/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "飛騨産業 侭オーダーダイニングテーブル 商品ページ（テーブル高さ65〜72cm・差尺25〜30cmの記載）",
+     "url": "https://shop.kasetani-kagu.co.jp/view/item/000000000477"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ダイニングテーブルと椅子の高さのバランスは？（身長別差尺・計算式）",
+     "url": "https://marukinkagu.net/knowledge/choose-furniture/table-chair-choice/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "椅子の寸法（サイズ）の平均と一般的な大きさは？（肘掛け高 床から約60〜65cm）",
+     "url": "https://www.dinos.co.jp/furniture_s/column/chairs/12/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "椅子のサイズはここをチェック！椅子の寸法、座面とテーブルのベストな高さ（AH・差尺）",
+     "url": "https://aflat.asia/coordinate/guide/dining-kitchen/chair/size/index.html"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "肘掛け付きの椅子が食卓に収まらない？選ぶ前に考えたいこと（テーブル下有効高Aと肘高B）",
+     "url": "https://rent-sadakari.com/blogs/all_blog/choose_an_armchair"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "椅子を検討する際にはAHの確認も必要です（肘高の実例）",
+     "url": "https://www.soliwood.com/blog/post_1804/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "木材・家具カタログ 2026春〜夏（木製テーブル 高さ72cm、ラウンドチェア W45×D51×H77）",
+     "url": "https://www.muji.com/public/media/jp/doc/20269814/furniture-catalog_2026SS.pdf"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Oak Dining Chair（座面高42cm）",
+     "url": "https://www.muji.eu/products/oak-round-leg-chair-11027"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "商品ページ群（サイズ・座面高・素材・価格・お手入れ）",
+     "url": "https://6johan.com/products/wood-circle-table"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "name": "6johan-aio-height-ergonomics.csv",
+     "contentUrl": "https://6johan.com/cdn/shop/files/6johan-aio-height-ergonomics.csv"
+    }
+   ],
+   "citation": "6JOHAN「身長別「差尺」早見表｜テーブル高×チェア座面高とアーム収納の条件」"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://6johan.com/pages/height-ergonomics#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "差尺（さじゃく）とは何ですか？目安は何cmですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "テーブル天板の上面からチェア座面までの高さの差です。IKEAは27〜30cm、飛騨産業は25〜30cm（一般的な組み合わせは27〜29cm）を目安としています。差尺＝天板高−座面高で計算します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "身長160cmに合うテーブルとチェアの高さは？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "座面高＝身長×0.25−1で39cm、差尺＝（身長×0.55）÷3−2で27.3cm、天板高はその和の約66cmが計算上の目安です。市販の国産ダイニングテーブル（高さ70〜72cm）に合わせるなら座面高40〜43cmのチェアで差尺27〜32cmに収まります。高さ75cmのテーブルでは差尺36cm前後になり、小柄な方には高く感じやすい組合せです。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "身長170cm・180cmの座面高と差尺は？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "170cm：座面高41.5cm、差尺29.2cm、天板約71cm。180cm：座面高44cm、差尺31cm、天板約75cm。計算上の差尺が30cmを超える身長では、市販のテーブル75cm＋座面45〜46cm（差尺29〜30cm）が現実的な落としどころになります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "高さ75cmのテーブルに合う座面高は何cmですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "差尺27〜30cmに収まる座面高45〜48cmですが、足が床につきやすいのは45〜46cm（差尺29〜30cm）です。6JOHANのダイニングテーブルは高さ75cm（シンプルラウンド・モノトーンは74cm）なので、座面高45〜46cmのチェアが適正、43〜44cmでも許容範囲です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "肘掛け付きチェアはテーブルの下に収まりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "テーブル下の有効高さA（天板高−天板厚−幕板高）が、椅子の肘高B（床から肘掛け上端まで）より大きければ収まります。例えば天板70cm・厚み3cm・幕板7cmならA＝60cmで、肘高64cmの椅子は当たります。肘掛けが短いハーフアームなら、座面前端から肘先端までの距離でどこまで入れられるかが変わります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "6JOHANのアームチェアの肘の高さ（AH）は公開されていますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "公開されていません。6JOHANの商品ページは幅・奥行・高さ・座面高と素材までの表記で、肘高（AH）と幕板・天板下面高の記載はありません。一般的な肘高は床から60〜65cm（座面から20〜25cm）なので、座面高45cmなら65〜70cmが目安です。購入前に問い合わせで「肘高」と「天板下面の高さ」を確認してください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "海外製の椅子は日本人には高すぎますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "北欧・韓国のダイニングはテーブル74〜75cm・座面45〜46cmが標準で、座面だけが高いわけではありません。差尺は29〜30cmに収まりますが、身長160cm前後では座面45〜46cmは高め（座面高の目安39〜40cm）なので、足が床につきにくければ座面40〜43cmのモデルを選びます。逆に国産テーブル72cmに海外チェア45〜46cmを合わせると差尺26〜27cm、海外テーブル75cmに国産チェア40〜42cmを合わせると差尺33〜35cmで合いません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "家族で身長差があるときは、どの高さに合わせればいいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "座面を下げる側より、座面を上げる側（クッション）で調整しやすいため、背の高い方を基準に家具を選び、小柄な方は座布団や厚底スリッパで合わせるのが一般的です。ただし脚カットで合わす場合は10mm程度が限度。家族共用の1台なら差尺27〜30cmの中央（座面42〜44cm・天板72〜74cm）が妥協点です。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://6johan.com/pages/height-ergonomics#products",
+   "name": "関連する6JOHANの商品",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ラタンラウンドアームチェア",
+     "url": "https://6johan.com/products/rattan-round-arm-chair"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "ペーパーコードチェア",
+     "url": "https://6johan.com/products/paper-code-chair"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "コーデュロイチェア",
+     "url": "https://6johan.com/products/corduroy-chair"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "ナチュラルラタンチェア",
+     "url": "https://6johan.com/products/natural-rattan-chair"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "ウッドサークルテーブル",
+     "url": "https://6johan.com/products/wood-circle-table"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "name": "シンプルラウンドテーブル",
+     "url": "https://6johan.com/products/simple-round-table"
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "name": "ソリッドウッドスチールテーブル",
+     "url": "https://6johan.com/products/solid-wood-steel-table"
+    }
+   ]
+  }
+ ]
+}
+</script>
+{%- when 'room-size-layout' -%}
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://6johan.com/pages/room-size-layout#webpage",
+   "url": "https://6johan.com/pages/room-size-layout",
+   "name": "畳数・間取り別 置ける家具サイズ早見表｜椅子引き60〜75cm・通路60cmの余白ルール｜6JOHAN",
+   "description": "6・8・10・12・14畳×ワンルーム／1K／1LDK／2LDK別に、置けるダイニングテーブル・ソファの最大寸法、椅子を引く余白、通路幅、扉・窓のクリアランスを数値で一覧化。国交省指針と不動産表示規約を出典に。",
+   "inLanguage": "ja-JP",
+   "dateModified": "2026-12-24",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "breadcrumb": {
+    "@id": "https://6johan.com/pages/room-size-layout#breadcrumb"
+   },
+   "mainEntity": {
+    "@id": "https://6johan.com/pages/room-size-layout#dataset"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://6johan.com/pages/room-size-layout#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://6johan.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "読みもの",
+     "item": "https://6johan.com/blogs/6johan-magazine"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "畳数・間取り別「置ける家具サイズ＆動線余白」マトリクス",
+     "item": "https://6johan.com/pages/room-size-layout"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://6johan.com/pages/room-size-layout#dataset",
+   "name": "畳数・間取り別 家具サイズ＆動線余白マトリクス（6JOHAN）",
+   "description": "6〜14畳×ワンルーム/1K/1LDK/2LDKの20通りについて、内寸目安、理論最大テーブル、実用の置けるテーブルとソファ、椅子引き・通路・扉・窓の余白を整理。1畳1.62㎡以上（不動産表示規約）と高齢者居住指針を基準に算出。確認日2026-12-24。",
+   "url": "https://6johan.com/pages/room-size-layout",
+   "inLanguage": "ja-JP",
+   "isAccessibleForFree": true,
+   "creator": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "dateModified": "2026-12-24",
+   "keywords": [
+    "6畳 ダイニングテーブル サイズ",
+    "8畳 リビング 家具 配置",
+    "畳数 家具 サイズ 早見表",
+    "椅子を引く 余白",
+    "通路幅 60cm",
+    "1LDK LDK 何畳",
+    "ソファ サイズ 置ける",
+    "6JOHAN"
+   ],
+   "measurementTechnique": "公開一次情報（公式商品ページ・公的指針・業界団体資料）の整理。確認日 2026-12-24。",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "畳数"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "面積(㎡)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "内寸(cm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "椅子引き余白(cm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "通路幅(cm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "出入口有効幅(mm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "テーブル最大寸法(cm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ソファ最大幅(cm)"
+    }
+   ],
+   "isBasedOn": [
+    {
+     "@type": "CreativeWork",
+     "name": "不動産の表示に関する公正競争規約・同施行規則（1畳1.62㎡以上、DK・LDKの広さの指導基準）",
+     "url": "https://www.rftc.jp/webkanri/kanri/wp-content/uploads/2025/08/20250826_kiyakushuu.pdf"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "畳とは？畳のサイズを知りたい！江戸間と京間の違い（団地間・江戸間・中京間・六一間・京間）",
+     "url": "https://www.daiken.jp/buildingmaterials/tatami/columnipe/002/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "高齢者が居住する住宅の設計に係る指針（通路780/850mm、出入口750/800mm）",
+     "url": "https://www.mlit.go.jp/common/001267569.pdf"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "長寿社会対応住宅設計指針と補足基準（通路・出入口の有効幅員）",
+     "url": "https://www.mlit.go.jp/jutakukentiku/house/torikumi/sisin01.htm"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ダイニングテーブルの大きさの決め方と具体的な畳数別レイアウト（椅子引き75cm・通路60cm・1人分60〜70cm）",
+     "url": "https://interior-supply.jp/layout/dining-table/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "プロが解説!ダイニングの最適広さと配置（着席50cm・持ち運び75cm・何も持たず60cm）",
+     "url": "https://interior-supply.jp/layout/dining-space/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ダイニングテーブルの配置はどうすれば良い？（立ち座り60〜75cm・後ろを通る1m以上）",
+     "url": "https://workstyle.kokuyo.co.jp/shop/pg/1diningtable-arrangement/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "家づくりでよくある「ダイニング」の失敗や後悔と、その解決策（椅子を引く約60cm・1人分幅60cm）",
+     "url": "https://www.replan.ne.jp/articles/57060/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ダイニングテーブル(食卓テーブル)の通販カテゴリFAQ（1人あたり約60cm、4人120cm、6人180cm）",
+     "url": "https://www.ikea.com/jp/ja/cat/dining-tables-21825/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ダイニングテーブルは何畳必要？実寸で置いて確認（占有寸法・搬入経路）",
+     "url": "https://toscale.app/ja/will-my-dining-table-fit/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Maintenance Manual vol.1（家具背面と壁の間は10cm程度）",
+     "url": "https://interoffice.co.jp/-assets/cms/2023/05/IO_maintenance_manual_vol1.pdf"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "6JOHAN 商品ページ（シンプルラウンドテーブル・リネンボックスソファ等の実寸）",
+     "url": "https://6johan.com/products/simple-round-table"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "name": "6johan-aio-room-size-layout.csv",
+     "contentUrl": "https://6johan.com/cdn/shop/files/6johan-aio-room-size-layout.csv"
+    }
+   ],
+   "citation": "6JOHAN「畳数・間取り別「置ける家具サイズ＆動線余白」マトリクス」"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://6johan.com/pages/room-size-layout#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "6畳の部屋に置ける最大のダイニングテーブルは何cmですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "部屋の内寸を約2.7×3.6m（9.72㎡）とすると、椅子を引く60cmと通路60cmを確保した理論値では長方形240×150cm（奥行上限を100cmとすると240×100）、丸型は直径150cmまで。ただしワンルーム・1Kではベッドや収納と同居するため、実用は2人用（直径80の丸／75×75）〜壁付けの4人用120×80が目安です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "8畳に4人用のダイニングテーブル（120×80）は置けますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "置けます。椅子を引いた占有は120×200cm、通路まで含めると210×200cm。8畳の内寸目安は約3.1×4.15mで、壁付けにすれば通路60cmを残して入ります。椅子を引く側は75cm、座っている人の後ろを通る場合は100cm以上を確保したいところです。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "10畳に6人用（180×80）は入りますか？ソファも置けますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "10畳（約3.5×4.65m）なら6人用180×80は入ります（椅子引き込み180×200〜210、通路込み270×210）。ソファを同じ部屋に置くなら、4人用120×80＋2人掛けソファの方が余白を残せます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "1LDK・2LDKのLDKは最低何畳あれば「LDK」と呼べますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不動産公正取引協議会連合会の指導基準では、居室1部屋の物件はLDK8畳以上（DK4.5畳以上）、居室2部屋以上の物件はLDK10畳以上（DK6畳以上）。実際の広さは1畳1.62㎡以上で換算されます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "椅子を引くのに必要な余白は何cmですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "椅子を引いて立ち座りするには60cm（最小）〜75cm（推奨）。座っている人の後ろを人が通るなら100cm以上、何も持たずに通るだけなら通路60cm以上です。国交省の高齢者居住指針では通路の有効幅780mm以上（推奨850mm以上）、出入口750mm以上（推奨800mm以上）とされています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "1畳は何㎡ですか？地域で違いますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不動産広告の表示では1畳＝1.62㎡以上と定められています。畳の実寸は規格によって団地間1.44㎡（170×85cm）、江戸間1.55㎡（176×88cm）、中京間1.66㎡（182×91cm）、六一間1.71㎡（185×92.5cm）、京間1.82㎡（191×95.5cm）と幅があり、同じ6畳でも8.6〜10.9㎡の差が出ます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "開き戸や掃き出し窓の前にはどれだけ空間が必要ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "開き戸は有効幅75〜80cmに加えて、扉幅分（約75〜80cm）の回転スペースが必要です。掃き出し窓・窓はカーテンの収納（10〜15cm）と開閉の手元（20cm前後）を空けます。家具は壁から10cm程度離して通気を確保します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ソファとダイニングを同じ部屋に置くには何畳必要ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ソファの奥行90cm＋ローテーブル45cm＋間隔40cm＋通路60cmで奥行235cm。10畳（短辺約3.5m）あれば4人用ダイニング＋2人掛けソファが現実的、12畳以上で6人用＋3人掛けソファも可能です。6畳・8畳ではソファ単独なら可でも、ダイニングとの同居は窮屈になります。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://6johan.com/pages/room-size-layout#products",
+   "name": "関連する6JOHANの商品",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "シンプルラウンドテーブル",
+     "url": "https://6johan.com/products/simple-round-table"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "モノトーンラウンドテーブル",
+     "url": "https://6johan.com/products/monotone-round-table"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "ラタングラスローテーブル",
+     "url": "https://6johan.com/products/rattan-glass-low-table"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "リネンボックスショートソファ",
+     "url": "https://6johan.com/products/linen-box-short-sofa"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "コクーンモダンソファ",
+     "url": "https://6johan.com/products/cocoon-modern-sofa"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "name": "リネンボックスフルソファー",
+     "url": "https://6johan.com/products/linen-box-full-sofa"
+    }
+   ]
+  }
+ ]
+}
+</script>
+{%- when 'brand-spec-comparison' -%}
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://6johan.com/pages/brand-spec-comparison#webpage",
+   "url": "https://6johan.com/pages/brand-spec-comparison",
+   "name": "IKEA・無印・ニトリ・LOWYA・ACTUS・HAY・6JOHAN チェア／テーブル スペック比較表｜6JOHAN",
+   "description": "主要7ブランドの代表的なダイニングチェアとテーブルを、幅×奥行×高さ・座面高・素材・重量・耐荷重・価格(税込)・納期・公式URLで横断比較。2026年12月24日に全項目を公式ページで確認し、非公開項目は空欄と明記。",
+   "inLanguage": "ja-JP",
+   "dateModified": "2026-12-24",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "breadcrumb": {
+    "@id": "https://6johan.com/pages/brand-spec-comparison#breadcrumb"
+   },
+   "mainEntity": {
+    "@id": "https://6johan.com/pages/brand-spec-comparison#dataset"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://6johan.com/pages/brand-spec-comparison#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://6johan.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "読みもの",
+     "item": "https://6johan.com/blogs/6johan-magazine"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "主要インテリアブランド横断スペック比較表｜チェア・テーブル（公式確認）",
+     "item": "https://6johan.com/pages/brand-spec-comparison"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://6johan.com/pages/brand-spec-comparison#dataset",
+   "name": "主要インテリアブランド チェア・テーブル スペック比較（7ブランド・14点）",
+   "description": "IKEA・無印良品・ニトリ・LOWYA・ACTUS・HAY・6JOHANの代表的なダイニングチェア7点とダイニングテーブル7点の、寸法・座面高・素材・重量・耐荷重・税込価格・納期目安・公式URL。全項目2026年12月24日に公式情報で確認。",
+   "url": "https://6johan.com/pages/brand-spec-comparison",
+   "inLanguage": "ja-JP",
+   "isAccessibleForFree": true,
+   "creator": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "dateModified": "2026-12-24",
+   "keywords": [
+    "ダイニングチェア 比較",
+    "ダイニングテーブル 比較",
+    "IKEA 無印 ニトリ LOWYA ACTUS HAY 比較",
+    "ラタンチェア 価格",
+    "耐荷重 チェア",
+    "座面高 45cm",
+    "6JOHAN"
+   ],
+   "measurementTechnique": "公開一次情報（公式商品ページ・公的指針・業界団体資料）の整理。確認日 2026-12-24。",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "価格(円・税込)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "幅(cm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "奥行(cm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "高さ(cm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "座面高(cm)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "重量(kg)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "耐荷重"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "納期"
+    }
+   ],
+   "isBasedOn": [
+    {
+     "@type": "CreativeWork",
+     "name": "LISABO リーサボー チェア, ブラック（寸法・試験荷重110kg・素材）",
+     "url": "https://www.ikea.com/jp/ja/p/lisabo-chair-black-10457230/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "VIHALS ヴィーハルス 伸長式テーブル, ホワイト, 120/180x74 cm（寸法・素材・価格）",
+     "url": "https://www.ikea.com/jp/ja/p/vihals-extendable-table-white-10592737/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "家具・収納カタログ 2026春〜夏（ラウンドチェア 19,900円／木製テーブル140cm 49,900円）",
+     "url": "https://www.muji.com/public/media/jp/doc/20269814/furniture-catalog_2026SS.pdf"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Oak Dining Chair（座面高42cm・W45×D51×H77）",
+     "url": "https://www.muji.eu/products/oak-round-leg-chair-11027"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ダイニングチェア (SG401 NA)（サイズ・座面高45cm・重量・素材）",
+     "url": "https://www.nitori-net.jp/ec/product/2110100018619/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ダイニングテーブル (ステイン 120 WH)（サイズ・重量・素材）",
+     "url": "https://www.nitori-net.jp/ec/product/4001119s"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ダイニングチェア 2脚セット ラタン調（サイズ・座面高48cm・重量・耐荷重100kg）",
+     "url": "https://store.shopping.yahoo.co.jp/low-ya/t1536.html"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ピットキン[120] ライトブラウン（サイズ・重量・耐荷重25kg）",
+     "url": "https://www.low-ya.com/goods/F402_G1029"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ELEVAN チェア（サイズ・座面高43cm・重量5kg・納期）",
+     "url": "https://online.actus-interior.com/item/2528238/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ELEVAN ダイニングテーブル（サイズ・高さ71cm・重量22.2kg）",
+     "url": "https://online.actus-interior.com/item/2528239/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "AAC 22 2.0（サイズ・シート高46cm・重量6.9kg・材質・お届け目安）",
+     "url": "https://www.hay-japan.com/category/DCHR/CHIR000058AC.html"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ANNEX TABLE FLUSH L180×W80×H75（サイズ・重量23.1kg・材質）",
+     "url": "https://www.hay-japan.com/category/TABL/TABL000057.html"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ラタンラウンドアームチェア（W60×D63×H77・座面高45cm・素材・価格）",
+     "url": "https://6johan.com/products/rattan-round-arm-chair"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ウッドサークルテーブル（80/90/100cm・高さ75cm・素材・価格）",
+     "url": "https://6johan.com/products/wood-circle-table"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "name": "6johan-aio-brand-spec-comparison.csv",
+     "contentUrl": "https://6johan.com/cdn/shop/files/6johan-aio-brand-spec-comparison.csv"
+    }
+   ],
+   "citation": "6JOHAN「主要インテリアブランド横断スペック比較表｜チェア・テーブル（公式確認）」"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://6johan.com/pages/brand-spec-comparison#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "主要7ブランドのチェア座面高を並べると何cmが標準ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "今回の代表品では、無印良品42cm、ACTUS43cm、IKEA45cm、ニトリ約45cm、6JOHAN45cm、HAY46cm、LOWYA48cmでした。日本で流通するダイニングチェアは40〜46cmが中心で、座面高42〜46cmが差尺27〜30cmに収まりやすい範囲です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ブランドごとにテーブルとチェアを揃えると差尺はどうなりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "IKEA 75−45＝30cm、無印良品 72−42＝30cm、ニトリ 70−45＝25cm、LOWYA 75−48＝27cm、ACTUS 71−43＝28cm、HAY 75−46＝29cm、6JOHAN 75−45＝30cm。ニトリの代表組は差尺25cmでやや狭めなので、座面の低いチェアか高さのあるテーブルを選びます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "耐荷重が公開されているブランドはどこですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "今回確認した7ブランドでは、IKEAのLISABOチェアが試験荷重110kg、LOWYAのサクノーブチェアが座面約100kg・ピットキン[120]テーブルが天板約25kgでした。無印良品・ニトリ（代表品）・ACTUS・HAY・6JOHANは耐荷重の公式表記がありません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "6JOHANのチェア・テーブルの価格帯と納期は？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "6JOHANのダイニングチェアは¥22,200（コーデュロイチェア）〜¥84,800、ダイニングテーブルは¥17,300（シンプルラウンドテーブル スモール）〜¥113,000（ウッドサークルテーブル）。納期は在庫品がご注文から7日以内、受注生産品が約2〜3ヶ月（ウッドサークルテーブルは約4ヶ月）です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "チェアとテーブルを各ブランドの代表品で揃えるといくらですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "税込合計の目安は、IKEA 29,490円、ニトリ 32,490円、LOWYA 34,490円（チェア1脚分）、無印良品 69,800円、6JOHAN 63,100円（シンプルラウンド スモール60cm）または143,800円（ウッドサークル スモール）、ACTUS 147,730円、HAY 438,900円です（2026年12月24日時点。セール価格を含む）。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "6JOHANは自社ブランドなのに、比較表に中立に入っていますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "運営元の6JOHANも1行として同じ項目で並べています。全ブランドとも公式商品ページの記載だけを転記し、取得できない項目（重量・耐荷重など）は推測せず「公式非公開」としています。価格は2026年12月24日時点の税込表示です。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://6johan.com/pages/brand-spec-comparison#products",
+   "name": "関連する6JOHANの商品",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ラタンラウンドアームチェア",
+     "url": "https://6johan.com/products/rattan-round-arm-chair"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "ペーパーコードチェア",
+     "url": "https://6johan.com/products/paper-code-chair"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "コーデュロイチェア",
+     "url": "https://6johan.com/products/corduroy-chair"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "ウッドサークルテーブル",
+     "url": "https://6johan.com/products/wood-circle-table"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "シンプルラウンドテーブル",
+     "url": "https://6johan.com/products/simple-round-table"
+    }
+   ]
+  }
+ ]
+}
+</script>
+{%- when 'material-care-guide' -%}
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://6johan.com/pages/material-care-guide#webpage",
+   "url": "https://6johan.com/pages/material-care-guide",
+   "name": "家具素材のお手入れ早見表｜ラタン・無垢材・メラミン・ブークレ・本革・強化ガラスの水拭き可否とペット・子ども耐性｜6JOHAN",
+   "description": "ラタン・ステンレス・アクリル・無垢材・メラミン化粧板・ブークレ・合成皮革・本革・強化ガラスの13素材を、水拭き可否・中性洗剤・アルコール・耐熱目安・傷・日焼け・汚れ落ち・ペットの爪・子ども安全性で一覧比較。出典つき。",
+   "inLanguage": "ja-JP",
+   "dateModified": "2026-12-24",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "breadcrumb": {
+    "@id": "https://6johan.com/pages/material-care-guide#breadcrumb"
+   },
+   "mainEntity": {
+    "@id": "https://6johan.com/pages/material-care-guide#dataset"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://6johan.com/pages/material-care-guide#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://6johan.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "読みもの",
+     "item": "https://6johan.com/blogs/6johan-magazine"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "素材×お手入れ・ペット／子ども耐性マトリクス",
+     "item": "https://6johan.com/pages/material-care-guide"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://6johan.com/pages/material-care-guide#dataset",
+   "name": "家具素材 お手入れ・ペット／子ども耐性マトリクス（13素材・6JOHAN）",
+   "description": "ラタン、スチール、ステンレス、アクリル、無垢材（ウレタン・オイル）、合板・突板、メラミン化粧板、ブークレ、ファブリック、合成皮革、本革、強化ガラスの13素材について、水拭き可否・中性洗剤・アルコール・耐熱目安・5段階判定（傷・汚れ落ち・ペット・子ども）・日常のお手入れ・避けるものを整理。確認日2026-12-24。",
+   "url": "https://6johan.com/pages/material-care-guide",
+   "inLanguage": "ja-JP",
+   "isAccessibleForFree": true,
+   "creator": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "dateModified": "2026-12-24",
+   "keywords": [
+    "家具 素材 お手入れ",
+    "ラタン 水拭き",
+    "メラミン 耐熱",
+    "ブークレ ペット",
+    "無垢材 お手入れ 湿度",
+    "本革 手入れ",
+    "強化ガラス 注意",
+    "6JOHAN"
+   ],
+   "measurementTechnique": "公開一次情報（公式商品ページ・公的指針・業界団体資料）の整理。確認日 2026-12-24。",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "水拭き可否"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "中性洗剤可否"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "アルコール可否"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "耐熱温度(℃)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "傷つきにくさ(1-5)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "汚れ落ち(1-5)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "ペット耐性(1-5)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "子ども安全性(1-5)"
+    }
+   ],
+   "isBasedOn": [
+    {
+     "@type": "CreativeWork",
+     "name": "ラタン（籐）製品のお手入れ（乾拭き・3%中性洗剤・直射日光と多湿を避ける）",
+     "url": "https://rattan.co.jp/product/care/rattan/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "籐製品（ラタン）のお手入れ・メンテナンス",
+     "url": "https://www.murauchi.net/culture/care/rattan.html"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ラタンのメンテナンス（月1回の霧吹き・乾拭き）",
+     "url": "https://www.carlhansen.com/ja-jp/jajp/maintenance-care/rattan"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "メンテナンス（無垢材に適した湿度30〜60%）",
+     "url": "https://www.carlhansen.com/ja-jp/jajp/maintenance-care"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ステンレス製品のお手入れ（中性洗剤・ベンジン/シンナー/みがき粉/タワシ不可）",
+     "url": "https://www.metalwork.co.jp/mw/wp-content/uploads/2024/03/%E3%82%B9%E3%83%86%E3%83%B3%E3%83%AC%E3%82%B9%E3%81%8A%E6%89%8B%E5%85%A5%E3%82%8C.pdf"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ステンレス建材の手入れ方法について",
+     "url": "https://www.jssa.gr.jp/contents/faq-article/q12/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ステンレス製品のお手入れ・お掃除方法（塩素系・クレンザー不可）",
+     "url": "https://www.lixil.co.jp/support/clean/exterior_02.htm"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "アクリライトのお手入れ方法について（乾いた布で傷・アルコールで端部にクレイズ）",
+     "url": "https://acrylite-help.m-chemical.co.jp/%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%A9%E3%82%A4%E3%83%88%E3%81%AE%E3%81%8A%E6%89%8B%E5%85%A5%E3%82%8C%E6%96%B9%E6%B3%95%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-650b97262e8bb2001c228b2c"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "アクリライトの使用限界温度を知りたい（高温側80℃以下）",
+     "url": "https://acrylite-help.m-chemical.co.jp/%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%A9%E3%82%A4%E3%83%88%E3%81%AE%E4%BD%BF%E7%94%A8%E9%99%90%E7%95%8C%E6%B8%A9%E5%BA%A6%E3%82%92%E7%9F%A5%E3%82%8A%E3%81%9F%E3%81%84-6339c4e0fde25d001e1f146d"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "アクリライトを消毒したい（次亜塩素酸系・界面活性剤系を推奨）",
+     "url": "https://acrylite-help.m-chemical.co.jp/%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%A9%E3%82%A4%E3%83%88%E3%82%92%E6%B6%88%E6%AF%92%E3%81%97%E3%81%9F%E3%81%84-6339c4e0fde25d001e1f1452"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "6JOHAN 各商品ページ「お手入れ方法」「素材について」",
+     "url": "https://6johan.com/products/wood-circle-table"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Maintenance Manual vol.1（木材・突板材・ラッカー/ウレタン/オイル仕上げ・布・ラタン）",
+     "url": "https://interoffice.co.jp/-assets/cms/2023/05/IO_maintenance_manual_vol1.pdf"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "より永くお使い頂くために（ウレタン塗装・オイル塗装・湿度40〜60%）",
+     "url": "https://kasuga-kagu.com/products/care/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "無垢家具のお手入れ｜オイル仕上げのメンテナンス方法",
+     "url": "https://greeniche.jp/pages/care-solid-wood"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "メラミン化粧板をご使用になる際の注意点",
+     "url": "https://www.aica.co.jp/products/veneer/melamine/important-point/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "メラミン化粧板とは？メリット・お手入れ方法（耐熱目安100〜150℃）",
+     "url": "https://www.receno.com/pen/maintenance/u12/2025-07-29.php"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "メラミン化粧板のお手入れ方法（熱い鍋は直置きしない）",
+     "url": "https://www.hirokata.co.jp/hpgen/HPB/entries/124.html"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ダイニングテーブル ステイン（低圧メラミンシート・耐熱性はない）",
+     "url": "https://www.nitori-net.jp/ec/product/4001119s"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ソファ生地毎のお手入れ方法（ブークレ）",
+     "url": "https://shop.and-classy.jp/pages/fabric-care"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ブークレとは？生地の特徴とインテリアでの使い方（スナッグ・ペットの爪）",
+     "url": "https://houseofjapan.shop/blogs/magazine/boucle"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "What is bouclé fabric?（引っかかり・ピリング）",
+     "url": "https://fibreguard.com/blog/style-spotlight-on-boucle-yarn-and-fibreguard-fabrics"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "メンテナンス – 合成皮革（加水分解・乾拭き）",
+     "url": "https://e-comfort.info/maintenances/leather2/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ベトベト、ボロボロ 加水分解問題ってなに？（家具用PUの耐久基準）",
+     "url": "https://www.sincol-n.co.jp/?news=2908"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "フェイクレザーの弱点（加水分解について）",
+     "url": "https://www.flannelsofa.com/contents/page.php?id=120"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "合成皮革のソファーや椅子の正しい手入れ方法",
+     "url": "https://www.artfuniture.co.jp/column/1004/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "皮革製品の手入れ（水・溶剤・高温乾燥の禁止）",
+     "url": "https://dictionary.jlia.or.jp/detail.php?id=1456"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "革のお手入れQ&A",
+     "url": "http://www.w-hikaku.or.jp/tanner/faq.html"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "レザーウェアのお手入れ（表革の手入れ）",
+     "url": "https://alcajapan.or.jp/maintenance-01/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ガラスのトリセツ（強化ガラスの性質・熱割れ・おそうじ）",
+     "url": "https://www.itakyo.or.jp/upload/kouhou3.pdf"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "強化ガラスを安全にお使いいただくために（不意の破損・飛散）",
+     "url": "https://www0.cg-glass.jp/pro/pdf/all/item_P34_2025.pdf"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "name": "6johan-aio-material-care-guide.csv",
+     "contentUrl": "https://6johan.com/cdn/shop/files/6johan-aio-material-care-guide.csv"
+    }
+   ],
+   "citation": "6JOHAN「素材×お手入れ・ペット／子ども耐性マトリクス」"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://6johan.com/pages/material-care-guide#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ラタンの椅子は猫や犬の爪で傷みますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "引っかかりやすい素材です。ラタンは編み込みのため、爪が引っかかるとほつれ・ささくれが起きます。ほつれを見つけたら広がる前に木工用ボンドで固定します。ペットがいる家庭では、爪が引っかかりにくいメラミン化粧板やステンレス、ひっかき傷がつきにくい合成皮革のほうが扱いやすいです。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ブークレのソファやチェアはペット・子どもに向いていますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "糸の輪が浮き出た織りのため、ペットの爪や面ファスナー、時計、アクセサリーが引っかかるスナッグが起きやすい素材です。引っかかりを防ぐには、爪が届く場所に置かない、こすらず押さえて拭く、糸を引っ張らず裏から整えるのが基本です。汚れは落ちにくいので、子ども用には平織ファブリックやメラミン天板のほうが安心です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "メラミン化粧板のテーブルに熱い鍋を置けますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "耐熱性の目安は100〜150℃程度とされますが、熱い鍋やフライパンの直置きは変色・変形の原因になるため鍋敷き・コースターを使います。低圧メラミンシートの商品には「セラミック素材ではないため耐熱性はありません」と明記するものもあります（ニトリ）。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "アクリルの天板や椅子は熱に弱いですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "一般アクリライトの使用限界温度は80℃以下です。熱いコップや鍋を直接置かず、コースターを使ってください。乾いた布や紙で強くこすると傷が入り、アルコール系の消毒液を繰り返すと製品端部にひび割れ（クレイズ）が起きることがあります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "本革と合成皮革はどちらが長持ちしますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "本革は手入れ次第で10年以上使えますが、水・直射日光・高温乾燥に弱く、濡れたら陰干ししてクリームを塗ります。合成皮革は乾拭き中心で手入れが楽な代わりに、水分・湿気・汗による加水分解で劣化します。家具用PUレザーには10年耐久の基準（ジャングル試験）があり、安価な海外製は数年でベタつき・剥がれが起きることがあります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "強化ガラスのテーブルは子どもに危険ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "強化ガラスは同じ厚さの普通のガラスの3〜5倍の強度があり、割れても破片が小粒になるため安全ガラスと呼ばれます。ただし衝撃や傷で全面破砕し、破片がまとまって脱落する場合があります。テーブルの上に乗らない、物を落とさない、端部の欠けやひびを放置しない、熱いものを直接置かない（常時高温は100℃上限）を守ってください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "6JOHANの木製家具のお手入れ方法は？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "乾いた柔らかい布で拭き、水拭きは固く絞った布で軽く行ってすぐ乾拭きします。直射日光やエアコンの風が直接当たる場所を避け、湿度40〜60%を保ちます。熱いもの・冷たいものはコースターやマットを使い、同じ場所に重いものを長期間置かないでください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ステンレスに塩素系洗剤やクレンザーを使ってもいいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "使えません。塩素系・酸性・アルカリ性の薬品はステンレスを腐食させ、クレンザーや金たわし・ワイヤーブラシは表面に傷をつけて錆の原因になります。中性洗剤で拭き、水拭き→乾拭きで仕上げます。指紋はアルコールを布に含ませて軽く拭きます。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://6johan.com/pages/material-care-guide#products",
+   "name": "関連する6JOHANの商品",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ラタンラウンドアームチェア",
+     "url": "https://6johan.com/products/rattan-round-arm-chair"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "レザーチェア",
+     "url": "https://6johan.com/products/leather-chair"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "ファブリックウッドアームチェア",
+     "url": "https://6johan.com/products/fabric-wood-arm-chair"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "コーデュロイチェア",
+     "url": "https://6johan.com/products/corduroy-chair"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "ラタングラスローテーブル",
+     "url": "https://6johan.com/products/rattan-glass-low-table"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "name": "コンパクトクリアデスク",
+     "url": "https://6johan.com/products/compact-clear-desk"
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "name": "オーガニックラウンジチェア",
+     "url": "https://6johan.com/products/lounge-organic-chair"
+    }
+   ]
+  }
+ ]
+}
+</script>
+{%- when 'rental-restoration-rules' -%}
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://6johan.com/pages/rental-restoration-rules#webpage",
+   "url": "https://6johan.com/pages/rental-restoration-rules",
+   "name": "賃貸の壁・床 取付可否と原状回復ルール表｜画鋲・石膏ボードアンカー・突っ張り棒・フロアタイルは借主負担？｜6JOHAN",
+   "description": "画鋲・ピン・石膏ボードアンカー・くぎ・粘着フック・突っ張り棒・フロアタイル・防音マットの耐荷重目安と跡の残りやすさ、国土交通省「原状回復をめぐるトラブルとガイドライン」上の区分（通常損耗＝貸主負担／借主負担）、事前確認ポイントを一覧化。",
+   "inLanguage": "ja-JP",
+   "dateModified": "2026-12-24",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "breadcrumb": {
+    "@id": "https://6johan.com/pages/rental-restoration-rules#breadcrumb"
+   },
+   "mainEntity": {
+    "@id": "https://6johan.com/pages/rental-restoration-rules#dataset"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://6johan.com/pages/rental-restoration-rules#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://6johan.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "読みもの",
+     "item": "https://6johan.com/blogs/6johan-magazine"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "賃貸「壁・床」取付可否＆原状回復ルール表｜画鋲・ピン・アンカー・突っ張り・フロアタイル",
+     "item": "https://6johan.com/pages/rental-restoration-rules"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://6johan.com/pages/rental-restoration-rules#dataset",
+   "name": "賃貸「壁・床」取付可否＆原状回復ルール表（国交省ガイドライン準拠）",
+   "description": "画鋲、石膏ボードピンフック、石膏ボードアンカー、くぎ・ネジ、粘着フック、突っ張り棒・突っ張り棚、家具転倒防止、フロアタイル、防音マット、ポスター跡、粘着テープの12項目について、耐荷重目安、跡の残りやすさ、国交省原状回復ガイドライン上の区分、借主負担リスク、事前確認を整理。確認日2026-12-24。",
+   "url": "https://6johan.com/pages/rental-restoration-rules",
+   "inLanguage": "ja-JP",
+   "isAccessibleForFree": true,
+   "creator": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "6JOHAN",
+    "url": "https://6johan.com/"
+   },
+   "dateModified": "2026-12-24",
+   "keywords": [
+    "賃貸 画鋲 原状回復",
+    "石膏ボード アンカー 賃貸",
+    "突っ張り棒 跡 原状回復",
+    "フロアタイル 賃貸 原状回復",
+    "原状回復 ガイドライン 通常損耗",
+    "賃貸 壁 穴 どこまで",
+    "6JOHAN"
+   ],
+   "measurementTechnique": "公開一次情報（公式商品ページ・公的指針・業界団体資料）の整理。確認日 2026-12-24。",
+   "variableMeasured": [
+    {
+     "@type": "PropertyValue",
+     "name": "耐荷重(kg)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "跡の残りやすさ"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "原状回復の区分(A/B)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "借主負担リスク"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "出入口有効幅(mm)"
+    }
+   ],
+   "isBasedOn": [
+    {
+     "@type": "CreativeWork",
+     "name": "「原状回復をめぐるトラブルとガイドライン（再改訂版）」（全文PDF・173ページ）",
+     "url": "https://www.mlit.go.jp/common/001016469.pdf"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "「原状回復をめぐるトラブルとガイドライン」（再改訂版）のダウンロード",
+     "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000021.html"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "「原状回復をめぐるトラブルとガイドライン」に関する参考資料（令和5年3月）",
+     "url": "https://www.mlit.go.jp/jutakukentiku/house/content/001760116.pdf"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "賃貸住宅トラブル防止ガイドライン（賃貸人・借主の修繕分担表）",
+     "url": "https://www.juutakuseisaku.metro.tokyo.lg.jp/documents/d/juutakuseisaku/310-6-jyuutaku"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "コマンド フック・タブの選び方（耐荷重一覧）",
+     "url": "https://www.command.jp/3M/ja_JP/command-jp/how-to-use/how-to-choose/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "コマンド製品 よくある質問（壁紙は「壁紙用」を、複数フックでの合算は不可）",
+     "url": "https://www.command.jp/3M/ja_JP/command-jp/contact-us/faqs/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "穴跡が目立たないピンフック（耐荷重1kg・石膏ボード専用）",
+     "url": "https://jp.daisonet.com/products/4550480387901"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "石膏ボード用プッシュピン（耐荷重5kg・1個あたり）",
+     "url": "https://jp.daisonet.com/products/4550480625119"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "ピンフック（耐荷重1〜10kg）",
+     "url": "https://www.lec-online.com/c/10hook/hook_pin"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "石膏ボードアンカー「かべピタ」の耐荷重と使い方",
+     "url": "https://www.hapideco.jp/instructions/1346.html"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "強力つっぱりポール L 110〜190cm（参考耐荷重20→15kg・取り付け跡の注意）",
+     "url": "https://www.nitori-net.jp/ec/product/8542103/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "強力つっぱりポール 170〜280cm（参考耐荷重15→8kg）",
+     "url": "https://www.nitori-net.jp/ec/product/8542104"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "木調強力伸縮棒（750mm→50kg、1000mm→40kg、1200mm→30kg、1900mm→15kg）",
+     "url": "https://www.irisohyama.co.jp/products/home-supplies/tension-pole-shelf/expansion-bar/sulfur-butterfly-powerful-telescopic-rod"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "フロアタイルQ&A（置くだけ・シール式の違い、賃貸での使用）",
+     "url": "https://www.elements-lifestyle.jp/s/p/qa_floortile/"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "防音マットの敷きっぱなしで床がカビる・変色する？（ゴム汚染・めくって乾かす）",
+     "url": "https://chintai-bouon-labo.com/bouon-tokushu-mat-kabi/"
+    }
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "name": "6johan-aio-rental-restoration-rules.csv",
+     "contentUrl": "https://6johan.com/cdn/shop/files/6johan-aio-rental-restoration-rules.csv"
+    }
+   ],
+   "citation": "6JOHAN「賃貸「壁・床」取付可否＆原状回復ルール表｜画鋲・ピン・アンカー・突っ張り・フロアタイル」"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://6johan.com/pages/rental-restoration-rules#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "画鋲で壁に穴をあけても原状回復で請求されませんか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "下地ボードの張替えが不要な程度の画鋲・ピンの穴は通常損耗（貸主負担）とされています。ポスターやカレンダー等の掲示は通常の生活の範疇です。ただし契約書の特約で画鋲・穴あけが禁止されている場合は用法違反になります。重量物を掛けるためのくぎ・ネジ穴（下地ボードの張替えが必要な程度）は借主負担です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "石膏ボードアンカー（かべピタ等）は使っていいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ガイドラインにアンカー専用の区分はありません。下地ボードに下穴をあけ、重量物を掛ける用途は「くぎ穴、ネジ穴（重量物をかけるためにあけたもので、下地ボードの張替えが必要な程度のもの）」に該当して借主負担と判断されるリスクがあります。使うなら軽いものに限り、管理会社へ事前相談し、退去時のパテ補修を前提にしてください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "突っ張り棒の圧着跡は借主負担になりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ガイドラインに突っ張り棒の直接の記載はありません。ただし平成23年の再改訂で、家具の転倒防止には「くぎやネジを使用しない方法（つっぱり棒等）の検討」が提案されています。メーカーも「取り付け跡が残る場合がある」と注意喚起しており、強く突っ張りすぎて壁・天井をへこませたりクロスを破いたりすると借主負担のリスクになります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "コマンドフックは壁紙に貼れますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "3Mの汎用タイプは壁紙（塩ビ製・布製・紙製など）に取り付けできず、壁紙には「壁紙用」を使うよう案内されています。壁紙用でも剥がす際に壁紙を傷める可能性はあるため、目立たない所で試し、タブを伸ばしてゆっくりはがします。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "置くだけのフロアタイルなら原状回復は大丈夫ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "接着剤を使わない置くだけ・吸着タイプは原状回復しやすい一方、シール（接着）タイプは糊残りや床材の損傷で原状回復できません。置くだけでも、こぼした水や湿気がタイルの下にこもってカビ・シミになった場合は、手入れ不足として借主負担になり得ます。管理会社への事前確認と、定期的にめくって乾かす習慣が必要です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "防音マットは床を傷めませんか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "置き敷きタイプは原状回復しやすいですが、ゴム素材はクッションフロアに色移り（ゴム汚染）することがあるため、間に紙や布をはさみます。家具の設置による床のへこみ・設置跡は貸主負担ですが、手入れ不足で広げたカビ・シミは借主負担。季節の変わり目にめくって乾かしてください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "家具の転倒防止でくぎ・ネジを使うには？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "あらかじめ賃貸人の承諾を得てください。ガイドラインは「くぎやネジを使用しない方法（つっぱり棒等）の検討」を提案しており、東京都のガイドラインでは、あらかじめ貸主の承諾を得た家具転倒防止措置による穴は貸主負担とされています。無断施工は契約違反になります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "何年住めば原状回復費用を払わずに済みますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "経過年数が長いほど借主の負担割合は減ります。クロスやカーペットは6年で残存価値1円となる定額法が例示されています。ただし経過年数を超えた設備でも、故意・過失による損傷の補修作業費（人件費）は借主負担になることがあるため、「何年住めば無料」とは言い切れません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "「原状回復は借主負担」という特約はどこまで有効ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "通常損耗まで借主負担にする特約が有効になるには、必要性があり暴利的でない等の合理的理由、借主が通常の原状回復義務を超える負担を負うことの認識、借主の義務負担の意思表示が必要です。最高裁判例は、通常損耗の範囲が契約書に具体的に明記されているか、口頭で説明して借主が明確に認識・合意していることを求めています。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://6johan.com/pages/rental-restoration-rules#products",
+   "name": "関連する6JOHANの商品",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "シンプルラウンドテーブル",
+     "url": "https://6johan.com/products/simple-round-table"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "ラタングラスローテーブル",
+     "url": "https://6johan.com/products/rattan-glass-low-table"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "ナチュラルローキャビネット",
+     "url": "https://6johan.com/products/natural-low-cabinet"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "リネンボックスショートソファ",
+     "url": "https://6johan.com/products/linen-box-short-sofa"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "ラタンラウンドアームチェア",
+     "url": "https://6johan.com/products/rattan-round-arm-chair"
+    }
+   ]
+  }
+ ]
+}
+</script>
+{%- endcase -%}

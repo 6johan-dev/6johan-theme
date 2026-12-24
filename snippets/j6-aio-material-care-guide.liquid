@@ -1,0 +1,456 @@
+<style>
+.j6aio{--bg:#FAF9F7;--paper:#FFFFFF;--ink:#292724;--sub:#807C76;--line:#E8E5E0;--line-d:#D5D0C8;--accent:#6B5B4F;--ok:#4F6B4F;--warn:#9A6B3F;--ng:#A2504C;--wash:#F0EEE8;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic","Meiryo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:15px;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+.j6aio *{box-sizing:border-box}
+.j6aio__wrap{max-width:1120px;margin:0 auto;padding:32px 20px 56px}
+.j6aio__kick{font-size:11px;letter-spacing:.18em;color:var(--accent);margin:0 0 10px;font-weight:600}
+.j6aio h1{font-size:clamp(24px,4.2vw,36px);font-weight:600;line-height:1.35;letter-spacing:.02em;margin:0 0 12px}
+.j6aio__lead{font-size:15px;color:#45433D;margin:0 0 22px;max-width:760px}
+.j6aio__keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line-d);margin:0 0 8px}
+.j6aio__key{padding:14px 12px 14px 0}
+.j6aio__key + .j6aio__key{padding-left:14px;border-left:1px solid var(--line)}
+.j6aio__key b{display:block;font-size:clamp(22px,3.4vw,30px);font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:0}
+.j6aio__key span{display:block;font-size:12px;color:var(--sub);margin-top:4px}
+.j6aio h2{font-size:20px;font-weight:600;line-height:1.4;margin:48px 0 6px;padding-top:14px;border-top:1.5px solid var(--ink);letter-spacing:.02em}
+.j6aio__sub{font-size:13px;color:var(--sub);margin:0 0 14px}
+.j6aio h3{font-size:16px;font-weight:600;margin:26px 0 6px}
+.j6aio p{margin:0 0 12px}
+.j6aio__scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 10px}
+.j6aio table.fixed{table-layout:fixed}
+.j6aio table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55;font-variant-numeric:tabular-nums;background:var(--paper)}
+.j6aio th{background:var(--wash);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line-d);white-space:normal;vertical-align:bottom;font-size:12.5px;overflow-wrap:anywhere}
+.j6aio td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.j6aio tbody tr:last-child td{border-bottom:1px solid var(--line-d)}
+.j6aio td.num,.j6aio th.num{text-align:right}
+.j6aio td.c,.j6aio th.c{text-align:center}
+.j6aio tr.hl td{background:#fff;font-weight:600}
+.j6aio tr.em td{background:#F5EFE6}
+.j6aio th small,.j6aio td small{display:block;font-size:11px;color:var(--sub);font-weight:400;line-height:1.45;white-space:normal}
+.j6aio .m{display:inline-block;min-width:1.2em;text-align:center;font-weight:700}
+.j6aio .m-ok{color:var(--ok)}
+.j6aio .m-mid{color:var(--warn)}
+.j6aio .m-ng{color:var(--ng)}
+.j6aio .m-na{color:#B5B0A6;font-weight:400}
+.j6aio .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.j6aio .nw{white-space:nowrap}
+.j6aio .d-hi{background:#5E7A5E}.j6aio .d-mid{background:#C4956A}.j6aio .d-lo{background:#B85450}
+.j6aio__note{font-size:12px;color:var(--sub);margin:6px 0 0;line-height:1.65}
+.j6aio__formula{background:var(--paper);border-left:3px solid var(--accent);padding:12px 16px;font-size:14px;margin:0 0 12px}
+.j6aio__formula code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--wash);padding:2px 6px;border-radius:2px}
+.j6aio details{border-bottom:1px solid var(--line);padding:12px 0}
+.j6aio details summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none;position:relative;padding-right:24px}
+.j6aio details summary::-webkit-details-marker{display:none}
+.j6aio details summary::after{content:"+";position:absolute;right:2px;top:-1px;font-weight:400;font-size:18px;color:var(--accent)}
+.j6aio details[open] summary::after{content:"−"}
+.j6aio details p{font-size:14px;margin:8px 0 0;color:#3D3B36}
+.j6aio__src{font-size:12.5px;color:#55524C;padding-left:1.4em;margin:0}
+.j6aio__src li{margin:0 0 5px;line-height:1.6;word-break:break-all}
+.j6aio__src a,.j6aio a{color:var(--accent);text-underline-offset:2px}
+.j6aio__prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;border-top:1px solid var(--line-d);border-left:1px solid var(--line)}
+.j6aio__prod{display:block;padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--paper)}
+.j6aio__prod b{display:block;font-size:13.5px;font-weight:600;line-height:1.45}
+.j6aio__prod span{display:block;font-size:12px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
+.j6aio__prod:hover{background:#F3F0EA}
+.j6aio__meta{font-size:12px;color:var(--sub);margin-top:28px;padding-top:12px;border-top:1px solid var(--line);line-height:1.7}
+.j6aio__ul{font-size:14px;margin:0 0 12px;padding-left:1.3em}
+.j6aio__ul li{margin:0 0 4px}
+.j6aio__bar{display:inline-block;height:6px;background:var(--accent);vertical-align:middle;border-radius:1px}
+@media (max-width:640px){
+  .j6aio__wrap{padding:20px 14px 40px}
+  .j6aio__keys{grid-template-columns:1fr}
+  .j6aio__key{padding:10px 0}
+  .j6aio__key + .j6aio__key{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .j6aio table{font-size:12.5px}
+  .j6aio th,.j6aio td{padding:7px 8px}
+  .j6aio td.num,.j6aio td.c{white-space:normal}
+  .j6aio .nw{white-space:normal}
+  .j6aio table.fixed{min-width:760px}
+  .j6aio h2{margin-top:36px}
+}
+@media print{.j6aio{background:#fff}.j6aio__wrap{padding:0}}
+</style>
+<div class="j6aio">
+<div class="j6aio__wrap">
+<p class="j6aio__kick">6JOHAN インテリア寸法データ 04</p>
+<h1>素材×お手入れ・ペット／子ども耐性マトリクス</h1>
+<p class="j6aio__lead">「水拭きしていいの？」「猫の爪で傷む？」「熱い鍋を置いてもいい？」。家具を選ぶ前に気になる13素材の性質を、メーカー・業界団体の注意書きから1枚の表にまとめました。</p>
+<div class="j6aio__keys">
+<div class="j6aio__key"><b>13 素材</b><span>水拭き・耐熱・ペット・子どもまで比較</span></div>
+<div class="j6aio__key"><b>80℃以下</b><span>アクリルの使用限界温度</span></div>
+<div class="j6aio__key"><b>100–150℃</b><span>メラミン化粧板の耐熱目安（直置きは不可）</span></div>
+</div>
+<p class="j6aio__note">判定（傷・汚れ落ち・ペット・子ども）は出典の注意書きに基づく6JOHAN編集部の5段階目安です。同じ素材でも塗装・厚み・織りで変わります。</p>
+<h2 id="matrix">素材別 お手入れ・耐性マトリクス（13素材）</h2>
+<p class="j6aio__sub">○できる／△条件つき／×できない・避ける。5段階は右の凡例参照。</p>
+<div class="j6aio__formula"><b>5段階判定の意味（6JOHAN編集部）</b><br>傷つきにくさ：5＝硬く小傷がつきにくい ／ 1＝乾いた布でも傷がつく<br>汚れ落ち：5＝水拭きでほぼ落ちる ／ 1＝こすると風合いが戻らない<br>ペット耐性（犬・猫の爪）：5＝爪が引っかかりにくく傷が目立ちにくい ／ 1＝スナッグ・ひっかき傷が起きやすい<br>子ども安全性：5＝角の衝撃・食べこぼし・転倒に強い ／ 1＝破損時の危険が大きい<br>判定は右記の出典（メーカー・業界団体の注意書き）に基づく目安で、個々の商品の仕様・塗装で変わります。</div><div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:13%"><col style="width:8%"><col style="width:10%"><col style="width:11%"><col style="width:16%"><col style="width:9%"><col style="width:6%"><col style="width:9%"><col style="width:9%"><col style="width:9%"></colgroup>
+<thead><tr>
+<th class="">素材</th>
+<th class="c">水拭き</th>
+<th class="c">中性洗剤</th>
+<th class="c">アルコール</th>
+<th class="">耐熱目安</th>
+<th class="c">傷つきにくさ</th>
+<th class="">日焼け変色</th>
+<th class="c">汚れ落ち</th>
+<th class="c">ペット耐性</th>
+<th class="c">子ども安全性</th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><b>ラタン（天然籐）</b></td>
+<td class="c"><span class="m m-mid">△</span><small>固く絞った布で軽く→すぐ乾拭き</small></td>
+<td class="c"><span class="m m-ok">○</span><small>ぬるま湯で3%程度に薄める</small></td>
+<td class="c"><span class="m m-ng">×</span><small>変色・傷の原因</small></td>
+<td class="">火気・高温不可（暖房器具の風、直射日光を避ける）</td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+<td class="">弱い（乾燥でひび・色褪せ）</td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+<td class="c"><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">2/5</span></td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+</tr>
+<tr class="">
+<td class=""><b>スチール（粉体塗装）</b></td>
+<td class="c"><span class="m m-ok">○</span><small>水拭き→乾拭き</small></td>
+<td class="c"><span class="m m-ok">○</span><small>薄めた中性洗剤</small></td>
+<td class="c"><span class="m m-mid">△</span><small>ベンジン・シンナー等は塗膜を傷める</small></td>
+<td class="">高い（塗膜は高温を避ける）</td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+<td class="">色褪せすることがある</td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+</tr>
+<tr class="">
+<td class=""><b>ステンレス</b></td>
+<td class="c"><span class="m m-ok">○</span><small>水拭き→乾拭き</small></td>
+<td class="c"><span class="m m-ok">○</span><small>薄めた中性洗剤</small></td>
+<td class="c"><span class="m m-ok">○</span><small>指紋・マジックはアルコールで拭き取り可（エタノール以外の有機溶剤は不可）</small></td>
+<td class="">高い</td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+<td class="">変色しにくい</td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span style="font-size:12px;color:#807C76;margin-left:2px">5/5</span></td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+</tr>
+<tr class="">
+<td class=""><b>アクリル</b></td>
+<td class="c"><span class="m m-ok">○</span><small>柔らかい布で洗い落とす</small></td>
+<td class="c"><span class="m m-ok">○</span><small>界面活性剤系洗剤</small></td>
+<td class="c"><span class="m m-mid">△</span><small>端部（切断面）はクレイズ（ひび割れ）の原因。消毒は次亜塩素酸系・界面活性剤系を推奨</small></td>
+<td class="">80℃以下（一般アクリライトの使用限界温度）</td>
+<td class="c"><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">1/5</span></td>
+<td class="">劣化・黄変しやすい</td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+<td class="c"><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">1/5</span></td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+</tr>
+<tr class="">
+<td class=""><b>無垢材（ウレタン塗装）</b></td>
+<td class="c"><span class="m m-mid">△</span><small>固く絞った布→すぐ乾拭き</small></td>
+<td class="c"><span class="m m-ok">○</span><small>薄めた中性洗剤</small></td>
+<td class="c"><span class="m m-ng">×</span><small>塗膜の剥離・変色</small></td>
+<td class="">弱い（熱いもので白く変色）</td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+<td class="">変色する（日焼けは経年変化）</td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+<td class="c"><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">2/5</span></td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+</tr>
+<tr class="">
+<td class=""><b>無垢材（オイル仕上げ）</b></td>
+<td class="c"><span class="m m-mid">△</span><small>水濡れは輪ジミ・シミに。拭いたらすぐ乾拭き</small></td>
+<td class="c"><span class="m m-mid">△</span><small>薄めた中性洗剤→乾拭き→オイル</small></td>
+<td class="c"><span class="m m-ng">×</span><small>オイルの層を落とす</small></td>
+<td class="">弱い（熱と湿気で白い輪染み）</td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+<td class="">変色する（味になる）</td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+<td class="c"><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">2/5</span></td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+</tr>
+<tr class="">
+<td class=""><b>合板・突板（木目調合板含む）</b></td>
+<td class="c"><span class="m m-mid">△</span><small>固く絞った布→すぐ乾拭き</small></td>
+<td class="c"><span class="m m-ok">○</span><small>薄めた中性洗剤</small></td>
+<td class="c"><span class="m m-ng">×</span><small>塗膜・接着層を傷める</small></td>
+<td class="">弱い（高温で塗膜・接着層に影響）</td>
+<td class="c"><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">2/5</span></td>
+<td class="">変色することがある</td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+<td class="c"><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">2/5</span></td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+</tr>
+<tr class="">
+<td class=""><b>メラミン化粧板</b></td>
+<td class="c"><span class="m m-ok">○</span><small>水拭き→乾拭き</small></td>
+<td class="c"><span class="m m-ok">○</span><small>薄めた中性洗剤</small></td>
+<td class="c"><span class="m m-ok">○</span><small>アルコール除菌剤可（木口には注意）</small></td>
+<td class="">目安100〜150℃（熱い鍋・フライパンの直置きは不可。低圧メラミンは耐熱性なしと明記する製品もある）</td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+<td class="">変色のおそれ</td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span style="font-size:12px;color:#807C76;margin-left:2px">5/5</span></td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+</tr>
+<tr class="">
+<td class=""><b>ブークレ</b></td>
+<td class="c"><span class="m m-ng">×</span><small>こすらず乾いた布で押さえて吸い取る</small></td>
+<td class="c"><span class="m m-mid">△</span><small>商品の洗濯表示に従う</small></td>
+<td class="c"><span class="m m-ng">×</span><small>変色・風合い劣化</small></td>
+<td class="">—（布）</td>
+<td class="c"><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">2/5</span></td>
+<td class="">変色のおそれ</td>
+<td class="c"><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">2/5</span></td>
+<td class="c"><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">1/5</span></td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+</tr>
+<tr class="">
+<td class=""><b>ファブリック（リネン・コットン・ボア）</b></td>
+<td class="c"><span class="m m-mid">△</span><small>押さえて吸い取る</small></td>
+<td class="c"><span class="m m-mid">△</span><small>洗濯表示に従う</small></td>
+<td class="c"><span class="m m-ng">×</span><small>色落ち・風合い劣化</small></td>
+<td class="">—（布）</td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+<td class="">変色する</td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+</tr>
+<tr class="">
+<td class=""><b>合成皮革（PU／PVC）</b></td>
+<td class="c"><span class="m m-ok">○</span><small>固く絞った布→乾拭き</small></td>
+<td class="c"><span class="m m-ok">○</span><small>薄めた中性洗剤→乾拭き</small></td>
+<td class="c"><span class="m m-ng">×</span><small>溶剤・アルコール・研磨剤は不可</small></td>
+<td class="">弱い（高温・直射日光を避ける）</td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+<td class="">弱い（直射日光で劣化）</td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+</tr>
+<tr class="">
+<td class=""><b>本革（サドルレザー等）</b></td>
+<td class="c"><span class="m m-ng">×</span><small>水に弱い。濡れたら乾いた布で吸い取り陰干し</small></td>
+<td class="c"><span class="m m-ng">×</span><small>専用クリーナー・クリームを使う</small></td>
+<td class="c"><span class="m m-ng">×</span><small>塗装膜を溶かす・シミ</small></td>
+<td class="">弱い（直火・ドライヤー・ストーブ禁止）</td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+<td class="">弱い（変色・退色）</td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+<td class="c"><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:1"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span class="dot d-lo" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">2/5</span></td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+</tr>
+<tr class="">
+<td class=""><b>強化ガラス</b></td>
+<td class="c"><span class="m m-ok">○</span><small>水拭き→乾拭き</small></td>
+<td class="c"><span class="m m-ok">○</span><small>薄めた中性洗剤</small></td>
+<td class="c"><span class="m m-ok">○</span><small>使える（布に含ませて）</small></td>
+<td class="">常時高温は100℃を上限（熱割れ・急な温度差に注意）</td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+<td class="">ほぼなし</td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span style="font-size:12px;color:#807C76;margin-left:2px">5/5</span></td>
+<td class="c"><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:1"></span><span class="dot d-hi" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">4/5</span></td>
+<td class="c"><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:1"></span><span class="dot d-mid" style="opacity:0.18"></span><span class="dot d-mid" style="opacity:0.18"></span><span style="font-size:12px;color:#807C76;margin-left:2px">3/5</span></td>
+</tr>
+</tbody></table></div>
+<h2 id="care">日常のお手入れ手順と、避けるもの</h2>
+<p class="j6aio__sub">6JOHANの商品ページに記載のある素材は、その文言に沿っています。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:10%"><col style="width:30%"><col style="width:23%"><col style="width:20%"><col style="width:6%"></colgroup>
+<thead><tr>
+<th class="">素材</th>
+<th class="">日常のお手入れ</th>
+<th class="">避けるもの</th>
+<th class="">6JOHANの該当素材</th>
+<th class="">出典</th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><b>ラタン（天然籐）</b></td>
+<td class="">①乾いた柔らかい布で乾拭き、ブラシでほこりを出す ②汚れは固く絞った布で軽く拭き、すぐ乾拭き ③しつこい汚れは3%程度の中性洗剤で固く絞って拭く ④過度な乾燥を避け、乾く時期は軽く水拭き</td>
+<td class="">水濡れ放置・多湿（カビ）、直射日光・暖房器具の風、研磨剤、ベンジン・アルコール・シンナー・除光液</td>
+<td class="">ラタンラウンドアームチェア／ナチュラルラタンチェア／ラタンアームレストチェア／ラタンリラックスチェア／ラタンサプルラウンジチェア／テクスチャースクエアチェア（シート:ラタン）／シルバーフレームラタンチェア</td>
+<td class=""><a href="https://rattan.co.jp/product/care/rattan/" rel="nofollow noopener" title="ラタン（籐）製品のお手入れ（乾拭き・3%中性洗剤・直射日光と多湿を避ける）">出典1</a> <a href="https://www.murauchi.net/culture/care/rattan.html" rel="nofollow noopener" title="籐製品（ラタン）のお手入れ・メンテナンス">出典2</a> <a href="https://www.carlhansen.com/ja-jp/jajp/maintenance-care/rattan" rel="nofollow noopener" title="ラタンのメンテナンス（月1回の霧吹き・乾拭き）">出典3</a></td>
+</tr>
+<tr class="">
+<td class=""><b>スチール（粉体塗装）</b></td>
+<td class="">①柔らかい布でから拭き ②汚れは薄めた中性洗剤→水拭き→から拭きで水分を残さない</td>
+<td class="">ベンジン・シンナー・みがき粉・タワシ、酸性・アルカリ性・塩素系薬品、濡れたまま放置（錆）</td>
+<td class="">モノトーンラウンドテーブル（脚）／ソリッドウッドスチールテーブル（脚）／シンプルラウンドテーブル（脚）／レザーチェア（脚）／ミニマルドレッサー（フレーム）</td>
+<td class=""><a href="https://www.metalwork.co.jp/mw/wp-content/uploads/2024/03/%E3%82%B9%E3%83%86%E3%83%B3%E3%83%AC%E3%82%B9%E3%81%8A%E6%89%8B%E5%85%A5%E3%82%8C.pdf" rel="nofollow noopener" title="ステンレス製品のお手入れ（中性洗剤・ベンジン/シンナー/みがき粉/タワシ不可）">出典1</a> <a href="https://www.lixil.co.jp/support/clean/exterior_02.htm" rel="nofollow noopener" title="ステンレス製品のお手入れ・お掃除方法（塩素系・クレンザー不可）">出典2</a></td>
+</tr>
+<tr class="">
+<td class=""><b>ステンレス</b></td>
+<td class="">①柔らかい布でから拭き ②汚れは中性洗剤→水拭き→乾拭き ③指紋はアルコールを布に含ませて軽く拭く</td>
+<td class="">塩素系・酸性・アルカリ性薬品、クレンザー、金たわし・ワイヤーブラシ・サンドペーパー</td>
+<td class="">コンパクトクリアデスク（フレーム）／ザローテーブル（フレーム）／コーデュロイチェア（脚）</td>
+<td class=""><a href="https://www.jssa.gr.jp/contents/faq-article/q12/" rel="nofollow noopener" title="ステンレス建材の手入れ方法について">出典1</a> <a href="https://www.lixil.co.jp/support/clean/exterior_02.htm" rel="nofollow noopener" title="ステンレス製品のお手入れ・お掃除方法（塩素系・クレンザー不可）">出典2</a></td>
+</tr>
+<tr class="">
+<td class=""><b>アクリル</b></td>
+<td class="">①水または中性洗剤を柔らかい布に含ませて洗い落とし、拭き取る ②静電気防止は帯電防止剤で</td>
+<td class="">乾いた布・紙で強くこする（傷・帯電）、アルコールを端部に付ける、熱いもの・火気（可燃性）</td>
+<td class="">該当商品なし（参考素材）</td>
+<td class=""><a href="https://acrylite-help.m-chemical.co.jp/%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%A9%E3%82%A4%E3%83%88%E3%81%AE%E3%81%8A%E6%89%8B%E5%85%A5%E3%82%8C%E6%96%B9%E6%B3%95%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-650b97262e8bb2001c228b2c" rel="nofollow noopener" title="アクリライトのお手入れ方法について（乾いた布で傷・アルコールで端部にクレイズ）">出典1</a> <a href="https://acrylite-help.m-chemical.co.jp/%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%A9%E3%82%A4%E3%83%88%E3%81%AE%E4%BD%BF%E7%94%A8%E9%99%90%E7%95%8C%E6%B8%A9%E5%BA%A6%E3%82%92%E7%9F%A5%E3%82%8A%E3%81%9F%E3%81%84-6339c4e0fde25d001e1f146d" rel="nofollow noopener" title="アクリライトの使用限界温度を知りたい（高温側80℃以下）">出典2</a> <a href="https://acrylite-help.m-chemical.co.jp/%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%A9%E3%82%A4%E3%83%88%E3%82%92%E6%B6%88%E6%AF%92%E3%81%97%E3%81%9F%E3%81%84-6339c4e0fde25d001e1f1452" rel="nofollow noopener" title="アクリライトを消毒したい（次亜塩素酸系・界面活性剤系を推奨）">出典3</a></td>
+</tr>
+<tr class="">
+<td class=""><b>無垢材（ウレタン塗装）</b></td>
+<td class="">①乾いた柔らかい布で乾拭き ②汚れは薄めた中性洗剤を固く絞った布→乾拭き ③湿度40〜60%を保ち、直射日光・エアコンの風を避ける ④熱いもの・冷たいものはコースターやマットに</td>
+<td class="">ベンジン・アルコール・シンナー・除光液、熱いもの・濡れたものの直置き、直射日光、極端な乾燥</td>
+<td class="">オーガニックラウンジチェア／ペーパーコードチェア（フレーム:無垢材）／ウッドアッパーチェア／ソリッドレッグテーブル（タモ材）／ベーシックテクスチャーローテーブル（アッシュ）／クラシックマルチデスク（アッシュ）</td>
+<td class=""><a href="https://6johan.com/products/wood-circle-table" rel="nofollow noopener" title="6JOHAN 各商品ページ「お手入れ方法」「素材について」">出典1</a> <a href="https://interoffice.co.jp/-assets/cms/2023/05/IO_maintenance_manual_vol1.pdf" rel="nofollow noopener" title="Maintenance Manual vol.1（木材・突板材・ラッカー/ウレタン/オイル仕上げ・布・ラタン）">出典2</a> <a href="https://kasuga-kagu.com/products/care/" rel="nofollow noopener" title="より永くお使い頂くために（ウレタン塗装・オイル塗装・湿度40〜60%）">出典3</a></td>
+</tr>
+<tr class="">
+<td class=""><b>無垢材（オイル仕上げ）</b></td>
+<td class="">①乾いた布で木目に沿って乾拭き ②水拭きは固く絞った布で手早く→乾拭き ③年1〜2回オイルを薄く擦り込み、余分は拭き取る</td>
+<td class="">水・熱いものの直置き、直射日光・エアコンの風、化学ぞうきん・アルコール・研磨剤、オイル含み布の放置（自然発火）</td>
+<td class="">該当表記なし（6JOHANの木製家具はウレタン塗装・ラッカー仕上げ）</td>
+<td class=""><a href="https://interoffice.co.jp/-assets/cms/2023/05/IO_maintenance_manual_vol1.pdf" rel="nofollow noopener" title="Maintenance Manual vol.1（木材・突板材・ラッカー/ウレタン/オイル仕上げ・布・ラタン）">出典1</a> <a href="https://kasuga-kagu.com/products/care/" rel="nofollow noopener" title="より永くお使い頂くために（ウレタン塗装・オイル塗装・湿度40〜60%）">出典2</a> <a href="https://greeniche.jp/pages/care-solid-wood" rel="nofollow noopener" title="無垢家具のお手入れ｜オイル仕上げのメンテナンス方法">出典3</a></td>
+</tr>
+<tr class="">
+<td class=""><b>合板・突板（木目調合板含む）</b></td>
+<td class="">①乾いた柔らかい布で乾拭き ②水拭きは固く絞った布で軽く→すぐ乾拭き ③湿度40〜60%を保ち、直射日光・エアコンの風を避ける</td>
+<td class="">水濡れ放置、熱いものの直置き、直射日光、研磨・再仕上げ（突板は木の層が薄い）</td>
+<td class="">ウッドサークルテーブル（天板:合板×突板）／ギャラリーラウンドテーブル（木目調合板）／ナチュラルフローティングテーブル（合板＋突板）／スムースダイニングテーブル（合板）／ソリッドウッドスチールテーブル（天板:突板）</td>
+<td class=""><a href="https://6johan.com/products/wood-circle-table" rel="nofollow noopener" title="6JOHAN 各商品ページ「お手入れ方法」「素材について」">出典1</a> <a href="https://interoffice.co.jp/-assets/cms/2023/05/IO_maintenance_manual_vol1.pdf" rel="nofollow noopener" title="Maintenance Manual vol.1（木材・突板材・ラッカー/ウレタン/オイル仕上げ・布・ラタン）">出典2</a> <a href="https://greeniche.jp/pages/care-solid-wood" rel="nofollow noopener" title="無垢家具のお手入れ｜オイル仕上げのメンテナンス方法">出典3</a></td>
+</tr>
+<tr class="">
+<td class=""><b>メラミン化粧板</b></td>
+<td class="">①柔らかい布で水拭き→乾いた布で水分を残さない ②油汚れは中性洗剤 ③着色しやすい汚れ（油性ペン・ソース等）は早めに拭く</td>
+<td class="">クレンザー・金属たわし・研磨剤、強酸・強アルカリ・塩素系、アセトン、熱い鍋の直置き、食器を引きずる</td>
+<td class="">該当表記なし（参考素材）</td>
+<td class=""><a href="https://www.aica.co.jp/products/veneer/melamine/important-point/" rel="nofollow noopener" title="メラミン化粧板をご使用になる際の注意点">出典1</a> <a href="https://www.receno.com/pen/maintenance/u12/2025-07-29.php" rel="nofollow noopener" title="メラミン化粧板とは？メリット・お手入れ方法（耐熱目安100〜150℃）">出典2</a> <a href="https://www.hirokata.co.jp/hpgen/HPB/entries/124.html" rel="nofollow noopener" title="メラミン化粧板のお手入れ方法（熱い鍋は直置きしない）">出典3</a></td>
+</tr>
+<tr class="">
+<td class=""><b>ブークレ</b></td>
+<td class="">①柔らかいブラシか掃除機のブラシノズルでほこりをやさしく取る ②水分は乾いた布で押さえる ③糸の輪が飛び出したら引っ張らず、裏から静かに整える</td>
+<td class="">こする・引っ張る・切る（ループが連鎖してほつれる）、強い吸引、面ファスナー・時計・アクセサリー・ペットの爪</td>
+<td class="">ファブリックウッドアームチェア（ブークレ生地:ポリエステル・アクリル）／コクーンモダンソファ（生地:ブークレ）</td>
+<td class=""><a href="https://shop.and-classy.jp/pages/fabric-care" rel="nofollow noopener" title="ソファ生地毎のお手入れ方法（ブークレ）">出典1</a> <a href="https://houseofjapan.shop/blogs/magazine/boucle" rel="nofollow noopener" title="ブークレとは？生地の特徴とインテリアでの使い方（スナッグ・ペットの爪）">出典2</a> <a href="https://fibreguard.com/blog/style-spotlight-on-boucle-yarn-and-fibreguard-fabrics" rel="nofollow noopener" title="What is bouclé fabric?（引っかかり・ピリング）">出典3</a></td>
+</tr>
+<tr class="">
+<td class=""><b>ファブリック（リネン・コットン・ボア）</b></td>
+<td class="">①掃除機でほこりを取る ②こぼしたら乾いた布で押さえて吸い取る ③カバー類は洗濯表示に従う</td>
+<td class="">こする・漂白剤・高温乾燥、濡れたまま放置</td>
+<td class="">リネンボックスショートソファ／リネンボックスフルソファー（天然リネン）／コーデュロイチェア（綿コーデュロイ）／フラッフィーラウンジチェア（アクリル製ボアフリース）</td>
+<td class=""><a href="https://6johan.com/products/wood-circle-table" rel="nofollow noopener" title="6JOHAN 各商品ページ「お手入れ方法」「素材について」">出典1</a> <a href="https://shop.and-classy.jp/pages/fabric-care" rel="nofollow noopener" title="ソファ生地毎のお手入れ方法（ブークレ）">出典2</a></td>
+</tr>
+<tr class="">
+<td class=""><b>合成皮革（PU／PVC）</b></td>
+<td class="">①乾いた柔らかい布でふく ②汚れは薄めた中性洗剤→乾拭きで水分を残さない ③汗・湿気が多い時期は風通しを良く</td>
+<td class="">アルコール・ベンジン・シンナー・漂白剤・研磨剤、水濡れ放置（加水分解）、直射日光・高温、濡れたタオルを置く</td>
+<td class="">ミニマルドレッサー（座面:PUレザー）</td>
+<td class=""><a href="https://e-comfort.info/maintenances/leather2/" rel="nofollow noopener" title="メンテナンス – 合成皮革（加水分解・乾拭き）">出典1</a> <a href="https://www.sincol-n.co.jp/?news=2908" rel="nofollow noopener" title="ベトベト、ボロボロ 加水分解問題ってなに？（家具用PUの耐久基準）">出典2</a> <a href="https://www.flannelsofa.com/contents/page.php?id=120" rel="nofollow noopener" title="フェイクレザーの弱点（加水分解について）">出典3</a></td>
+</tr>
+<tr class="">
+<td class=""><b>本革（サドルレザー等）</b></td>
+<td class="">①乾いたブラシ・布でほこりを落とす ②革専用クリームを薄く塗る ③風通しの良い所で保管（ビニール袋禁止） ④水濡れは陰干し→クリーム</td>
+<td class="">水洗い、ベンジン・シンナー、直射日光・高温での乾燥、ビニール袋での保管（カビ）</td>
+<td class="">レザーチェア（座面・背もたれ:サドルレザー）</td>
+<td class=""><a href="https://dictionary.jlia.or.jp/detail.php?id=1456" rel="nofollow noopener" title="皮革製品の手入れ（水・溶剤・高温乾燥の禁止）">出典1</a> <a href="http://www.w-hikaku.or.jp/tanner/faq.html" rel="nofollow noopener" title="革のお手入れQ&amp;A">出典2</a> <a href="https://alcajapan.or.jp/maintenance-01/" rel="nofollow noopener" title="レザーウェアのお手入れ（表革の手入れ）">出典3</a></td>
+</tr>
+<tr class="">
+<td class=""><b>強化ガラス</b></td>
+<td class="">①柔らかい布と中性洗剤で拭く ②水滴が残らないように乾拭き ③欠け・ひびを見つけたら交換</td>
+<td class="">金属たわし・スチールウール・カッター・スクレーパー、端部（小口）への衝撃、上に乗る、物を落とす、熱いものの直置き・温度差</td>
+<td class="">ラタングラスローテーブル／クロスレッグローテーブル／ラタングラスミニテーブル／ナチュラルモダンサークルセンターテーブル／ナチュラルモダンサイドテーブル／コンパクトクリアデスク（商品ページ表記は「ガラス」。強化ガラスの別表記なし）</td>
+<td class=""><a href="https://www.itakyo.or.jp/upload/kouhou3.pdf" rel="nofollow noopener" title="ガラスのトリセツ（強化ガラスの性質・熱割れ・おそうじ）">出典1</a> <a href="https://www0.cg-glass.jp/pro/pdf/all/item_P34_2025.pdf" rel="nofollow noopener" title="強化ガラスを安全にお使いいただくために（不意の破損・飛散）">出典2</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="pet-child">ペット・子どものいる家庭の選び方（早見）</h2>
+<p class="j6aio__sub">上の表の「ペット耐性」「子ども安全性」を素材の組み合わせで見たまとめ。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:16%"><col style="width:25%"><col style="width:23%"><col style="width:36%"></colgroup>
+<thead><tr>
+<th class="">暮らし方</th>
+<th class="">向く素材</th>
+<th class="">避けたい素材</th>
+<th class="">ひとこと</th>
+</tr></thead><tbody>
+<tr class="">
+<td class="">犬・猫の爪が心配</td>
+<td class="">メラミン化粧板／ステンレス／合成皮革／ファブリック（平織）</td>
+<td class="">ブークレ／ラタン／本革</td>
+<td class="">ブークレはスナッグ、ラタンはほつれ・ささくれ、本革は爪傷が残りやすい</td>
+</tr>
+<tr class="">
+<td class="">2〜5歳の子どもがいる</td>
+<td class="">メラミン化粧板／ファブリック（平織・コーデュロイ）／合成皮革／スチール</td>
+<td class="">強化ガラス（乗る・落とす）／アクリル（割れ・傷）／ブークレ（汚れ・引っかけ）</td>
+<td class="">角の丸い天板と、熱いものを直置きしない運用をセットに</td>
+</tr>
+<tr class="">
+<td class="">食べこぼし・水拭きが多い</td>
+<td class="">メラミン化粧板／ステンレス／ガラス／合成皮革</td>
+<td class="">オイル仕上げの無垢材／ラタン／本革／ブークレ</td>
+<td class="">水拭きは「固く絞って、すぐ乾拭き」が共通のルール</td>
+</tr>
+<tr class="">
+<td class="">長く育てたい（経年変化を楽しむ）</td>
+<td class="">無垢材（ウレタン・オイル）／本革／ラタン</td>
+<td class="">メラミン化粧板（深い傷は直せない）／合板・突板（研磨不可）</td>
+<td class="">無垢材はオイルで補修可。湿度40〜60%を保つ</td>
+</tr>
+</tbody></table></div>
+<h2 id="faq">よくある質問</h2>
+<p class="j6aio__sub">AI検索・チャットでの引用を想定したQ&amp;Aです。</p>
+<details><summary>ラタンの椅子は猫や犬の爪で傷みますか？</summary><p>引っかかりやすい素材です。ラタンは編み込みのため、爪が引っかかるとほつれ・ささくれが起きます。ほつれを見つけたら広がる前に木工用ボンドで固定します。ペットがいる家庭では、爪が引っかかりにくいメラミン化粧板やステンレス、ひっかき傷がつきにくい合成皮革のほうが扱いやすいです。</p></details>
+<details><summary>ブークレのソファやチェアはペット・子どもに向いていますか？</summary><p>糸の輪が浮き出た織りのため、ペットの爪や面ファスナー、時計、アクセサリーが引っかかる「スナッグ」が起きやすい素材です。引っかかりを防ぐには、爪が届く場所に置かない、こすらず押さえて拭く、糸を引っ張らず裏から整えるのが基本です。汚れは落ちにくいので、子ども用には平織ファブリックやメラミン天板のほうが安心です。</p></details>
+<details><summary>メラミン化粧板のテーブルに熱い鍋を置けますか？</summary><p>耐熱性の目安は100〜150℃程度とされますが、熱い鍋やフライパンの直置きは変色・変形の原因になるため鍋敷き・コースターを使います。低圧メラミンシートの商品には「セラミック素材ではないため耐熱性はありません」と明記するものもあります（ニトリ）。</p></details>
+<details><summary>アクリルの天板や椅子は熱に弱いですか？</summary><p>一般アクリライトの使用限界温度は80℃以下です。熱いコップや鍋を直接置かず、コースターを使ってください。乾いた布や紙で強くこすると傷が入り、アルコール系の消毒液を繰り返すと製品端部にひび割れ（クレイズ）が起きることがあります。</p></details>
+<details><summary>本革と合成皮革はどちらが長持ちしますか？</summary><p>本革は手入れ次第で10年以上使えますが、水・直射日光・高温乾燥に弱く、濡れたら陰干ししてクリームを塗ります。合成皮革は乾拭き中心で手入れが楽な代わりに、水分・湿気・汗による加水分解で劣化します。家具用PUレザーには10年耐久の基準（ジャングル試験）があり、安価な海外製は数年でベタつき・剥がれが起きることがあります。</p></details>
+<details><summary>強化ガラスのテーブルは子どもに危険ですか？</summary><p>強化ガラスは同じ厚さの普通のガラスの3〜5倍の強度があり、割れても破片が小粒になるため安全ガラスと呼ばれます。ただし衝撃や傷で全面破砕し、破片がまとまって脱落する場合があります。テーブルの上に乗らない、物を落とさない、端部の欠けやひびを放置しない、熱いものを直接置かない（常時高温は100℃上限）を守ってください。</p></details>
+<details><summary>6JOHANの木製家具のお手入れ方法は？</summary><p>乾いた柔らかい布で拭き、水拭きは固く絞った布で軽く行ってすぐ乾拭きします。直射日光やエアコンの風が直接当たる場所を避け、湿度40〜60%を保ちます。熱いもの・冷たいものはコースターやマットを使い、同じ場所に重いものを長期間置かないでください。</p></details>
+<details><summary>ステンレスに塩素系洗剤やクレンザーを使ってもいいですか？</summary><p>使えません。塩素系・酸性・アルカリ性の薬品はステンレスを腐食させ、クレンザーや金たわし・ワイヤーブラシは表面に傷をつけて錆の原因になります。中性洗剤で拭き、水拭き→乾拭きで仕上げます。指紋はアルコールを布に含ませて軽く拭きます。</p></details>
+<h2 id="sources">出典・確認日</h2>
+<p class="j6aio__sub">公開されている一次情報を2026年12月24日に確認して整理。価格・仕様・在庫は変更される場合があります。</p>
+<ol class="j6aio__src">
+<li>ラタン（籐）製品のお手入れ（乾拭き・3%中性洗剤・直射日光と多湿を避ける）（籐家具 ラタンワールド） <a href="https://rattan.co.jp/product/care/rattan/" rel="nofollow noopener" target="_blank">https://rattan.co.jp/product/care/rattan/</a></li>
+<li>籐製品（ラタン）のお手入れ・メンテナンス（村内ファニチャーアクセス） <a href="https://www.murauchi.net/culture/care/rattan.html" rel="nofollow noopener" target="_blank">https://www.murauchi.net/culture/care/rattan.html</a></li>
+<li>ラタンのメンテナンス（月1回の霧吹き・乾拭き）（カール・ハンセン＆サン） <a href="https://www.carlhansen.com/ja-jp/jajp/maintenance-care/rattan" rel="nofollow noopener" target="_blank">https://www.carlhansen.com/ja-jp/jajp/maintenance-care/rattan</a></li>
+<li>メンテナンス（無垢材に適した湿度30〜60%）（カール・ハンセン＆サン） <a href="https://www.carlhansen.com/ja-jp/jajp/maintenance-care" rel="nofollow noopener" target="_blank">https://www.carlhansen.com/ja-jp/jajp/maintenance-care</a></li>
+<li>ステンレス製品のお手入れ（中性洗剤・ベンジン/シンナー/みがき粉/タワシ不可）（メタルワーク） <a href="https://www.metalwork.co.jp/mw/wp-content/uploads/2024/03/%E3%82%B9%E3%83%86%E3%83%B3%E3%83%AC%E3%82%B9%E3%81%8A%E6%89%8B%E5%85%A5%E3%82%8C.pdf" rel="nofollow noopener" target="_blank">https://www.metalwork.co.jp/mw/wp-content/uploads/2024/03/%E3%82%B9%E3%83%86%E3%83%B3%E3%83%AC%E3%82%B9%E3%81%8A%E6%89%8B%E5%85%A5%E3%82%8C.pdf</a></li>
+<li>ステンレス建材の手入れ方法について（日本ステンレス協会（JSSA）） <a href="https://www.jssa.gr.jp/contents/faq-article/q12/" rel="nofollow noopener" target="_blank">https://www.jssa.gr.jp/contents/faq-article/q12/</a></li>
+<li>ステンレス製品のお手入れ・お掃除方法（塩素系・クレンザー不可）（LIXIL） <a href="https://www.lixil.co.jp/support/clean/exterior_02.htm" rel="nofollow noopener" target="_blank">https://www.lixil.co.jp/support/clean/exterior_02.htm</a></li>
+<li>アクリライトのお手入れ方法について（乾いた布で傷・アルコールで端部にクレイズ）（三菱ケミカルメタクリレーツ） <a href="https://acrylite-help.m-chemical.co.jp/%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%A9%E3%82%A4%E3%83%88%E3%81%AE%E3%81%8A%E6%89%8B%E5%85%A5%E3%82%8C%E6%96%B9%E6%B3%95%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-650b97262e8bb2001c228b2c" rel="nofollow noopener" target="_blank">https://acrylite-help.m-chemical.co.jp/%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%A9%E3%82%A4%E3%83%88%E3%81%AE%E3%81%8A%E6%89%8B%E5%85%A5%E3%82%8C%E6%96%B9%E6%B3%95%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-650b97262e8bb2001c228b2c</a></li>
+<li>アクリライトの使用限界温度を知りたい（高温側80℃以下）（三菱ケミカルメタクリレーツ） <a href="https://acrylite-help.m-chemical.co.jp/%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%A9%E3%82%A4%E3%83%88%E3%81%AE%E4%BD%BF%E7%94%A8%E9%99%90%E7%95%8C%E6%B8%A9%E5%BA%A6%E3%82%92%E7%9F%A5%E3%82%8A%E3%81%9F%E3%81%84-6339c4e0fde25d001e1f146d" rel="nofollow noopener" target="_blank">https://acrylite-help.m-chemical.co.jp/%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%A9%E3%82%A4%E3%83%88%E3%81%AE%E4%BD%BF%E7%94%A8%E9%99%90%E7%95%8C%E6%B8%A9%E5%BA%A6%E3%82%92%E7%9F%A5%E3%82%8A%E3%81%9F%E3%81%84-6339c4e0fde25d001e1f146d</a></li>
+<li>アクリライトを消毒したい（次亜塩素酸系・界面活性剤系を推奨）（三菱ケミカルメタクリレーツ） <a href="https://acrylite-help.m-chemical.co.jp/%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%A9%E3%82%A4%E3%83%88%E3%82%92%E6%B6%88%E6%AF%92%E3%81%97%E3%81%9F%E3%81%84-6339c4e0fde25d001e1f1452" rel="nofollow noopener" target="_blank">https://acrylite-help.m-chemical.co.jp/%E3%82%A2%E3%82%AF%E3%83%AA%E3%83%A9%E3%82%A4%E3%83%88%E3%82%92%E6%B6%88%E6%AF%92%E3%81%97%E3%81%9F%E3%81%84-6339c4e0fde25d001e1f1452</a></li>
+<li>6JOHAN 各商品ページ「お手入れ方法」「素材について」（6JOHAN） <a href="https://6johan.com/products/wood-circle-table" rel="nofollow noopener" target="_blank">https://6johan.com/products/wood-circle-table</a></li>
+<li>Maintenance Manual vol.1（木材・突板材・ラッカー/ウレタン/オイル仕上げ・布・ラタン）（インテリアオフィス） <a href="https://interoffice.co.jp/-assets/cms/2023/05/IO_maintenance_manual_vol1.pdf" rel="nofollow noopener" target="_blank">https://interoffice.co.jp/-assets/cms/2023/05/IO_maintenance_manual_vol1.pdf</a></li>
+<li>より永くお使い頂くために（ウレタン塗装・オイル塗装・湿度40〜60%）（春日木工） <a href="https://kasuga-kagu.com/products/care/" rel="nofollow noopener" target="_blank">https://kasuga-kagu.com/products/care/</a></li>
+<li>無垢家具のお手入れ｜オイル仕上げのメンテナンス方法（greeniche） <a href="https://greeniche.jp/pages/care-solid-wood" rel="nofollow noopener" target="_blank">https://greeniche.jp/pages/care-solid-wood</a></li>
+<li>メラミン化粧板をご使用になる際の注意点（アイカ工業） <a href="https://www.aica.co.jp/products/veneer/melamine/important-point/" rel="nofollow noopener" target="_blank">https://www.aica.co.jp/products/veneer/melamine/important-point/</a></li>
+<li>メラミン化粧板とは？メリット・お手入れ方法（耐熱目安100〜150℃）（Re:CENO） <a href="https://www.receno.com/pen/maintenance/u12/2025-07-29.php" rel="nofollow noopener" target="_blank">https://www.receno.com/pen/maintenance/u12/2025-07-29.php</a></li>
+<li>メラミン化粧板のお手入れ方法（熱い鍋は直置きしない）（オーダー天板工房） <a href="https://www.hirokata.co.jp/hpgen/HPB/entries/124.html" rel="nofollow noopener" target="_blank">https://www.hirokata.co.jp/hpgen/HPB/entries/124.html</a></li>
+<li>ダイニングテーブル ステイン（低圧メラミンシート・耐熱性はない）（ニトリ） <a href="https://www.nitori-net.jp/ec/product/4001119s" rel="nofollow noopener" target="_blank">https://www.nitori-net.jp/ec/product/4001119s</a></li>
+<li>ソファ生地毎のお手入れ方法（ブークレ）（AND CLASSY） <a href="https://shop.and-classy.jp/pages/fabric-care" rel="nofollow noopener" target="_blank">https://shop.and-classy.jp/pages/fabric-care</a></li>
+<li>ブークレとは？生地の特徴とインテリアでの使い方（スナッグ・ペットの爪）（House of Japan） <a href="https://houseofjapan.shop/blogs/magazine/boucle" rel="nofollow noopener" target="_blank">https://houseofjapan.shop/blogs/magazine/boucle</a></li>
+<li>What is bouclé fabric?（引っかかり・ピリング）（FibreGuard） <a href="https://fibreguard.com/blog/style-spotlight-on-boucle-yarn-and-fibreguard-fabrics" rel="nofollow noopener" target="_blank">https://fibreguard.com/blog/style-spotlight-on-boucle-yarn-and-fibreguard-fabrics</a></li>
+<li>メンテナンス – 合成皮革（加水分解・乾拭き）（E-comfort） <a href="https://e-comfort.info/maintenances/leather2/" rel="nofollow noopener" target="_blank">https://e-comfort.info/maintenances/leather2/</a></li>
+<li>ベトベト、ボロボロ 加水分解問題ってなに？（家具用PUの耐久基準）（シンコー） <a href="https://www.sincol-n.co.jp/?news=2908" rel="nofollow noopener" target="_blank">https://www.sincol-n.co.jp/?news=2908</a></li>
+<li>フェイクレザーの弱点（加水分解について）（FLANNEL SOFA） <a href="https://www.flannelsofa.com/contents/page.php?id=120" rel="nofollow noopener" target="_blank">https://www.flannelsofa.com/contents/page.php?id=120</a></li>
+<li>合成皮革のソファーや椅子の正しい手入れ方法（アートファニチャー） <a href="https://www.artfuniture.co.jp/column/1004/" rel="nofollow noopener" target="_blank">https://www.artfuniture.co.jp/column/1004/</a></li>
+<li>皮革製品の手入れ（水・溶剤・高温乾燥の禁止）（皮革用語辞典（日本皮革産業連合会）） <a href="https://dictionary.jlia.or.jp/detail.php?id=1456" rel="nofollow noopener" target="_blank">https://dictionary.jlia.or.jp/detail.php?id=1456</a></li>
+<li>革のお手入れQ&amp;A（和歌山県製革事業協同組合） <a href="http://www.w-hikaku.or.jp/tanner/faq.html" rel="nofollow noopener" target="_blank">http://www.w-hikaku.or.jp/tanner/faq.html</a></li>
+<li>レザーウェアのお手入れ（表革の手入れ）（全国皮革服装協同組合） <a href="https://alcajapan.or.jp/maintenance-01/" rel="nofollow noopener" target="_blank">https://alcajapan.or.jp/maintenance-01/</a></li>
+<li>ガラスのトリセツ（強化ガラスの性質・熱割れ・おそうじ）（板硝子協会） <a href="https://www.itakyo.or.jp/upload/kouhou3.pdf" rel="nofollow noopener" target="_blank">https://www.itakyo.or.jp/upload/kouhou3.pdf</a></li>
+<li>強化ガラスを安全にお使いいただくために（不意の破損・飛散）（セントラル硝子） <a href="https://www0.cg-glass.jp/pro/pdf/all/item_P34_2025.pdf" rel="nofollow noopener" target="_blank">https://www0.cg-glass.jp/pro/pdf/all/item_P34_2025.pdf</a></li>
+</ol>
+<ul class="j6aio__ul" style="margin-top:10px;color:#55524C;font-size:12.5px">
+<li>5段階判定は、メーカー・業界団体の注意書きに基づく6JOHAN編集部の目安です（個々の商品・塗装・厚みで変わります）。</li>
+<li>耐熱温度は「素材の一般的な目安」で、商品ごとの取扱説明書を優先してください。</li>
+<li>6JOHANの商品ページに表記のない素材（アクリル・メラミン化粧板・オイル仕上げ無垢材）は「該当表記なし（参考素材）」としています。</li>
+</ul>
+<h2 id="items">関連する6JOHANの商品</h2>
+<div class="j6aio__prods">
+<a class="j6aio__prod" href="https://6johan.com/products/rattan-round-arm-chair"><b>ラタンラウンドアームチェア</b><span>ラタン×タモ材 / ¥45,800</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/leather-chair"><b>レザーチェア</b><span>サドルレザー×スチール / ¥39,800</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/fabric-wood-arm-chair"><b>ファブリックウッドアームチェア</b><span>ブークレ生地×アッシュウッド / ¥54,800</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/corduroy-chair"><b>コーデュロイチェア</b><span>コーデュロイ×ステンレス脚 / ¥22,200</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/rattan-glass-low-table"><b>ラタングラスローテーブル</b><span>ガラス×ラタン×ウッド / ¥48,100</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/compact-clear-desk"><b>コンパクトクリアデスク</b><span>ガラス×ステンレス / ¥29,900</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/lounge-organic-chair"><b>オーガニックラウンジチェア</b><span>アッシュ無垢材×ペーパーコード / ¥64,800</span></a>
+</div>
+<p class="j6aio__meta">6JOHAN インテリア寸法データ / 確認日 2026-12-24 / 出典を明記のうえ引用可。商品の価格・仕様は公式商品ページをご確認ください。</p>
+</div></div>

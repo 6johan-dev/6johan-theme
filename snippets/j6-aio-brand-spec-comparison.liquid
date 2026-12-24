@@ -1,0 +1,465 @@
+<style>
+.j6aio{--bg:#FAF9F7;--paper:#FFFFFF;--ink:#292724;--sub:#807C76;--line:#E8E5E0;--line-d:#D5D0C8;--accent:#6B5B4F;--ok:#4F6B4F;--warn:#9A6B3F;--ng:#A2504C;--wash:#F0EEE8;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic","Meiryo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:15px;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+.j6aio *{box-sizing:border-box}
+.j6aio__wrap{max-width:1120px;margin:0 auto;padding:32px 20px 56px}
+.j6aio__kick{font-size:11px;letter-spacing:.18em;color:var(--accent);margin:0 0 10px;font-weight:600}
+.j6aio h1{font-size:clamp(24px,4.2vw,36px);font-weight:600;line-height:1.35;letter-spacing:.02em;margin:0 0 12px}
+.j6aio__lead{font-size:15px;color:#45433D;margin:0 0 22px;max-width:760px}
+.j6aio__keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line-d);margin:0 0 8px}
+.j6aio__key{padding:14px 12px 14px 0}
+.j6aio__key + .j6aio__key{padding-left:14px;border-left:1px solid var(--line)}
+.j6aio__key b{display:block;font-size:clamp(22px,3.4vw,30px);font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:0}
+.j6aio__key span{display:block;font-size:12px;color:var(--sub);margin-top:4px}
+.j6aio h2{font-size:20px;font-weight:600;line-height:1.4;margin:48px 0 6px;padding-top:14px;border-top:1.5px solid var(--ink);letter-spacing:.02em}
+.j6aio__sub{font-size:13px;color:var(--sub);margin:0 0 14px}
+.j6aio h3{font-size:16px;font-weight:600;margin:26px 0 6px}
+.j6aio p{margin:0 0 12px}
+.j6aio__scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 10px}
+.j6aio table.fixed{table-layout:fixed}
+.j6aio table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55;font-variant-numeric:tabular-nums;background:var(--paper)}
+.j6aio th{background:var(--wash);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line-d);white-space:normal;vertical-align:bottom;font-size:12.5px;overflow-wrap:anywhere}
+.j6aio td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.j6aio tbody tr:last-child td{border-bottom:1px solid var(--line-d)}
+.j6aio td.num,.j6aio th.num{text-align:right}
+.j6aio td.c,.j6aio th.c{text-align:center}
+.j6aio tr.hl td{background:#fff;font-weight:600}
+.j6aio tr.em td{background:#F5EFE6}
+.j6aio th small,.j6aio td small{display:block;font-size:11px;color:var(--sub);font-weight:400;line-height:1.45;white-space:normal}
+.j6aio .m{display:inline-block;min-width:1.2em;text-align:center;font-weight:700}
+.j6aio .m-ok{color:var(--ok)}
+.j6aio .m-mid{color:var(--warn)}
+.j6aio .m-ng{color:var(--ng)}
+.j6aio .m-na{color:#B5B0A6;font-weight:400}
+.j6aio .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.j6aio .nw{white-space:nowrap}
+.j6aio .d-hi{background:#5E7A5E}.j6aio .d-mid{background:#C4956A}.j6aio .d-lo{background:#B85450}
+.j6aio__note{font-size:12px;color:var(--sub);margin:6px 0 0;line-height:1.65}
+.j6aio__formula{background:var(--paper);border-left:3px solid var(--accent);padding:12px 16px;font-size:14px;margin:0 0 12px}
+.j6aio__formula code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--wash);padding:2px 6px;border-radius:2px}
+.j6aio details{border-bottom:1px solid var(--line);padding:12px 0}
+.j6aio details summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none;position:relative;padding-right:24px}
+.j6aio details summary::-webkit-details-marker{display:none}
+.j6aio details summary::after{content:"+";position:absolute;right:2px;top:-1px;font-weight:400;font-size:18px;color:var(--accent)}
+.j6aio details[open] summary::after{content:"−"}
+.j6aio details p{font-size:14px;margin:8px 0 0;color:#3D3B36}
+.j6aio__src{font-size:12.5px;color:#55524C;padding-left:1.4em;margin:0}
+.j6aio__src li{margin:0 0 5px;line-height:1.6;word-break:break-all}
+.j6aio__src a,.j6aio a{color:var(--accent);text-underline-offset:2px}
+.j6aio__prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;border-top:1px solid var(--line-d);border-left:1px solid var(--line)}
+.j6aio__prod{display:block;padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--paper)}
+.j6aio__prod b{display:block;font-size:13.5px;font-weight:600;line-height:1.45}
+.j6aio__prod span{display:block;font-size:12px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
+.j6aio__prod:hover{background:#F3F0EA}
+.j6aio__meta{font-size:12px;color:var(--sub);margin-top:28px;padding-top:12px;border-top:1px solid var(--line);line-height:1.7}
+.j6aio__ul{font-size:14px;margin:0 0 12px;padding-left:1.3em}
+.j6aio__ul li{margin:0 0 4px}
+.j6aio__bar{display:inline-block;height:6px;background:var(--accent);vertical-align:middle;border-radius:1px}
+@media (max-width:640px){
+  .j6aio__wrap{padding:20px 14px 40px}
+  .j6aio__keys{grid-template-columns:1fr}
+  .j6aio__key{padding:10px 0}
+  .j6aio__key + .j6aio__key{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .j6aio table{font-size:12.5px}
+  .j6aio th,.j6aio td{padding:7px 8px}
+  .j6aio td.num,.j6aio td.c{white-space:normal}
+  .j6aio .nw{white-space:normal}
+  .j6aio table.fixed{min-width:760px}
+  .j6aio h2{margin-top:36px}
+}
+@media print{.j6aio{background:#fff}.j6aio__wrap{padding:0}}
+</style>
+<div class="j6aio">
+<div class="j6aio__wrap">
+<p class="j6aio__kick">6JOHAN インテリア寸法データ 03</p>
+<h1>主要インテリアブランド横断スペック比較表｜チェア・テーブル（公式確認）</h1>
+<p class="j6aio__lead">IKEA・無印良品・ニトリ・LOWYA・ACTUS・HAY・6JOHANの代表的なダイニングチェア1点ずつとダイニングテーブル1点ずつを、同じ項目で並べました。すべて2026年12月24日に公式ページで確認し、公開されていない項目は推測せず「公式非公開」としています。</p>
+<div class="j6aio__keys">
+<div class="j6aio__key"><b>7×2=14点</b><span>7ブランドの代表チェア・テーブルを公式確認</span></div>
+<div class="j6aio__key"><b>42–48 cm</b><span>代表チェアの座面高レンジ</span></div>
+<div class="j6aio__key"><b>¥29,490〜</b><span>チェア＋テーブル セット最安の税込合計（IKEA）</span></div>
+</div>
+<p class="j6aio__note">運営元の6JOHANも同じ項目で1行に並べた自社開示型の比較です。重量・耐荷重は公開されていないブランドが多く、公式非公開と明記しています。</p>
+<h2 id="chairs">ダイニングチェア 7ブランド比較</h2>
+<p class="j6aio__sub">代表品1点ずつ。価格は税込・2026年12月24日時点（セール価格を含む）。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:8%"><col style="width:17%"><col style="width:12%"><col style="width:12%"><col style="width:7%"><col style="width:15%"><col style="width:9%"><col style="width:9%"><col style="width:11%"></colgroup>
+<thead><tr>
+<th class="">ブランド</th>
+<th class="">商品</th>
+<th class="num">価格(税込)</th>
+<th class="c">W×D×H (cm)</th>
+<th class="c">座面高 SH</th>
+<th class="">主素材</th>
+<th class="c">重量(kg)</th>
+<th class="c">耐荷重</th>
+<th class="">納期目安</th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><b class="nw">IKEA</b></td>
+<td class=""><a href="https://www.ikea.com/jp/ja/p/lisabo-chair-black-10457230/" rel="nofollow noopener">LISABO チェア ブラック</a></td>
+<td class="num">¥9,500</td>
+<td class="c">46×51×80</td>
+<td class="c">45</td>
+<td class="">アッシュ材突き板、バーチ無垢材</td>
+<td class="c">6.02（梱包重量）</td>
+<td class="c">試験荷重 110kg</td>
+<td class="">店舗・地域の在庫による</td>
+</tr>
+<tr class="">
+<td class=""><b class="nw">無印良品</b></td>
+<td class=""><a href="https://www.muji.com/public/media/jp/doc/20269814/furniture-catalog_2026SS.pdf" rel="nofollow noopener">ラウンドチェア オーク材</a></td>
+<td class="num">¥19,900</td>
+<td class="c">45×51×77</td>
+<td class="c">42</td>
+<td class="">オーク材（突板使用）</td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="">店舗・在庫による</td>
+</tr>
+<tr class="">
+<td class=""><b class="nw">ニトリ</b></td>
+<td class=""><a href="https://www.nitori-net.jp/ec/product/2110100018619/" rel="nofollow noopener">ダイニングチェア SG401 NA</a></td>
+<td class="num">¥12,500</td>
+<td class="c">46×56×81</td>
+<td class="c">約45</td>
+<td class="">天然木(ラバーウッド材)／ポリエステル</td>
+<td class="c">約6.75</td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="">在庫による</td>
+</tr>
+<tr class="">
+<td class=""><b class="nw">LOWYA</b></td>
+<td class=""><a href="https://store.shopping.yahoo.co.jp/low-ya/t1536.html" rel="nofollow noopener">サクノーブチェア ラタン調（2脚セット）</a></td>
+<td class="num">¥25,000／1脚 ¥12,500</td>
+<td class="c">49.4×59.1×81</td>
+<td class="c">48</td>
+<td class="">本体:オーク／座面:ファブリック・ウレタン・合板</td>
+<td class="c">約7.2</td>
+<td class="c">座面 約100kg</td>
+<td class="">最短12/26（東京都）</td>
+</tr>
+<tr class="">
+<td class=""><b class="nw">ACTUS</b></td>
+<td class=""><a href="https://online.actus-interior.com/item/2528238/" rel="nofollow noopener">ELEVAN チェア</a></td>
+<td class="num">¥33,660（SALE・定価¥39,600）</td>
+<td class="c">48×49×75</td>
+<td class="c">43</td>
+<td class="">オーク材ウレタン仕上げ／ファブリック</td>
+<td class="c">約5</td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="">約1〜2週間</td>
+</tr>
+<tr class="">
+<td class=""><b class="nw">HAY</b></td>
+<td class=""><a href="https://www.hay-japan.com/category/DCHR/CHIR000058AC.html" rel="nofollow noopener">AAC 22 2.0</a></td>
+<td class="num">¥59,400</td>
+<td class="c">59×52×79</td>
+<td class="c">46</td>
+<td class="">ベース:オークプライウッド／シート:100%再生ポストコンシューマープラスチック</td>
+<td class="c">6.9</td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="">最短3日〜／4ヶ月〜</td>
+</tr>
+<tr class="">
+<td class=""><b class="nw">6JOHAN</b></td>
+<td class=""><a href="https://6johan.com/products/rattan-round-arm-chair" rel="nofollow noopener">ラタンラウンドアームチェア</a></td>
+<td class="num">¥45,800</td>
+<td class="c">60×63×77</td>
+<td class="c">45</td>
+<td class="">フレーム:タモ材／背もたれ:ラタン</td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="">在庫:7日以内／受注生産:約2〜3ヶ月</td>
+</tr>
+</tbody></table></div>
+<p class="j6aio__note">「重量」に梱包重量が含まれる場合があります（IKEAはパッケージ重量）。無印良品の座面高42cmは欧州公式ページの表記、日本カタログでは幅45×奥行51×高さ77cm。</p>
+<h2 id="tables">ダイニングテーブル 7ブランド比較</h2>
+<p class="j6aio__sub">伸長式は最大長で表記。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:8%"><col style="width:16%"><col style="width:14%"><col style="width:12%"><col style="width:17%"><col style="width:10%"><col style="width:9%"><col style="width:14%"></colgroup>
+<thead><tr>
+<th class="">ブランド</th>
+<th class="">商品</th>
+<th class="num">価格(税込)</th>
+<th class="c">サイズ (cm)</th>
+<th class="">主素材</th>
+<th class="c">重量(kg)</th>
+<th class="c">耐荷重</th>
+<th class="">納期目安</th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><b class="nw">IKEA</b></td>
+<td class=""><a href="https://www.ikea.com/jp/ja/p/vihals-extendable-table-white-10592737/" rel="nofollow noopener">VIHALS 伸長式テーブル 120/180×74</a></td>
+<td class="num">¥19,990</td>
+<td class="c">長さ120–180×幅74×高さ75</td>
+<td class="">天板:パーティクルボード（メラミン仕上げ）／脚・サイドレール:スチール</td>
+<td class="c">公式非公開（梱包計 約31kg）</td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="">店舗・地域の在庫による</td>
+</tr>
+<tr class="">
+<td class=""><b class="nw">無印良品</b></td>
+<td class=""><a href="https://www.muji.com/public/media/jp/doc/20269814/furniture-catalog_2026SS.pdf" rel="nofollow noopener">木製テーブル 幅140×奥行80×高さ72</a></td>
+<td class="num">¥49,900</td>
+<td class="c">140×80×72</td>
+<td class="">ラバーウッド材（メラミン天板仕様は¥54,900）</td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="">店舗・在庫による</td>
+</tr>
+<tr class="">
+<td class=""><b class="nw">ニトリ</b></td>
+<td class=""><a href="https://www.nitori-net.jp/ec/product/4001119s" rel="nofollow noopener">ダイニングテーブル ステイン 120 WH</a></td>
+<td class="num">¥19,990</td>
+<td class="c">120×70×70</td>
+<td class="">合成樹脂化粧繊維板(メラミン樹脂)／スチール</td>
+<td class="c">約12</td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="">在庫による</td>
+</tr>
+<tr class="">
+<td class=""><b class="nw">LOWYA</b></td>
+<td class=""><a href="https://www.low-ya.com/goods/F402_G1029" rel="nofollow noopener">ピットキン[120] ライトブラウン</a></td>
+<td class="num">¥21,990</td>
+<td class="c">122×72×75</td>
+<td class="">天板:天然木(パイン材)／脚:スチール</td>
+<td class="c">約21</td>
+<td class="c">約25kg（天板）</td>
+<td class="">最短12/26（東京都）</td>
+</tr>
+<tr class="">
+<td class=""><b class="nw">ACTUS</b></td>
+<td class=""><a href="https://online.actus-interior.com/item/2528239/" rel="nofollow noopener">ELEVAN ダイニングテーブル</a></td>
+<td class="num">¥114,070（SALE・定価¥134,200）</td>
+<td class="c">150×80×71</td>
+<td class="">オーク材ウレタン仕上げ</td>
+<td class="c">22.2</td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="">在庫・納期は商品ページによる</td>
+</tr>
+<tr class="">
+<td class=""><b class="nw">HAY</b></td>
+<td class=""><a href="https://www.hay-japan.com/category/TABL/TABL000057.html" rel="nofollow noopener">ANNEX TABLE FLUSH L180×W80×H75</a></td>
+<td class="num">¥379,500</td>
+<td class="c">180×80×75</td>
+<td class="">フレーム・脚:アルミニウム、オーク材／天板:リノリウム／縁:ABS樹脂</td>
+<td class="c">23.1</td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="">お届け4ヶ月〜</td>
+</tr>
+<tr class="">
+<td class=""><b class="nw">6JOHAN</b></td>
+<td class=""><a href="https://6johan.com/products/wood-circle-table" rel="nofollow noopener">ウッドサークルテーブル ラージ</a></td>
+<td class="num">¥113,000（ラージ・ナチュラルは¥101,700）</td>
+<td class="c">100×100×75</td>
+<td class="">天板:合板×突板／脚:ブナ材</td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="c"><span class="nw">公式非公開</span></td>
+<td class="">受注生産 約4ヶ月</td>
+</tr>
+</tbody></table></div>
+<p class="j6aio__note">IKEA VIHALSは「120/180×74」の商品名ですが、公式の寸法は長さ120–180×幅74×高さ75cmです。6JOHANウッドサークルテーブルはラージ・ナチュラルのみ¥101,700、他のカラーとスモール¥98,000・ミディアム¥105,000。</p>
+<h2 id="sajaku">ブランド内でテーブルとチェアを揃えたときの差尺</h2>
+<p class="j6aio__sub">上の代表的チェアとテーブルの高さの差。◎27〜30cm。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:16%"><col style="width:23%"><col style="width:23%"><col style="width:14%"><col style="width:12%"></colgroup>
+<thead><tr>
+<th class="">ブランド</th>
+<th class="c">代表テーブル高</th>
+<th class="c">代表チェア座面高</th>
+<th class="num">差尺</th>
+<th class="c">判定</th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><b>IKEA</b></td>
+<td class="c">75 cm</td>
+<td class="c">45 cm</td>
+<td class="num"><b>30 cm</b></td>
+<td class="c"><span class="m m-ok">◎</span></td>
+</tr>
+<tr class="">
+<td class=""><b>無印良品</b></td>
+<td class="c">72 cm</td>
+<td class="c">42 cm</td>
+<td class="num"><b>30 cm</b></td>
+<td class="c"><span class="m m-ok">◎</span></td>
+</tr>
+<tr class="">
+<td class=""><b>ニトリ</b></td>
+<td class="c">70 cm</td>
+<td class="c">45 cm</td>
+<td class="num"><b>25 cm</b></td>
+<td class="c"><span class="m m-mid">○</span></td>
+</tr>
+<tr class="">
+<td class=""><b>LOWYA</b></td>
+<td class="c">75 cm</td>
+<td class="c">48 cm</td>
+<td class="num"><b>27 cm</b></td>
+<td class="c"><span class="m m-ok">◎</span></td>
+</tr>
+<tr class="">
+<td class=""><b>ACTUS</b></td>
+<td class="c">71 cm</td>
+<td class="c">43 cm</td>
+<td class="num"><b>28 cm</b></td>
+<td class="c"><span class="m m-ok">◎</span></td>
+</tr>
+<tr class="">
+<td class=""><b>HAY</b></td>
+<td class="c">75 cm</td>
+<td class="c">46 cm</td>
+<td class="num"><b>29 cm</b></td>
+<td class="c"><span class="m m-ok">◎</span></td>
+</tr>
+<tr class="">
+<td class=""><b>6JOHAN</b></td>
+<td class="c">75 cm</td>
+<td class="c">45 cm</td>
+<td class="num"><b>30 cm</b></td>
+<td class="c"><span class="m m-ok">◎</span></td>
+</tr>
+</tbody></table></div>
+<h2 id="sets">代表組の税込合計（目安）</h2>
+<p class="j6aio__sub">2026年12月24日時点の表示価格。セール価格を含みます。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:12%"><col style="width:60%"><col style="width:28%"></colgroup>
+<thead><tr>
+<th class="">ブランド</th>
+<th class="">組合せ</th>
+<th class="num">合計(税込)</th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><b>IKEA</b></td>
+<td class="">LISABO チェア ＋ VIHALS 伸長式テーブル</td>
+<td class="num">¥29,490</td>
+</tr>
+<tr class="">
+<td class=""><b>ニトリ</b></td>
+<td class="">SG401 チェア ＋ ステイン120 テーブル</td>
+<td class="num">¥32,490</td>
+</tr>
+<tr class="">
+<td class=""><b>LOWYA</b></td>
+<td class="">サクノーブチェア（1脚分）＋ ピットキン120</td>
+<td class="num">¥34,490</td>
+</tr>
+<tr class="">
+<td class=""><b>無印良品</b></td>
+<td class="">ラウンドチェア ＋ 木製テーブル140</td>
+<td class="num">¥69,800</td>
+</tr>
+<tr class="">
+<td class=""><b>6JOHAN</b></td>
+<td class="">ラタンラウンドアームチェア ＋ シンプルラウンドテーブル（スモール60cm）</td>
+<td class="num">¥63,100</td>
+</tr>
+<tr class="">
+<td class=""><b>6JOHAN</b></td>
+<td class="">ラタンラウンドアームチェア ＋ ウッドサークルテーブル（スモール）</td>
+<td class="num">¥143,800</td>
+</tr>
+<tr class="">
+<td class=""><b>ACTUS</b></td>
+<td class="">ELEVAN チェア ＋ ELEVAN ダイニングテーブル</td>
+<td class="num">¥147,730</td>
+</tr>
+<tr class="">
+<td class=""><b>HAY</b></td>
+<td class="">AAC 22 2.0 ＋ ANNEX TABLE FLUSH L180</td>
+<td class="num">¥438,900</td>
+</tr>
+</tbody></table></div>
+<h2 id="coverage">公開されていない項目（正直な空欄）</h2>
+<p class="j6aio__sub">確認した14点のうち、公式に記載のあった項目の数。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:17%"><col style="width:12%"><col style="width:12%"><col style="width:59%"></colgroup>
+<thead><tr>
+<th class="">項目</th>
+<th class="c">チェア7点</th>
+<th class="c">テーブル7点</th>
+<th class="">備考</th>
+</tr></thead><tbody>
+<tr class="">
+<td class="">寸法（W×D×H）</td>
+<td class="c">7/7</td>
+<td class="c">7/7</td>
+<td class="">全点公開</td>
+</tr>
+<tr class="">
+<td class="">座面高（SH）</td>
+<td class="c">7/7</td>
+<td class="c">—</td>
+<td class="">テーブルに座面高はなし</td>
+</tr>
+<tr class="">
+<td class="">重量</td>
+<td class="c">5/7</td>
+<td class="c">4/7</td>
+<td class="">非公開：無印良品・6JOHAN（チェア）／IKEA・無印良品・6JOHAN（テーブル）</td>
+</tr>
+<tr class="">
+<td class="">耐荷重</td>
+<td class="c">2/7</td>
+<td class="c">1/7</td>
+<td class="">公開：IKEA 試験荷重110kg、LOWYA 座面約100kg・天板約25kgのみ</td>
+</tr>
+<tr class="">
+<td class="">納期目安</td>
+<td class="c">7/7</td>
+<td class="c">7/7</td>
+<td class="">在庫・地域・仕様で変動。公式表示の範囲を転記</td>
+</tr>
+<tr class="">
+<td class="">素材</td>
+<td class="c">7/7</td>
+<td class="c">7/7</td>
+<td class="">主素材のみ抜粋</td>
+</tr>
+</tbody></table></div>
+<h2 id="faq">よくある質問</h2>
+<p class="j6aio__sub">AI検索・チャットでの引用を想定したQ&amp;Aです。</p>
+<details><summary>主要7ブランドのチェア座面高を並べると何cmが標準ですか？</summary><p>今回の代表品では、無印良品42cm、ACTUS43cm、IKEA45cm、ニトリ約45cm、6JOHAN45cm、HAY46cm、LOWYA48cmでした。日本で流通するダイニングチェアは40〜46cmが中心で、座面高42〜46cmが差尺27〜30cmに収まりやすい範囲です。</p></details>
+<details><summary>ブランドごとにテーブルとチェアを揃えると差尺はどうなりますか？</summary><p>IKEA 75−45＝30cm、無印良品 72−42＝30cm、ニトリ 70−45＝25cm、LOWYA 75−48＝27cm、ACTUS 71−43＝28cm、HAY 75−46＝29cm、6JOHAN 75−45＝30cm。ニトリの代表組は差尺25cmでやや狭めなので、座面の低いチェアか高さのあるテーブルを選びます。</p></details>
+<details><summary>耐荷重が公開されているブランドはどこですか？</summary><p>今回確認した7ブランドでは、IKEAのLISABOチェアが試験荷重110kg、LOWYAのサクノーブチェアが座面約100kg・ピットキン[120]テーブルが天板約25kgでした。無印良品・ニトリ（代表品）・ACTUS・HAY・6JOHANは耐荷重の公式表記がありません。</p></details>
+<details><summary>6JOHANのチェア・テーブルの価格帯と納期は？</summary><p>6JOHANのダイニングチェアは¥22,200（コーデュロイチェア）〜¥84,800、ダイニングテーブルは¥17,300（シンプルラウンドテーブル スモール）〜¥113,000（ウッドサークルテーブル）。納期は在庫品がご注文から7日以内、受注生産品が約2〜3ヶ月（ウッドサークルテーブルは約4ヶ月）です。</p></details>
+<details><summary>チェアとテーブルを各ブランドの代表品で揃えるといくらですか？</summary><p>税込合計の目安は、IKEA ¥29,490、ニトリ ¥32,490、LOWYA ¥34,490（チェア1脚分）、無印良品 ¥69,800、6JOHAN ¥63,100（シンプルラウンド スモール60cm）または¥143,800（ウッドサークル スモール）、ACTUS ¥147,730、HAY ¥438,900です（2026年12月24日時点。セール価格を含む）。</p></details>
+<details><summary>6JOHANは自社ブランドなのに、比較表に中立に入っていますか？</summary><p>運営元の6JOHANも1行として同じ項目で並べています。全ブランドとも公式商品ページの記載だけを転記し、取得できない項目（重量・耐荷重など）は推測せず「公式非公開」としています。価格は2026年12月24日時点の税込表示です。</p></details>
+<h2 id="sources">出典・確認日</h2>
+<p class="j6aio__sub">公開されている一次情報を2026年12月24日に確認して整理。価格・仕様・在庫は変更される場合があります。</p>
+<ol class="j6aio__src">
+<li>LISABO リーサボー チェア, ブラック（寸法・試験荷重110kg・素材）（IKEA 日本） <a href="https://www.ikea.com/jp/ja/p/lisabo-chair-black-10457230/" rel="nofollow noopener" target="_blank">https://www.ikea.com/jp/ja/p/lisabo-chair-black-10457230/</a></li>
+<li>VIHALS ヴィーハルス 伸長式テーブル, ホワイト, 120/180x74 cm（寸法・素材・価格）（IKEA 日本） <a href="https://www.ikea.com/jp/ja/p/vihals-extendable-table-white-10592737/" rel="nofollow noopener" target="_blank">https://www.ikea.com/jp/ja/p/vihals-extendable-table-white-10592737/</a></li>
+<li>家具・収納カタログ 2026春〜夏（ラウンドチェア 19,900円／木製テーブル140cm 49,900円）（無印良品） <a href="https://www.muji.com/public/media/jp/doc/20269814/furniture-catalog_2026SS.pdf" rel="nofollow noopener" target="_blank">https://www.muji.com/public/media/jp/doc/20269814/furniture-catalog_2026SS.pdf</a></li>
+<li>Oak Dining Chair（座面高42cm・W45×D51×H77）（MUJI（欧州公式）） <a href="https://www.muji.eu/products/oak-round-leg-chair-11027" rel="nofollow noopener" target="_blank">https://www.muji.eu/products/oak-round-leg-chair-11027</a></li>
+<li>ダイニングチェア (SG401 NA)（サイズ・座面高45cm・重量・素材）（ニトリ） <a href="https://www.nitori-net.jp/ec/product/2110100018619/" rel="nofollow noopener" target="_blank">https://www.nitori-net.jp/ec/product/2110100018619/</a></li>
+<li>ダイニングテーブル (ステイン 120 WH)（サイズ・重量・素材）（ニトリ） <a href="https://www.nitori-net.jp/ec/product/4001119s" rel="nofollow noopener" target="_blank">https://www.nitori-net.jp/ec/product/4001119s</a></li>
+<li>ダイニングチェア 2脚セット ラタン調（サイズ・座面高48cm・重量・耐荷重100kg）（LOWYA（Yahoo!ショッピング公式店）） <a href="https://store.shopping.yahoo.co.jp/low-ya/t1536.html" rel="nofollow noopener" target="_blank">https://store.shopping.yahoo.co.jp/low-ya/t1536.html</a></li>
+<li>ピットキン[120] ライトブラウン（サイズ・重量・耐荷重25kg）（LOWYA） <a href="https://www.low-ya.com/goods/F402_G1029" rel="nofollow noopener" target="_blank">https://www.low-ya.com/goods/F402_G1029</a></li>
+<li>ELEVAN チェア（サイズ・座面高43cm・重量5kg・納期）（ACTUS online） <a href="https://online.actus-interior.com/item/2528238/" rel="nofollow noopener" target="_blank">https://online.actus-interior.com/item/2528238/</a></li>
+<li>ELEVAN ダイニングテーブル（サイズ・高さ71cm・重量22.2kg）（ACTUS online） <a href="https://online.actus-interior.com/item/2528239/" rel="nofollow noopener" target="_blank">https://online.actus-interior.com/item/2528239/</a></li>
+<li>AAC 22 2.0（サイズ・シート高46cm・重量6.9kg・材質・お届け目安）（HAY オンラインストア） <a href="https://www.hay-japan.com/category/DCHR/CHIR000058AC.html" rel="nofollow noopener" target="_blank">https://www.hay-japan.com/category/DCHR/CHIR000058AC.html</a></li>
+<li>ANNEX TABLE FLUSH L180×W80×H75（サイズ・重量23.1kg・材質）（HAY オンラインストア） <a href="https://www.hay-japan.com/category/TABL/TABL000057.html" rel="nofollow noopener" target="_blank">https://www.hay-japan.com/category/TABL/TABL000057.html</a></li>
+<li>ラタンラウンドアームチェア（W60×D63×H77・座面高45cm・素材・価格）（6JOHAN） <a href="https://6johan.com/products/rattan-round-arm-chair" rel="nofollow noopener" target="_blank">https://6johan.com/products/rattan-round-arm-chair</a></li>
+<li>ウッドサークルテーブル（80/90/100cm・高さ75cm・素材・価格）（6JOHAN） <a href="https://6johan.com/products/wood-circle-table" rel="nofollow noopener" target="_blank">https://6johan.com/products/wood-circle-table</a></li>
+</ol>
+<ul class="j6aio__ul" style="margin-top:10px;color:#55524C;font-size:12.5px">
+<li>価格・在庫・セールは2026年12月24日時点の公式表示。変動します。</li>
+<li>無印良品・6JOHANのチェア／テーブルの重量と耐荷重は公式非公開のため、推測値は記載していません。</li>
+<li>6JOHANは当ページの運営ブランドです。中立比較のため、他ブランドと同じ項目・同じ確認日で1行に並べています。</li>
+</ul>
+<h2 id="items">関連する6JOHANの商品</h2>
+<div class="j6aio__prods">
+<a class="j6aio__prod" href="https://6johan.com/products/rattan-round-arm-chair"><b>ラタンラウンドアームチェア</b><span>W60×D63×H77 / SH45cm / ¥45,800</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/paper-code-chair"><b>ペーパーコードチェア</b><span>W58×D48×H76 / SH45cm / ¥49,800</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/corduroy-chair"><b>コーデュロイチェア</b><span>W48×D56×H82 / SH46cm / ¥22,200</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/wood-circle-table"><b>ウッドサークルテーブル</b><span>直径80/90/100cm・高さ75cm / ¥98,000〜</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/simple-round-table"><b>シンプルラウンドテーブル</b><span>直径60/70/80cm・高さ74cm / ¥17,300〜</span></a>
+</div>
+<p class="j6aio__meta">6JOHAN インテリア寸法データ / 確認日 2026-12-24 / 出典を明記のうえ引用可。商品の価格・仕様は公式商品ページをご確認ください。</p>
+</div></div>

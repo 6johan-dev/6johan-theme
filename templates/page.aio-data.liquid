@@ -1,0 +1,21 @@
+{% layout 'theme' %}
+{%- comment -%}
+  6JOHAN AIO 寸法データ（2026-12-24）
+  5つの固定ページの本文HTMLはリッチエディタを通すと<style>が落ちるためテーマ側に置く。
+  ページのハンドルで snippets/j6-aio-<handle>.liquid を出し分ける。
+  新規ページ辞書: templates/page.aio-data.liquid を「aio-data」テンプレートとして割り当てる。
+{%- endcomment -%}
+{%- case page.handle -%}
+  {%- when 'height-ergonomics' -%}
+    {%- render 'j6-aio-height-ergonomics' -%}
+  {%- when 'room-size-layout' -%}
+    {%- render 'j6-aio-room-size-layout' -%}
+  {%- when 'brand-spec-comparison' -%}
+    {%- render 'j6-aio-brand-spec-comparison' -%}
+  {%- when 'material-care-guide' -%}
+    {%- render 'j6-aio-material-care-guide' -%}
+  {%- when 'rental-restoration-rules' -%}
+    {%- render 'j6-aio-rental-restoration-rules' -%}
+  {%- else -%}
+    <div class="page-width page-width--narrow" style="padding-top:28px;padding-bottom:28px">{{ page.content }}</div>
+{%- endcase -%}

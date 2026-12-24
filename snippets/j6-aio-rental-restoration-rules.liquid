@@ -1,0 +1,381 @@
+<style>
+.j6aio{--bg:#FAF9F7;--paper:#FFFFFF;--ink:#292724;--sub:#807C76;--line:#E8E5E0;--line-d:#D5D0C8;--accent:#6B5B4F;--ok:#4F6B4F;--warn:#9A6B3F;--ng:#A2504C;--wash:#F0EEE8;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic","Meiryo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:15px;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+.j6aio *{box-sizing:border-box}
+.j6aio__wrap{max-width:1120px;margin:0 auto;padding:32px 20px 56px}
+.j6aio__kick{font-size:11px;letter-spacing:.18em;color:var(--accent);margin:0 0 10px;font-weight:600}
+.j6aio h1{font-size:clamp(24px,4.2vw,36px);font-weight:600;line-height:1.35;letter-spacing:.02em;margin:0 0 12px}
+.j6aio__lead{font-size:15px;color:#45433D;margin:0 0 22px;max-width:760px}
+.j6aio__keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line-d);margin:0 0 8px}
+.j6aio__key{padding:14px 12px 14px 0}
+.j6aio__key + .j6aio__key{padding-left:14px;border-left:1px solid var(--line)}
+.j6aio__key b{display:block;font-size:clamp(22px,3.4vw,30px);font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:0}
+.j6aio__key span{display:block;font-size:12px;color:var(--sub);margin-top:4px}
+.j6aio h2{font-size:20px;font-weight:600;line-height:1.4;margin:48px 0 6px;padding-top:14px;border-top:1.5px solid var(--ink);letter-spacing:.02em}
+.j6aio__sub{font-size:13px;color:var(--sub);margin:0 0 14px}
+.j6aio h3{font-size:16px;font-weight:600;margin:26px 0 6px}
+.j6aio p{margin:0 0 12px}
+.j6aio__scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 10px}
+.j6aio table.fixed{table-layout:fixed}
+.j6aio table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55;font-variant-numeric:tabular-nums;background:var(--paper)}
+.j6aio th{background:var(--wash);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line-d);white-space:normal;vertical-align:bottom;font-size:12.5px;overflow-wrap:anywhere}
+.j6aio td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.j6aio tbody tr:last-child td{border-bottom:1px solid var(--line-d)}
+.j6aio td.num,.j6aio th.num{text-align:right}
+.j6aio td.c,.j6aio th.c{text-align:center}
+.j6aio tr.hl td{background:#fff;font-weight:600}
+.j6aio tr.em td{background:#F5EFE6}
+.j6aio th small,.j6aio td small{display:block;font-size:11px;color:var(--sub);font-weight:400;line-height:1.45;white-space:normal}
+.j6aio .m{display:inline-block;min-width:1.2em;text-align:center;font-weight:700}
+.j6aio .m-ok{color:var(--ok)}
+.j6aio .m-mid{color:var(--warn)}
+.j6aio .m-ng{color:var(--ng)}
+.j6aio .m-na{color:#B5B0A6;font-weight:400}
+.j6aio .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.j6aio .nw{white-space:nowrap}
+.j6aio .d-hi{background:#5E7A5E}.j6aio .d-mid{background:#C4956A}.j6aio .d-lo{background:#B85450}
+.j6aio__note{font-size:12px;color:var(--sub);margin:6px 0 0;line-height:1.65}
+.j6aio__formula{background:var(--paper);border-left:3px solid var(--accent);padding:12px 16px;font-size:14px;margin:0 0 12px}
+.j6aio__formula code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--wash);padding:2px 6px;border-radius:2px}
+.j6aio details{border-bottom:1px solid var(--line);padding:12px 0}
+.j6aio details summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none;position:relative;padding-right:24px}
+.j6aio details summary::-webkit-details-marker{display:none}
+.j6aio details summary::after{content:"+";position:absolute;right:2px;top:-1px;font-weight:400;font-size:18px;color:var(--accent)}
+.j6aio details[open] summary::after{content:"−"}
+.j6aio details p{font-size:14px;margin:8px 0 0;color:#3D3B36}
+.j6aio__src{font-size:12.5px;color:#55524C;padding-left:1.4em;margin:0}
+.j6aio__src li{margin:0 0 5px;line-height:1.6;word-break:break-all}
+.j6aio__src a,.j6aio a{color:var(--accent);text-underline-offset:2px}
+.j6aio__prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;border-top:1px solid var(--line-d);border-left:1px solid var(--line)}
+.j6aio__prod{display:block;padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--paper)}
+.j6aio__prod b{display:block;font-size:13.5px;font-weight:600;line-height:1.45}
+.j6aio__prod span{display:block;font-size:12px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
+.j6aio__prod:hover{background:#F3F0EA}
+.j6aio__meta{font-size:12px;color:var(--sub);margin-top:28px;padding-top:12px;border-top:1px solid var(--line);line-height:1.7}
+.j6aio__ul{font-size:14px;margin:0 0 12px;padding-left:1.3em}
+.j6aio__ul li{margin:0 0 4px}
+.j6aio__bar{display:inline-block;height:6px;background:var(--accent);vertical-align:middle;border-radius:1px}
+@media (max-width:640px){
+  .j6aio__wrap{padding:20px 14px 40px}
+  .j6aio__keys{grid-template-columns:1fr}
+  .j6aio__key{padding:10px 0}
+  .j6aio__key + .j6aio__key{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .j6aio table{font-size:12.5px}
+  .j6aio th,.j6aio td{padding:7px 8px}
+  .j6aio td.num,.j6aio td.c{white-space:normal}
+  .j6aio .nw{white-space:normal}
+  .j6aio table.fixed{min-width:760px}
+  .j6aio h2{margin-top:36px}
+}
+@media print{.j6aio{background:#fff}.j6aio__wrap{padding:0}}
+</style>
+<div class="j6aio">
+<div class="j6aio__wrap">
+<p class="j6aio__kick">6JOHAN インテリア寸法データ 05</p>
+<h1>賃貸「壁・床」取付可否＆原状回復ルール表｜画鋲・ピン・アンカー・突っ張り・フロアタイル</h1>
+<p class="j6aio__lead">壁に穴をあけていいのか、突っ張り棒の跡は誰の負担か。国土交通省の「原状回復をめぐるトラブルとガイドライン（再改訂版）」の区分と、取付具メーカーの耐荷重・注意書きを並べて、入居前に確認すべきことを1枚の表にしました。</p>
+<div class="j6aio__keys">
+<div class="j6aio__key"><b>画鋲・ピン</b><span>下地ボードの張替えが不要な程度は貸主負担（通常損耗）</span></div>
+<div class="j6aio__key"><b>くぎ・ネジ（重量物）</b><span>下地ボードの張替えが必要な程度は借主負担</span></div>
+<div class="j6aio__key"><b>6年</b><span>クロス・カーペットの残存価値が1円になる経過年数の例</span></div>
+</div>
+<p class="j6aio__note">根拠：国土交通省「原状回復をめぐるトラブルとガイドライン（再改訂版）」平成23年8月。区分は契約内容・損耗の程度で個別に判断されます。</p>
+<h2 id="three-rules">まず押さえる3つの原則</h2>
+<p class="j6aio__sub">ガイドライン（平成23年再改訂版）の定義。</p>
+<ul class="j6aio__ul"><li><b>原状回復は「借りた当時の状態に戻す」ではない。</b>借主の故意・過失、善管注意義務違反、その他通常の使用を超える使用による損耗・毀損を復旧すること（ガイドライン）。</li><li><b>区分は A / B / A（＋B）の3つ。</b>A＝通常の住まい方でも発生（経年変化・通常損耗）→貸主負担。B＝使い方次第 →借主負担。A（＋B）＝手入れ・管理が悪く拡大 →借主負担。</li><li><b>経過年数は借主の負担を減らす。</b>クロス・カーペットは6年で残存価値1円となる定額法が例示。ただし経過年数を超えても、故意・過失の補修作業費（人件費）は借主負担になり得る。</li></ul>
+<h2 id="items">壁・床の取付可否＆原状回復ルール（12項目）</h2>
+<p class="j6aio__sub">耐荷重は代表商品のカタログ値。区分はガイドラインの該当項目と、直接の記載がないものはその解釈を書いています。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:14%"><col style="width:16%"><col style="width:15%"><col style="width:25%"><col style="width:9%"><col style="width:21%"></colgroup>
+<thead><tr>
+<th class="">取付・施工</th>
+<th class="">耐荷重の目安</th>
+<th class="">跡の残りやすさ</th>
+<th class="">国交省ガイドライン上の区分</th>
+<th class="c">借主負担リスク</th>
+<th class="">入居前・施工前の確認</th>
+</tr></thead><tbody>
+<tr class="">
+<td class=""><b>画鋲・虫ピン（ポスター・カレンダー）</b></td>
+<td class="">公式表示なし（紙・軽い掲示物向け）</td>
+<td class="">小さな針穴。下地ボードの張替えが不要な程度</td>
+<td class="">A（通常損耗）→ 貸主負担</td>
+<td class="c"><span class="m m-ok">低</span><small>低</small></td>
+<td class="">契約書に「画鋲・穴あけ禁止」の特約がないか確認。禁止されていれば使わない</td>
+</tr>
+<tr class="">
+<td class=""><b>石膏ボード用ピンフック（1〜3本ピン）</b></td>
+<td class="">1〜10kg（商品による）<small>例：ダイソー 穴跡が目立たないピンフック 1kg／2kg、石膏ボード用プッシュピン 5kg（1個あたり）、レック ピンフック 1〜10kg</small></td>
+<td class="">ピン本数分の小さな穴（1〜3か所）。画鋲より跡が残りやすい</td>
+<td class="">A（通常損耗）→ 貸主負担（下地ボードの張替え不要な程度）。重量物を掛けてボードの張替えが必要な程度なら B → 借主負担</td>
+<td class="c"><span class="m m-ok">低</span><small>低〜中</small></td>
+<td class="">掛けるものの重さを確認。耐荷重ギリギリで使わず、重いものは避ける</td>
+</tr>
+<tr class="">
+<td class=""><b>石膏ボードアンカー（かべピタ等・下穴を開けてねじ込む）</b></td>
+<td class="">例：かべピタ30 12.5mm→約7kg／9.5mm→約4kg、ミニ 12.5mm→約3.5kg／9.5mm→約3kg（強度の約1/5を目安）</td>
+<td class="">下穴とボード内の固定部。退去時はパテ補修が必要になる場合</td>
+<td class="">直接の記載なし。重量物を掛けるための穴は「くぎ穴、ネジ穴（重量物をかけるためにあけたもので、下地ボードの張替えが必要な程度のもの）」＝B として借主負担と判断されるリスクが高い</td>
+<td class="c"><span class="m m-ng">高</span><small>中〜高</small></td>
+<td class="">使用前に管理会社へ相談。重量物は掛けない、原状回復方法（パテ補修）を確認</td>
+</tr>
+<tr class="">
+<td class=""><b>くぎ・ネジ（重量物の壁掛け・棚）</b></td>
+<td class="">—</td>
+<td class="">くぎ穴・ネジ穴。深く、範囲も広い</td>
+<td class="">B → 借主負担</td>
+<td class="c"><span class="m m-ng">高</span><small>高</small></td>
+<td class="">賃貸人の承諾を書面で。原則はくぎ・ネジを使わない方法に</td>
+</tr>
+<tr class="">
+<td class=""><b>粘着フック（コマンドフック等・はがせる粘着タブ）</b></td>
+<td class="">220g〜6.8kg<small>3M コマンド：S 500g／M 1.3kg／L 2.4kg／XL 4.5kg／XXL 6.8kg／スイング 220g</small></td>
+<td class="">タブを伸ばしてはがすと跡を残しにくい。壁紙を剥がす・変色させる場合は跡が残る</td>
+<td class="">直接の記載なし。はがせる粘着は原状回復しやすいが、壁紙を傷めた・剥がした場合は借主負担になりうる</td>
+<td class="c"><span class="m m-ok">低</span><small>低〜中</small></td>
+<td class="">壁紙には「壁紙用」を使う（汎用タイプは壁紙・土壁・砂壁に取り付け不可）。目立たない所で試す</td>
+</tr>
+<tr class="">
+<td class=""><b>突っ張り棒（ポール）</b></td>
+<td class="">8〜50kg（長さで変動）<small>例：ニトリ 強力つっぱりポール 110〜190cm 20→15kg／170〜280cm 15→8kg、75〜120cm 20→15kg。アイリス 木調強力伸縮棒 750mm 50kg／1200mm 30kg／1900mm 15kg</small></td>
+<td class="">壁・天井に圧着跡が残る場合がある（メーカー注意書き）。強く突っ張りすぎるとへこみ・クロス破れ</td>
+<td class="">直接の記載なし。ガイドラインは家具転倒防止で「くぎやネジを使用しない方法（つっぱり棒等）の検討」を提案。圧着跡は家具の設置によるへこみ等に準じ貸主負担と解釈する余地はあるが、クロス破れ・へこみの程度により借主負担になりうる</td>
+<td class="c"><span class="m m-ok">低</span><small>低〜中</small></td>
+<td class="">コンクリート・モルタル・桟のある壁・厚板など強度のある場所に。新築・リフォーム直後のクロスは破れやすい</td>
+</tr>
+<tr class="">
+<td class=""><b>突っ張り棚（突っ張り棒＋棚板）</b></td>
+<td class="">ポールの参考耐荷重以内で分散（例：8〜50kg）</td>
+<td class="">ポールの圧着跡＋棚板と壁の接触跡。重いものを載せるとたわみ・落下で壁を傷める</td>
+<td class="">直接の記載なし。ポールと同じく突っ張り式は原状回復しやすいが、壁破損・落下事故は借主の過失となりうる</td>
+<td class="c"><span class="m m-mid">中</span><small>中</small></td>
+<td class="">載せる総重量をポールの耐荷重以内に分散。上に人がいない場所に。週1回程度の点検（メーカー推奨）</td>
+</tr>
+<tr class="">
+<td class=""><b>家具転倒防止（くぎ・ネジで壁に固定）</b></td>
+<td class="">—</td>
+<td class="">ビス穴・跡</td>
+<td class="">あらかじめ賃貸人の承諾を得た家具転倒防止措置 → 貸主負担（東京都ガイドライン）。無断施工は契約違反・借主負担</td>
+<td class="c"><span class="m m-mid">条件</span><small>承諾あり：低／無断：高</small></td>
+<td class="">「承諾を得る」「くぎ・ネジを使わない方法（突っ張り棒・L字金具＋突っ張り等）を検討」のどちらか。承諾は書面で</td>
+</tr>
+<tr class="">
+<td class=""><b>フロアタイル（置くだけ・吸着タイプ）</b></td>
+<td class="">—（接着剤なし）</td>
+<td class="">置くだけ・吸着ははがせる。シール（接着）タイプは糊残り・床材損傷で原状回復不可</td>
+<td class="">直接の記載なし。家具の設置による床のへこみ・設置跡は貸主負担（A）。こぼした水の手入れ不足によるシミ・カビは借主負担（A＋B/B）。タイル下の湿気・カビは結露放置のカビに準じ借主負担になりうる</td>
+<td class="c"><span class="m m-mid">中</span><small>置くだけ：低〜中／シール：高</small></td>
+<td class="">契約書の床の加工・敷物に関する条項を確認し、管理会社に相談。床暖房対応・厚み（ドア下すき間約10mm）を確認</td>
+</tr>
+<tr class="">
+<td class=""><b>ラグ下防音マット・ジョイントマット・防音カーペット</b></td>
+<td class="">—</td>
+<td class="">置き敷きは跡が残りにくい。ゴム素材はクッションフロアに色移り（ゴム汚染）することがある</td>
+<td class="">直接の記載なし。家具の設置によるへこみ・設置跡は貸主負担（A）。手入れ不足で広げたカビ・シミは借主負担（A＋B）</td>
+<td class="c"><span class="m m-ok">低</span><small>低</small></td>
+<td class="">ゴム製は床と直接触れさせず、間に紙・布をはさむ。季節の変わり目にめくって乾かす</td>
+</tr>
+<tr class="">
+<td class=""><b>壁に貼ったポスター・絵画の跡</b></td>
+<td class="">—</td>
+<td class="">貼った部分の日焼け・クロスの変色（主に日照による）</td>
+<td class="">A（経年変化・通常損耗）→ 貸主負担</td>
+<td class="c"><span class="m m-ok">低</span><small>低（貼り方による）</small></td>
+<td class="">強粘着テープの長期貼付は糊残り・黄ばみの原因。はがせるテープを使い、退去前に早めに剥がす</td>
+</tr>
+<tr class="">
+<td class=""><b>養生テープ・粘着テープ（長期貼付・強粘着）</b></td>
+<td class="">—</td>
+<td class="">糊残り、クロスの黄ばみ、剥がす際のクロス剥がれ</td>
+<td class="">直接の記載なし。故意・過失（A＋B）として借主負担になりうる</td>
+<td class="c"><span class="m m-ng">高</span><small>中〜高</small></td>
+<td class="">はがせるタイプ・短期間で。退去直前ではなく余裕をもって剥がす</td>
+</tr>
+</tbody></table></div>
+<p class="j6aio__note">「直接の記載なし」の項目は、画鋲・ピンの穴（A）やくぎ・ネジ穴（B）、家具設置によるへこみ（A）、手入れ不足のカビ・シミ（A＋B）の区分を準用した解釈です。最終的な負担は契約書・特約と退去時の損耗の程度で決まります。</p>
+<h2 id="mlit-table">ガイドライン別表の負担区分（抜粋）</h2>
+<p class="j6aio__sub">国交省「原状回復をめぐるトラブルとガイドライン（再改訂版）」別表1・別表3より、壁・床まわりの主な行。</p>
+<div class="j6aio__scroll">
+<table class="fixed">
+<colgroup><col style="width:8%"><col style="width:46%"><col style="width:9%"><col style="width:7%"><col style="width:30%"></colgroup>
+<thead><tr>
+<th class="">部位</th>
+<th class="">損耗・毀損の事例</th>
+<th class="c">区分</th>
+<th class="c">負担</th>
+<th class="">考え方</th>
+</tr></thead><tbody>
+<tr class="">
+<td class="">壁・天井</td>
+<td class="">画鋲、ピン等の穴（下地ボードの張替えは不要な程度のもの）</td>
+<td class="c"><b>A（通常損耗）</b></td>
+<td class="c">貸主</td>
+<td class="">ポスター・カレンダー等の掲示は通常の生活の範疇</td>
+</tr>
+<tr class="">
+<td class="">壁・天井</td>
+<td class="">くぎ穴、ネジ穴（重量物をかけるためにあけたもので、下地ボードの張替えが必要な程度のもの）</td>
+<td class="c"><b>B</b></td>
+<td class="c">借主</td>
+<td class="">深く範囲も広いため通常の使用を超える</td>
+</tr>
+<tr class="">
+<td class="">壁・天井</td>
+<td class="">壁に貼ったポスターや絵画の跡</td>
+<td class="c"><b>A</b></td>
+<td class="c">貸主</td>
+<td class="">主に日照などの自然現象による変色</td>
+</tr>
+<tr class="">
+<td class="">壁・天井</td>
+<td class="">クロスの変色（日照などの自然現象によるもの）</td>
+<td class="c"><b>A</b></td>
+<td class="c">貸主</td>
+<td class="">日照は通常の生活で避けられない</td>
+</tr>
+<tr class="">
+<td class="">壁・天井</td>
+<td class="">テレビ、冷蔵庫等の後部壁面の黒ずみ（電気ヤケ）</td>
+<td class="c"><b>A</b></td>
+<td class="c">貸主</td>
+<td class="">通常の使用ととらえるのが妥当</td>
+</tr>
+<tr class="">
+<td class="">壁・天井</td>
+<td class="">結露を放置したことにより拡大したカビ、シミ</td>
+<td class="c"><b>A（＋B）</b></td>
+<td class="c">借主</td>
+<td class="">手入れ・管理が悪く拡大</td>
+</tr>
+<tr class="">
+<td class="">壁・天井</td>
+<td class="">タバコ等のヤニ・臭い</td>
+<td class="c"><b>B</b></td>
+<td class="c">借主</td>
+<td class="">禁煙物件では用法違反</td>
+</tr>
+<tr class="">
+<td class="">壁・天井</td>
+<td class="">賃借人が天井に直接つけた照明器具の跡</td>
+<td class="c"><b>B</b></td>
+<td class="c">借主</td>
+<td class="">—</td>
+</tr>
+<tr class="">
+<td class="">壁・天井</td>
+<td class="">落書き等の故意による毀損</td>
+<td class="c"><b>B</b></td>
+<td class="c">借主</td>
+<td class="">—</td>
+</tr>
+<tr class="">
+<td class="">壁・天井</td>
+<td class="">エアコン（借主所有）設置による壁のビス穴、跡</td>
+<td class="c"><b>A</b></td>
+<td class="c">貸主</td>
+<td class="">エアコンは生活必需品</td>
+</tr>
+<tr class="">
+<td class="">建具等</td>
+<td class="">飼育ペットによる柱等のキズ・臭い</td>
+<td class="c"><b>B</b></td>
+<td class="c">借主</td>
+<td class="">ペット禁止物件では用法違反</td>
+</tr>
+<tr class="">
+<td class="">床</td>
+<td class="">家具の設置による床、カーペットのへこみ、設置跡</td>
+<td class="c"><b>A</b></td>
+<td class="c">貸主</td>
+<td class="">通常の使用による損耗</td>
+</tr>
+<tr class="">
+<td class="">床</td>
+<td class="">フローリングのワックスがけ（次の入居者確保のため）</td>
+<td class="c"><b>A（＋G）</b></td>
+<td class="c">貸主</td>
+<td class="">—</td>
+</tr>
+<tr class="">
+<td class="">床</td>
+<td class="">畳の変色、フローリングの色落ち（日照、雨漏り等）</td>
+<td class="c"><b>A</b></td>
+<td class="c">貸主</td>
+<td class="">—</td>
+</tr>
+<tr class="">
+<td class="">床</td>
+<td class="">カーペットに飲み物等をこぼしたことによるシミ、カビ（こぼした後の手入れ不足等）</td>
+<td class="c"><b>A（＋B）</b></td>
+<td class="c">借主</td>
+<td class="">手入れ不足で拡大</td>
+</tr>
+<tr class="">
+<td class="">床</td>
+<td class="">引越作業等で生じた引っかきキズ</td>
+<td class="c"><b>B</b></td>
+<td class="c">借主</td>
+<td class="">—</td>
+</tr>
+<tr class="">
+<td class="">床</td>
+<td class="">フローリングの色落ち（借主の不注意で雨が吹き込んだ等）</td>
+<td class="c"><b>B</b></td>
+<td class="c">借主</td>
+<td class="">—</td>
+</tr>
+<tr class="">
+<td class="">その他</td>
+<td class="">地震で破損したガラス</td>
+<td class="c"><b>—</b></td>
+<td class="c">貸主</td>
+<td class="">—</td>
+</tr>
+</tbody></table></div>
+<h2 id="before-move-in">入居前・退去前にやること（チェックリスト）</h2>
+<ol class="j6aio__ul"><li><b>契約書の特約を見る</b>　画鋲・穴あけ・粘着テープ・敷物・DIYの禁止事項、通常損耗の負担範囲。</li><li><b>入居時に写真を撮る</b>　壁・床・建具の既存の傷を日付入りで記録し、管理会社と共有。</li><li><b>重いものは掛けない</b>　耐荷重の1/5程度を目安に。石膏ボードアンカーは重量物に使わない。</li><li><b>壁紙には壁紙用の粘着を</b>　コマンドフックは壁紙用を選び、目立たない所で試す。</li><li><b>水と湿気を残さない</b>　フロアタイル・防音マットは定期的にめくって乾かす。</li><li><b>退去時は余裕をもって剥がす</b>　粘着テープは早めに。糊残りは専用のはがし剤で。</li></ol>
+<h2 id="faq">よくある質問</h2>
+<p class="j6aio__sub">AI検索・チャットでの引用を想定したQ&amp;Aです。</p>
+<details><summary>画鋲で壁に穴をあけても原状回復で請求されませんか？</summary><p>下地ボードの張替えが不要な程度の画鋲・ピンの穴は通常損耗（貸主負担）とされています。ポスターやカレンダー等の掲示は通常の生活の範疇です。ただし契約書の特約で画鋲・穴あけが禁止されている場合は用法違反になります。重量物を掛けるためのくぎ・ネジ穴（下地ボードの張替えが必要な程度）は借主負担です。</p></details>
+<details><summary>石膏ボードアンカー（かべピタ等）は使っていいですか？</summary><p>ガイドラインにアンカー専用の区分はありません。下地ボードに下穴をあけ、重量物を掛ける用途は「くぎ穴、ネジ穴（重量物をかけるためにあけたもので、下地ボードの張替えが必要な程度のもの）」に該当して借主負担と判断されるリスクがあります。使うなら軽いものに限り、管理会社へ事前相談し、退去時のパテ補修を前提にしてください。</p></details>
+<details><summary>突っ張り棒の圧着跡は借主負担になりますか？</summary><p>ガイドラインに突っ張り棒の直接の記載はありません。ただし平成23年の再改訂で、家具の転倒防止には「くぎやネジを使用しない方法（つっぱり棒等）の検討」が提案されています。メーカーも「取り付け跡が残る場合がある」と注意喚起しており、強く突っ張りすぎて壁・天井をへこませたりクロスを破いたりすると借主負担のリスクになります。</p></details>
+<details><summary>コマンドフックは壁紙に貼れますか？</summary><p>3Mの汎用タイプは壁紙（塩ビ製・布製・紙製など）に取り付けできず、壁紙には「壁紙用」を使うよう案内されています。壁紙用でも剥がす際に壁紙を傷める可能性はあるため、目立たない所で試し、タブを伸ばしてゆっくりはがします。</p></details>
+<details><summary>置くだけのフロアタイルなら原状回復は大丈夫ですか？</summary><p>接着剤を使わない置くだけ・吸着タイプは原状回復しやすい一方、シール（接着）タイプは糊残りや床材の損傷で原状回復できません。置くだけでも、こぼした水や湿気がタイルの下にこもってカビ・シミになった場合は、手入れ不足として借主負担になり得ます。管理会社への事前確認と、定期的にめくって乾かす習慣が必要です。</p></details>
+<details><summary>防音マットは床を傷めませんか？</summary><p>置き敷きタイプは原状回復しやすいですが、ゴム素材はクッションフロアに色移り（ゴム汚染）することがあるため、間に紙や布をはさみます。家具の設置による床のへこみ・設置跡は貸主負担ですが、手入れ不足で広げたカビ・シミは借主負担。季節の変わり目にめくって乾かしてください。</p></details>
+<details><summary>家具の転倒防止でくぎ・ネジを使うには？</summary><p>あらかじめ賃貸人の承諾を得てください。ガイドラインは「くぎやネジを使用しない方法（つっぱり棒等）の検討」を提案しており、東京都のガイドラインでは、あらかじめ貸主の承諾を得た家具転倒防止措置による穴は貸主負担とされています。無断施工は契約違反になります。</p></details>
+<details><summary>何年住めば原状回復費用を払わずに済みますか？</summary><p>経過年数が長いほど借主の負担割合は減ります。クロスやカーペットは6年で残存価値1円となる定額法が例示されています。ただし経過年数を超えた設備でも、故意・過失による損傷の補修作業費（人件費）は借主負担になることがあるため、「何年住めば無料」とは言い切れません。</p></details>
+<details><summary>「原状回復は借主負担」という特約はどこまで有効ですか？</summary><p>通常損耗まで借主負担にする特約が有効になるには、①必要性があり暴利的でない等の合理的理由、②借主が通常の原状回復義務を超える負担を負うことの認識、③借主の義務負担の意思表示が必要です。最高裁判例は、通常損耗の範囲が契約書に具体的に明記されているか、口頭で説明して借主が明確に認識・合意していることを求めています。</p></details>
+<h2 id="sources">出典・確認日</h2>
+<p class="j6aio__sub">公開されている一次情報を2026年12月24日に確認して整理。価格・仕様・在庫は変更される場合があります。</p>
+<ol class="j6aio__src">
+<li>「原状回復をめぐるトラブルとガイドライン（再改訂版）」（全文PDF・173ページ）（国土交通省） <a href="https://www.mlit.go.jp/common/001016469.pdf" rel="nofollow noopener" target="_blank">https://www.mlit.go.jp/common/001016469.pdf</a></li>
+<li>「原状回復をめぐるトラブルとガイドライン」（再改訂版）のダウンロード（国土交通省） <a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000021.html" rel="nofollow noopener" target="_blank">https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000021.html</a></li>
+<li>「原状回復をめぐるトラブルとガイドライン」に関する参考資料（令和5年3月）（国土交通省住宅局参事官） <a href="https://www.mlit.go.jp/jutakukentiku/house/content/001760116.pdf" rel="nofollow noopener" target="_blank">https://www.mlit.go.jp/jutakukentiku/house/content/001760116.pdf</a></li>
+<li>賃貸住宅トラブル防止ガイドライン（賃貸人・借主の修繕分担表）（東京都） <a href="https://www.juutakuseisaku.metro.tokyo.lg.jp/documents/d/juutakuseisaku/310-6-jyuutaku" rel="nofollow noopener" target="_blank">https://www.juutakuseisaku.metro.tokyo.lg.jp/documents/d/juutakuseisaku/310-6-jyuutaku</a></li>
+<li>コマンド フック・タブの選び方（耐荷重一覧）（3M 日本） <a href="https://www.command.jp/3M/ja_JP/command-jp/how-to-use/how-to-choose/" rel="nofollow noopener" target="_blank">https://www.command.jp/3M/ja_JP/command-jp/how-to-use/how-to-choose/</a></li>
+<li>コマンド製品 よくある質問（壁紙は「壁紙用」を、複数フックでの合算は不可）（3M ジャパン） <a href="https://www.command.jp/3M/ja_JP/command-jp/contact-us/faqs/" rel="nofollow noopener" target="_blank">https://www.command.jp/3M/ja_JP/command-jp/contact-us/faqs/</a></li>
+<li>穴跡が目立たないピンフック（耐荷重1kg・石膏ボード専用）（ダイソーネットストア） <a href="https://jp.daisonet.com/products/4550480387901" rel="nofollow noopener" target="_blank">https://jp.daisonet.com/products/4550480387901</a></li>
+<li>石膏ボード用プッシュピン（耐荷重5kg・1個あたり）（ダイソーネットストア） <a href="https://jp.daisonet.com/products/4550480625119" rel="nofollow noopener" target="_blank">https://jp.daisonet.com/products/4550480625119</a></li>
+<li>ピンフック（耐荷重1〜10kg）（レック オンラインショップ） <a href="https://www.lec-online.com/c/10hook/hook_pin" rel="nofollow noopener" target="_blank">https://www.lec-online.com/c/10hook/hook_pin</a></li>
+<li>石膏ボードアンカー「かべピタ」の耐荷重と使い方（ハピデコ） <a href="https://www.hapideco.jp/instructions/1346.html" rel="nofollow noopener" target="_blank">https://www.hapideco.jp/instructions/1346.html</a></li>
+<li>強力つっぱりポール L 110〜190cm（参考耐荷重20→15kg・取り付け跡の注意）（ニトリ） <a href="https://www.nitori-net.jp/ec/product/8542103/" rel="nofollow noopener" target="_blank">https://www.nitori-net.jp/ec/product/8542103/</a></li>
+<li>強力つっぱりポール 170〜280cm（参考耐荷重15→8kg）（ニトリ） <a href="https://www.nitori-net.jp/ec/product/8542104" rel="nofollow noopener" target="_blank">https://www.nitori-net.jp/ec/product/8542104</a></li>
+<li>木調強力伸縮棒（750mm→50kg、1000mm→40kg、1200mm→30kg、1900mm→15kg）（アイリスオーヤマ） <a href="https://www.irisohyama.co.jp/products/home-supplies/tension-pole-shelf/expansion-bar/sulfur-butterfly-powerful-telescopic-rod" rel="nofollow noopener" target="_blank">https://www.irisohyama.co.jp/products/home-supplies/tension-pole-shelf/expansion-bar/sulfur-butterfly-powerful-telescopic-rod</a></li>
+<li>フロアタイルQ&amp;A（置くだけ・シール式の違い、賃貸での使用）（ELEMENTS エレメンツ本店） <a href="https://www.elements-lifestyle.jp/s/p/qa_floortile/" rel="nofollow noopener" target="_blank">https://www.elements-lifestyle.jp/s/p/qa_floortile/</a></li>
+<li>防音マットの敷きっぱなしで床がカビる・変色する？（ゴム汚染・めくって乾かす）（防音ラボ） <a href="https://chintai-bouon-labo.com/bouon-tokushu-mat-kabi/" rel="nofollow noopener" target="_blank">https://chintai-bouon-labo.com/bouon-tokushu-mat-kabi/</a></li>
+</ol>
+<ul class="j6aio__ul" style="margin-top:10px;color:#55524C;font-size:12.5px">
+<li>区分・負担の目安は平成23年8月の国交省ガイドライン（再改訂版）に基づきます。契約書の特約や個別の損耗の程度で判断が変わります。</li>
+<li>耐荷重は代表商品のカタログ値で、取り付け面の材質・状態・経年で変わります。</li>
+<li>「直接の記載なし」の項目は、ガイドラインの近い区分を準用した編集部の解釈です。</li>
+</ul>
+<h2 id="items">関連する6JOHANの商品</h2>
+<div class="j6aio__prods">
+<a class="j6aio__prod" href="https://6johan.com/products/simple-round-table"><b>シンプルラウンドテーブル</b><span>直径60/70/80cm・高さ74cm / ¥17,300〜</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/rattan-glass-low-table"><b>ラタングラスローテーブル</b><span>直径70cm・高さ45cm / ¥48,100</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/natural-low-cabinet"><b>ナチュラルローキャビネット</b><span>幅100×奥行35×高さ45cm / ¥49,800</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/linen-box-short-sofa"><b>リネンボックスショートソファ</b><span>幅98×奥行70×高さ65cm / ¥221,000</span></a>
+<a class="j6aio__prod" href="https://6johan.com/products/rattan-round-arm-chair"><b>ラタンラウンドアームチェア</b><span>幅60×奥行63×高さ77cm / ¥45,800</span></a>
+</div>
+<p class="j6aio__meta">6JOHAN インテリア寸法データ / 確認日 2026-12-24 / 出典を明記のうえ引用可。商品の価格・仕様は公式商品ページをご確認ください。</p>
+</div></div>
