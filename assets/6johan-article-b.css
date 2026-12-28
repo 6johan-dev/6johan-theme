@@ -396,6 +396,21 @@
 
   .jhb-links { grid-template-columns: minmax(0, 1fr); padding: 16px 16px; margin-top: 40px; }
   .jhb-links a { font-size: 11.5px; }
+
+  .jhb-hayami { margin-top: 24px; }
+  .jhb-hayami__head { padding: 12px 14px; gap: 8px; flex-wrap: wrap; }
+  .jhb-hayami__head .t { font-size: 12.5px; }
+  .jhb-hayami__head .n { font-size: 9.5px; }
+  .jhb-hayami__sec { padding: 0 12px; }
+  .jhb-hayami__title { font-size: 11.5px; padding: 13px 0 8px; }
+  .jhb-hayami__table { font-size: 11px; }
+  .jhb-hayami__table thead th { font-size: 9px; padding: 7px 6px; letter-spacing: 0.06em; }
+  .jhb-hayami__table tbody th { font-size: 11px; padding: 9px 6px; }
+  .jhb-hayami__table tbody th small { font-size: 9px; }
+  .jhb-hayami__table tbody td { font-size: 10.5px; padding: 9px 6px; }
+  .jhb-hayami__table .num { font-size: 11px; }
+  .jhb-hayami__table .num b { font-size: 13px; }
+  .jhb-hayami__note { padding: 10px 14px 12px; font-size: 10px; }
 }
 
 /* synctest-20261120T2030 */
@@ -414,3 +429,22 @@
 .jhb-table--fees td:last-child { width: 18%; text-align: center; }
 .jhb-table--fees thead th { text-align: center; }
 .jhb-table--fees thead th:first-child { text-align: left; }
+
+/* ---------- 早見表（記事冒頭の即答表・2026-12-28） ---------- */
+.jhb-hayami { margin-top: 40px; border: 1px solid var(--jhb-ink); background: #fff; }
+.jhb-hayami__head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 22px; background: var(--jhb-ink); color: #fff; }
+.jhb-hayami__head .t { font-size: 14px; font-weight: 700; letter-spacing: 0.04em; display: flex; align-items: center; gap: 10px; }
+.jhb-hayami__head .t b { background: var(--jhb-sand); color: #fff; font-size: 9.5px; letter-spacing: 0.1em; padding: 3px 7px; font-weight: 600; }
+.jhb-hayami__head .n { font-size: 10.5px; letter-spacing: 0.08em; color: #cfc9c1; }
+.jhb-hayami__sec { padding: 0 22px; }
+.jhb-hayami__title { font-size: 12.5px; font-weight: 700; line-height: 1.5; letter-spacing: 0.02em; color: var(--jhb-ink); padding: 18px 0 10px; }
+.jhb-hayami__table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.jhb-hayami__table thead th { background: #f5f2ee; font-size: 10px; letter-spacing: 0.1em; color: var(--jhb-sub); font-weight: 600; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--jhb-border-dark); white-space: nowrap; }
+.jhb-hayami__table tbody th { text-align: left; font-weight: 700; font-size: 12px; line-height: 1.5; color: var(--jhb-ink); padding: 11px 10px; border-bottom: 1px solid var(--jhb-border); vertical-align: middle; white-space: nowrap; }
+.jhb-hayami__table tbody th small { display: block; font-weight: 400; font-size: 9.5px; color: var(--jhb-sub); letter-spacing: 0.02em; margin-top: 1px; }
+.jhb-hayami__table tbody td { padding: 11px 10px; border-bottom: 1px solid var(--jhb-border); color: var(--jhb-ink-2); vertical-align: middle; font-size: 11.5px; line-height: 1.5; }
+.jhb-hayami__table tbody tr:last-child th,
+.jhb-hayami__table tbody tr:last-child td { border-bottom: 0; }
+.jhb-hayami__table .num { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--jhb-ink); font-size: 12.5px; }
+.jhb-hayami__table .num b { font-size: 15px; font-weight: 700; letter-spacing: 0.01em; }
+.jhb-hayami__note { margin: 0; padding: 12px 22px 14px; background: #fdfbf7; border-top: 1px solid var(--jhb-border); font-size: 10.5px; line-height: 1.8; color: var(--jhb-sub); }
