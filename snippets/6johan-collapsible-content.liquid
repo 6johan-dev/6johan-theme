@@ -50,6 +50,14 @@
     {%- if product.metafields.custom.measurements != blank -%}
       {%- capture content_output -%}
         <p>{{ product.metafields.custom.measurements | newline_to_br }}</p>
+        {%- comment -%} 2027-01-01: サイズ早見表・差尺早見表への内部リンク（Pinterestカタログ点検の改善案） {%- endcomment -%}
+        {%- if product.handle == 'gallery-round-table' or product.handle == 'rattan-glass-low-table' -%}
+          <p><strong>サイズの目安ガイド</strong></p>
+          <ul>
+            <li><a href="/pages/room-size-layout">6畳・8畳に置ける家具のサイズ早見表はこちら</a></li>
+            <li><a href="/pages/height-ergonomics">天板と座面の高さの目安（差尺早見表）はこちら</a></li>
+          </ul>
+        {%- endif -%}
       {%- endcapture -%}
     {%- else -%}
       {%- capture content_output -%}
